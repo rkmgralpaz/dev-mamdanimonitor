@@ -1,0 +1,39 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.component-list-item-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-xs);
+    width: 100%;
+
+    .component-list-item-layout__content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-xs);
+        width: 100%;
+    }
+
+    .component-list-item-layout__text-group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-2xs);
+        width: 100%;
+    }
+
+    .component-list-item-layout__header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-2xs);
+        width: 100%;
+    }
+
+    .component-list-item-layout__metadata {
+        @include fonts.paragraph;
+    }
+
+    .component-list-item-layout__description {
+        @include fonts.paragraph;
+    }
+
+}

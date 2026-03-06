@@ -1,0 +1,699 @@
+@use '../fonts';
+.page-ny-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(171, 171, 171, 0.4);
+    backdrop-filter: blur(28px);
+    opacity: 0;
+    overflow: hidden;
+    z-index: 10001;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.type-new-yorkers-single,
+body.page-ny-overlay--visible {
+    overflow: hidden;
+
+    & .page-ny-overlay {
+        pointer-events: inherit;
+        transition: background-color 0.6s;
+        opacity: 1;
+
+        & .page-ny-overlay__container {
+            visibility: visible;
+            opacity: 1;
+        }
+
+    }
+}
+body.type-new-yorkers-single iframe,
+body.type-new-yorkers-single video{
+    pointer-events: none !important;
+}
+
+.page-ny-overlay__container {
+    opacity: 0;
+    transition: none;
+    visibility: hidden;
+    transition-property: width, height, opacity, background-color;
+    transition-duration: 0.4s;
+    transition-timing-function: ease-out, ease-out, linear, linear;
+}
+.page-ny-overlay__content > *{
+    opacity: 0;
+    transition-property: background-color;
+    transition-duration: 0.4s;
+    transition-timing-function: linear;
+}
+
+.page-ny-overlay__controls {
+    position: absolute;
+    top: 50%;
+    right: var(--margin-body-standard);
+    transform: translateY(-50%);
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.3s;
+    @media (width < 1024px) {
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        transform: none;
+        margin: 0 auto;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: var(--margin-body-standard);
+    }
+}
+.page-ny-overlay__sub-controls{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    background-color: rgba(82, 82, 82, 0.3);
+    backdrop-filter: blur(74px);
+    border-radius: 32px;
+    text-align: center;
+    &.theme-secondary{
+        backdrop-filter: unset;
+        background: var(--buttons-secondary-fill-default);
+        color: var(--blue-600);
+    }
+    @media (width < 1024px) {
+        flex-direction: row-reverse;
+        .btn{
+            transform: rotate(90deg);
+        }
+    }
+    .btn.btn--frosted{
+        .btn__holder{
+            background-color: transparent;
+            backdrop-filter: none;
+        }
+    }
+}
+.page-ny-overlay__share-options{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 0;
+    color: inherit;
+    --color: white;
+    &.theme-secondary{
+        --color: var(--blue-600);
+    }
+    @media (width < 1024px) {
+        position: absolute;
+        right: var(--margin-body-standard);
+        top: calc(100% - var(--margin-body-standard) + 8px);
+    }
+    button, a{
+        visibility: hidden;
+        opacity: 0;
+    }
+    > *:not(:nth-child(1)) {
+        svg path {
+            fill: var(--color) !important;
+            stroke: none !important;
+        }
+    }
+}
+body.page-ny-share-options--expanded{
+    .page-ny-overlay__controls {
+        @media (width >= 1024px) {
+            transform: translateY(calc(-50% - 280px / 2));   
+        }
+    }
+    .page-ny-overlay__share-options{
+        button, a{
+            @media (width < 1024px) {
+                transition: opacity 0.5s;
+            }
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.page-ny-overlay__content {
+    height: -webkit-fill-available;
+    min-height: 100%;
+    position: relative;
+
+    > * {
+        opacity: 0;
+    }
+
+    &.page-ny-overlay__content--loaded > *{
+
+        /* transition: opacity 0.6s 0.1s;
+        opacity: 1; */
+    }
+}
+
+.page-ny-overlay__preloader {
+    --prelaoder-size: 64px;
+    position: absolute;
+    top: calc(50% - (var(--prelaoder-size) / 2));
+    left: calc(50% - (var(--prelaoder-size) / 2));
+    width: var(--prelaoder-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgba(black, 0.1);
+    border-right-color: var(--buttons-primary-fill-default);
+    animation: l2 1s infinite linear;
+    display: none;
+
+    &.page-ny-overlay__preloader--hidden {
+        display: none;
+    }
+}
+
+@keyframes l2 {
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+.single-new-yorkers__holder{
+    height: 100%;
+}
+
+.page-ny-overlay__copy-link-btn.copied:before{
+    @include fonts.font-label-md;
+    content: 'copied';
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    top: 50%;
+    transform: translateX(calc(-100% - 10px)) translateY(-50%);
+    padding: 2px 10px;
+    padding-bottom: 3px;
+    color: var(--neutral-400);
+    background-color: rgba(82, 82, 82, 0.3);
+    backdrop-filter: blur(74px);  
+    border-radius: 20px;
+}
+.page-ny-overlay__copy-link-btn.copied:not(.is-video):before{
+    @media (width < 1024px) {
+        background-color: var(--neutral-400);
+        color: var(--blue-600);   
+    }
+}
+
+
+/* 
+//-------------------------------------//
+//--- DEFAULT SINGLE PAGE (NO HASH) ---//
+//
+*/
+
+body.single-new-yorkers{
+    overflow: hidden;
+    .page-ny-overlay{
+        @media (width < 1024px) {
+            background: none;
+            backdrop-filter: unset;
+            z-index: 1000001;
+        }   
+    }
+}
+body.single-new-yorkers .page-ny-overlay.page-ny-overlay__default{
+    opacity: 1;
+    .page-ny-overlay__controls{
+        pointer-events: auto;
+    }
+}
+.ny-default-content{
+    height: auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    .single-new-yorkers{
+        //
+        position: relative;
+        z-index: 999999;
+    }
+    @media (width < 1024px) {
+        height: 100dvh;
+        min-height: none;
+        display: block;
+        overflow: auto;
+    }
+}
+
+/* 
+//
+//--- DEFAULT SINGLE PAGE (NO HASH) ---//
+//-------------------------------------//
+*/
+
+
+/* 
+//------------------------------//
+//--- SINGLE PAGE CONTAINERS ---//
+//
+*/
+
+.page-ny-overlay__container.page-ny-overlay__container--type-video,
+.ny-default-content .single-new-yorkers[data-type="video"]{
+    width: 376px;
+    height: 664px;
+    background-color: black;
+}
+.page-ny-overlay__container.page-ny-overlay__container--type-text,
+.ny-default-content .single-new-yorkers[data-type="text"]{
+    width: 500px;
+    height: 600px;    
+}
+.ny-default-content .single-new-yorkers[data-type="text"]{
+    background-color: var(--surface-surface-body);
+}
+.page-ny-overlay__container.page-ny-overlay__container--type-text{
+    .page-ny-overlay__content{
+        background-color: var(--surface-surface-body);
+    }
+}
+.page-ny-overlay__container.page-ny-overlay__container--type-image,
+.ny-default-content .single-new-yorkers[data-type="image"]{
+    width: calc(min(100vw,1240px) - 240px);
+    /* max-width: 1000px; */
+    height: 600px;
+    //background-color: var(--background);
+    .page-ny-overlay__content{
+        background-color: var(--surface-surface-body);
+    }
+}
+@media (width < 1024px) {
+    .page-ny-overlay__container.page-ny-overlay__container--type-video,
+    .ny-default-content .single-new-yorkers[data-type="video"],
+    .page-ny-overlay__container.page-ny-overlay__container--type-text,
+    .ny-default-content .single-new-yorkers[data-type="text"],
+    .page-ny-overlay__container.page-ny-overlay__container--type-image,
+    .ny-default-content .single-new-yorkers[data-type="image"]{
+        width: 100vw;
+        height: auto;
+        min-height: 100dvh;
+        max-width: none;
+    }
+}
+
+/* 
+//
+//--- SINGLE PAGE CONTAINERS ---//
+//------------------------------//
+*/
+
+
+/* 
+//----------------------------//
+//--- SINGLE PAGE CONTENTS ---//
+//
+*/
+
+/* //--- SINGLE PAGE CONTENT TYPE TEXT ---// */
+
+.single-new-yorkers__content-type-text{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 16px;
+    @media (width < 1024px) {
+        padding-top: 120px;
+    }
+    .content-type-text__secondary-info{
+        color: var(--text-text-secondary);
+    }
+    .content-type-text__name{
+        color: var(--text-text-active);
+    }
+    .content-type-text__text{
+        color: var(--text-text-active);
+        @media (width < 1024px) {
+            padding-top: var(--gap-universal-md);
+        }
+        a{
+            color: var(--text-text-active);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+        }
+        p{
+            margin: 0;
+            margin-bottom: 1em;
+            &:last-child{
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+/* //--- SINGLE PAGE CONTENT TYPE IMAGE ---// */
+
+.single-new-yorkers__content-type-image{
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    @media (width < 1024px) {
+        padding-top: 120px;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+        overflow: auto;
+    }
+    .content-type-image__left-column{
+        overflow: hidden;
+        @media (width < 1024px) {
+            margin-left: 16px;
+            width: 184px;
+            height: 217px;
+        }
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+        }
+    }
+    .content-type-image__right-column{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 16px;
+        height: 100%;
+        overflow: auto;
+        gap: 24px;
+        .content-type-text__secondary-info{
+            color: var(--text-text-secondary);
+        }
+        .content-type-text__name{
+            color: var(--text-text-active);
+        }
+        .content-type-text__text{
+            @media (width < 1024px) {
+                padding-top: var(--gap-universal-md);
+            }
+            color: var(--text-text-active);
+            a{
+                color: var(--text-text-active);
+                text-decoration: underline;
+                text-underline-offset: 3px;
+                text-decoration-thickness: 1px;
+            }
+            p{
+                margin: 0;
+                margin-bottom: 1em;
+                &:last-child{
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+
+/* 
+//
+//--- SINGLE PAGE CONTENTS ---//
+//----------------------------//
+*/
+
+.page-ny-overlay,
+.single-new-yorkers{
+    
+
+    /* Video Player Styles */
+    .video-player-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        margin: 0 auto;
+        background: #000;
+        border-radius: 0;
+        overflow: hidden;
+        user-select: none;
+        @media (width < 1024px) {
+            height: 100dvh;
+        }
+    }
+
+    .video-poster{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+    }
+    .video-holder {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        opacity: 0;
+        transition: opacity 0.3s 0.1s;
+    }
+
+    .video-holder iframe,
+    .video-holder video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .video-holder iframe{
+        pointer-events: none;
+    }
+
+    /* Custom Controls */
+    .video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(rgba(82,82,82,0), rgba(82,82,82,0.31));
+        padding: var(--padding-universal-sm);
+        padding-bottom: calc(var(--padding-universal-sm) + 6px);
+        opacity: 1;
+        transition: opacity 0.3s;
+        pointer-events: none;
+    }
+
+    .video-player-wrapper:hover .video-controls,
+    .video-controls.show {
+        opacity: 1;
+    }
+
+    .video-title{
+        flex: 1;
+        color: white;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: var(--divider);
+        border-radius: 0;
+        cursor: pointer;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        pointer-events: all;
+    }
+
+    .progress-bar-fill {
+        height: 100%;
+        background: var(--blue-600);
+        border-radius: 0;
+        width: 0%;
+        //transition: width 0.1s linear;
+    }
+
+    .video-subs{
+        position: absolute;
+        left: 0;
+        top: 80px;
+        font-size: 28px;
+        color: white;
+        font-weight: 900;
+        width: 100%;
+        padding: 10px;
+        user-select: none;
+        text-align: center;
+        text-shadow: 
+        -1px -1px 1px #000,  
+        1px -1px 1px #000,
+        -1px  1px 1px #000,
+        1px  1px 1px #000;   
+        font-family: sans-serif;
+        pointer-events: none;
+    }
+
+    .controls-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 12px;
+        pointer-events: none;
+    }
+
+    .controls-col{
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-end;
+        gap: 12px;
+        pointer-events: all;
+    }
+
+    .captions-btn{
+        svg{
+            path{
+                stroke: none !important;
+                fill: white;
+            }
+        }
+        display: none;
+    }
+    .captions-btn.show{
+        display: inherit;
+    }
+
+    .mute-btn{
+        --icon-offset-x: 2px;
+    }
+    /* .control-btn {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        padding: 5px 10px;
+        font-size: 14px;
+        border-radius: 4px;
+    }
+
+    .control-btn:hover {
+        background: rgba(255,255,255,0.2);
+    } */
+
+    .time-display {
+        color: white;
+        font-size: 14px;
+        min-width: 100px;
+        display: none;
+    }
+
+    .volume-control {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .volume-slider {
+        width: 80px;
+        display: none;
+    }
+
+    /* Loading state */
+    .loading {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+    }
+}
+
+
+
+/* --- FIXES --- */
+
+.single-new-yorkers__content-type-text{
+    gap: 24px;
+}
+
+.page-ny-overlay__container--type-text .single-new-yorkers__holder{
+    overflow: auto;
+    .content-type-text__text{
+        /* padding-bottom: 24px; */
+    }
+}
+
+body.single-new-yorkers{
+
+    .single-new-yorkers__content-type-image{
+        background-color: var(--neutral-300);
+    }
+    .single-new-yorkers__holder{
+        overflow: auto;
+        .content-type-text__text{
+            padding-bottom: 24px;
+        }
+    }
+}
+
+@media (width < 1024px) {
+    .page-ny-overlay__container--type-image .single-new-yorkers__holder{
+        height: 100dvh;
+        overflow: auto;
+    }
+
+    .single-new-yorkers__content-type-text{
+        display: block;
+    }
+    .page-ny-overlay__container--type-text .page-ny-overlay__content{
+        overflow: auto;
+        height: 100dvh;
+    }
+    .page-ny-overlay__container--type-text .single-new-yorkers__holder{
+        overflow: visible;
+    }
+    
+    .single-new-yorkers__content-type-image{
+        display: block;
+    }
+    .single-new-yorkers__content-type-image .content-type-image__left-column{
+        overflow: visible;
+    }
+    .content-type-image__right-column{
+        display: block;
+    }
+    .single-new-yorkers__content-type-image .content-type-image__right-column{
+        display: block;
+        height: auto;
+        min-height: 0;
+        padding-bottom: 40px;
+    }
+
+    body.single-new-yorkers{
+        .page-ny-overlay{
+            height: auto;
+        }
+        .page-ny-overlay__controls{
+            position: fixed;
+        }
+        /* fix para cuando el fondo es --blue-600 */
+        .page-ny-overlay__controls .page-ny-overlay__back-btn .btn__holder{
+            background-color: var(--blue-900);
+        }
+    }
+
+    /* fix para cuando el fondo es --blue-600 */
+    .page-ny-overlay__controls .page-ny-overlay__back-btn.blue-900 .btn__holder{
+        background-color: var(--blue-900);
+    }
+}

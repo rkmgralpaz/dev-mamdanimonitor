@@ -1,0 +1,96 @@
+.row[class*="layout-1--"] {
+    display: flex;
+    padding: var(--margin-body-standard);
+    align-items: flex-start;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    gap: var(--gap-universal-3xl);
+
+    @media screen and (width > 1199px) {
+        padding: var(--margin-universal-xl) var(--margin-body-standard);
+    }
+
+    @media screen and (width > 1399px) {
+        gap: 0;
+    }
+
+    &.layout-1--text-2-video {
+        .subrow-1 {
+            @media screen and (width > 699px) {
+                max-width: 720px;
+                min-width: 660px;
+                padding-right: 200px;
+                flex: 1 0 0;
+            }
+        }
+    }
+
+    &.layout-1--image-2-video {
+        .subrow-1 {
+            width: 100%;
+            @media screen and (width > 699px) {
+                max-width: 720px;
+                min-width: 660px;
+            }
+            flex: 1 0 0;
+
+
+            .item-1 {
+                @media screen and (width > 550px) {
+                    padding-right: var(--margin-universal-xl);
+                }
+            }
+        }
+    }
+
+    .subrow-2 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--gap-universal-3xl);
+        align-self: stretch;
+        
+        @media screen and (width < 700px) {
+            width: 100% ;
+        }
+        @media screen and (width > 699px) {
+   
+            min-width: 660px;
+            display: flex;
+            flex-direction: row;
+            height: 784.606px;
+            justify-content: flex-end;
+            align-items: flex-end;
+            flex: 1 0 0;
+        }
+
+        .item-2 {
+            display: flex;
+            max-width: 370px;
+            align-items: flex-start;
+            gap: 8px;
+            flex: 1 0 0;
+            align-self: stretch;
+            padding-right: var(--margin-universal-2xl, 72px);
+            @media screen and (width > 699px) {
+            padding-right: 0;
+            }
+        }
+
+        .item-3 {
+            display: flex;
+            max-width: 370px;
+            align-items: flex-end;
+            gap: 8px;
+            flex: 1 0 0;
+            align-self: flex-end;
+padding-left: var(--margin-universal-2xl, 72px);
+
+            @media screen and (width > 699px) {
+                padding-left: 0;
+                align-self: stretch;
+            }
+        }
+    }
+}

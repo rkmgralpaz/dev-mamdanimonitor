@@ -1,0 +1,128 @@
+@use '../framework/variables/root' as *;
+
+.site-intro {
+    // Posicionamiento y Capas
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--background);
+    color: var(--text-default);
+    transition: opacity 0.3s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Suavidad en iOS */
+    display: flex;
+    flex-direction: column;
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+.site-intro__inner {
+    display: flex;
+    flex-direction: column;
+    /* 
+    si el contenido es menor a 100vh, se centra.
+    si es mayor, se alinea arriba y respeta el scroll. 
+    */
+    margin: auto;
+    width: 100%;
+    max-width: 900px;
+    min-height: min-content;
+    padding: var(--margin-universal-sm);
+    text-align: center;
+
+    @media (width < 700px) {
+        margin-top: 10px;
+    }
+
+    /* soporte para navegadores que no calculan bien el padding inferior en Flex */
+    &::after {
+        content: "";
+        display: block;
+        height: 0.1px;
+        width: 100%;
+    }
+}
+
+.site-intro__logo {
+    margin-bottom: 48px;
+
+    @media (width < 500px) {
+        margin-bottom: 30px;
+    }
+}
+
+.site-intro__label {
+    margin-bottom: 24px;
+}
+
+.site-intro__title {
+    margin-bottom: 32px;
+    font-size: 54px;
+
+    @media (width < 700px) {
+        font-size: 48px;
+    }
+
+    @media (width < 500px) {
+        font-size: 34px;
+        margin-bottom: 20px;
+    }
+
+    @media (width < 375px) {
+        font-size: 30px;
+    }
+}
+
+.site-intro__text {
+    margin-bottom: 36px;
+
+    @media (width < 500px) {
+        margin-bottom: 30px;
+    }
+
+    ul,
+    ol,
+    p {
+        margin: 0;
+        margin-bottom: 1em;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+}
+
+.site-intro__btn {
+    width: fit-content;
+    outline: none;
+    margin: 0 auto;
+    border-radius: 32px;
+}
+
+html.using-keyboard .site-intro__btn:focus {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+html.has-intro body>*:not(.site-intro) {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+html.has-intro {
+    overflow: hidden;
+}

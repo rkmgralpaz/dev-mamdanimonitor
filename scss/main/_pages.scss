@@ -1,0 +1,22 @@
+/*!
+Theme Name: ADL Monitor
+Author: Loyal Team
+Author URI: http://thisisloyal.com/
+Description: ADL Monitor
+Version: 1.0
+*/
+
+@forward 'pages/archive-shared';
+@forward 'pages/archive-filters';
+@forward 'pages/archive-statements';
+@forward 'pages/archive-policies';
+@forward 'pages/archive-personnel';
+@forward 'pages/archive-new-yorkers';
+@forward 'pages/archive-civic-record';
+@forward 'pages/page-archive-blog';
+@forward 'pages/single-side-content-overlay';
+@forward 'pages/single-ny-overlay';
+@forward 'pages/single-statements';
+@forward 'pages/single-policies';
+@forward 'pages/single-personnel';
+@forward 'pages/single-blog';

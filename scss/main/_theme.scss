@@ -1,0 +1,64 @@
+@use '../framework/variables/root';
+
+.theme {
+
+    .theme__text--default {
+        color: var(--text-text-default);
+    }
+
+    .theme__text--highlight {
+        color: var(--text-highlight);
+    }
+
+    .theme__text--secondary {
+        color: var(--text-secondary);
+    }
+
+    .theme__text--body {
+        color: var(--text-highlight);
+    }
+
+    .theme__text--divider {
+        color: var(--divider);
+    }
+
+    .theme__bg--divider {
+        background-color: var(--divider);
+    }
+
+    &.theme--surface-secondary {
+        background-color: var(--surface-secondary);
+    }
+
+    // Utilidades globales para in-a-box backgrounds
+    &.bg-in-a-box-body-1.in-a-box {
+        background: var(--in-a-box-body-1) !important;
+    }
+
+    &.bg-in-a-box-body-2.in-a-box {
+        background: var(--in-a-box-body-2) !important;
+    }
+
+    &.bg-in-a-box-body-3.in-a-box {
+        background: var(--in-a-box-body-3) !important;
+    }
+
+    &.bg-in-a-box-body-4.in-a-box {
+        background: var(--in-a-box-body-4) !important;
+    }
+
+    @import 'themes/theme-1';
+    @import 'themes/theme-2';
+    @import 'themes/theme-3';
+    @import 'themes/theme-4';
+}
+
+body:not(.page--home) .module:first-of-type {
+    margin-top: var(--header-height);
+}
+body.page--home .module.block-hero-dashboard-v2{
+    margin-top: var(--header-height);
+}
+body.page--home .main-nav{
+    background-color: #F8F7F6;
+}

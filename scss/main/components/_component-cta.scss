@@ -1,0 +1,19 @@
+@use '../../framework/variables/root' as *;
+
+.component-cta {
+    display: flex;
+    gap: var(--gap-btw-icon-and-text-sm);
+    flex-wrap: wrap;
+}
+
+.component-cta--align-left {
+    justify-content: flex-start;
+}
+
+.component-cta--align-center {
+    justify-content: center;
+}
+
+.component-cta--align-right {
+    justify-content: flex-end;
+}

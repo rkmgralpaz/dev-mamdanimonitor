@@ -1,0 +1,116 @@
+@use '../framework/variables/root' as *;
+@use './fonts';
+
+.footer {
+
+    padding: var(--margin-body-standard);
+
+    &.footer--surface-secondary {
+        background-color: var(--surface-secondary);
+    }
+
+    .footer__copy {
+        @include fonts.paragraph;
+    }
+
+    .footer__top {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: var(--gap-universal-3xl);
+        flex: 1 0 0;
+        flex-direction: column;
+
+        padding-bottom: var(--margin-universal-2xl);
+
+        @media screen and (min-width: #{$min-width-lg}) {
+            flex-direction: row;
+        }
+    }
+
+    .footer__menu-column {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--gap-btw-bttn-default);
+
+
+    }
+
+    .footer__column--details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--gap-universal-sm);
+        @include fonts.paragraph;
+    }
+
+    .footer__menus {
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        gap: var(--gap-btw-bttn-default);
+        flex: 1 0 0;
+        flex-direction: column;
+
+        @media screen and (min-width: #{$min-width-lg}) {
+            flex-direction: row;
+            gap: var(--gap-universal-lg);
+        }
+    }
+
+
+    .footer__bottom {
+        display: flex;
+        padding: var(--padding-universal-md) 0 90px 0;
+        justify-content: space-between;
+        align-items: flex-start;
+        align-self: stretch;
+        border-top: 1px solid var(--divider);
+        @include fonts.paragraph;
+        flex-direction: column;
+        gap: var(--gap-universal-sm);
+
+        @media screen and (min-width: #{$min-width-lg}) {
+            flex-direction: row;
+        }
+
+    }
+
+    .footer__social {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+
+        svg {
+            width: 24px;
+            height: 24px;
+
+            path {
+                fill: var(--blue-900);
+            }
+        }
+    }
+
+    .footer__logo-svg {
+
+        svg {
+            width: 184px;
+            height: 115px;
+
+            path {
+                fill: var(--blue-900);
+            }
+        }
+
+        @media screen and (min-width: #{$min-width-lg}) {
+            svg {
+                width: 273px;
+                height: 170px;
+            }
+        }
+
+    }
+
+
+}

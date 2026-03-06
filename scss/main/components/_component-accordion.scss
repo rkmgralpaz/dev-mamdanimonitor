@@ -1,0 +1,91 @@
+@use '../fonts';
+
+.component-accordion {
+
+    --acc-icon-color: var(--theme-icon);
+    --acc-icon-bg-color: transparent;
+    --acc-border-color: var(--theme-text-bolder);
+    --acc-bg-color: transparent;
+    --acc-text-color: var(--theme-text-default);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--Gap-universal-xs);
+}
+
+.component-accordion__list {
+    border-top: 1px solid var(--acc-border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.component-accordion__title {
+    border-bottom: 1px solid var(--border-default);
+    padding-bottom: var(--gap-universal-xs);
+}
+
+.component-accordion__item {
+    border-bottom: 1px solid var(--divider);
+}
+
+.component-accordion__button {
+    background: none;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--padding-universal-sm) 0 var(--gap-universal-xs) 0;
+
+    gap: var(--gap-universal-xs);
+}
+
+.component-accordion__item-title {
+    text-align: left;
+}
+
+.component-accordion__button[aria-expanded="true"] .component-accordion__icon {
+    transform: rotate(180deg);
+}
+
+.component-accordion__button[aria-expanded="true"] .component-accordion__icon .icon__expanded {
+    display: block;
+}
+
+.component-accordion__button[aria-expanded="true"] .component-accordion__icon .icon__default {
+    display: none;
+}
+
+.component-accordion__icon {
+    transition: transform 0.4s;
+}
+
+.component-accordion__icon .icon__expanded {
+    display: none;
+}
+
+.component-accordion__panel {
+    overflow: hidden;
+    height: 0;
+    transition: height 0.3s ease;
+    padding: 0;
+}
+
+.component-accordion__body {
+    padding-bottom: var(--Padding-universal-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--Padding-universal-xs);
+    opacity: 1;
+    transition: opacity 0.4s;
+}
+
+.component-accordion__item-text {
+    color: var(--acc-text-color);
+    @include fonts.paragraph;
+    max-width: 85%;
+    padding-bottom: var(--gap-universal-sm);
+        
+}

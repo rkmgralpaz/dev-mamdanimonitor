@@ -1,0 +1,328 @@
+{
+  "post_type": "new-yorkers",
+  "posts": [
+    {
+      "name": "Michael R.",
+      "secondary_information": "51 years old\nConstruction manager\nLong Island City, Queens",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Sarah L.",
+      "secondary_information": "43 years old\nHigh school teacher\nBrooklyn",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Daniel K.",
+      "secondary_information": "58 years old\nAccountant\nUpper West Side, Manhattan",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Emily P.",
+      "secondary_information": "35 years old\nMarketing consultant\nWilliamsburg, Brooklyn",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Jonathan S.",
+      "secondary_information": "62 years old\nReal estate broker\nUpper East Side, Manhattan",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Rachel M.",
+      "secondary_information": "29 years old\nGraduate student\nAstoria, Queens",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Steven H.",
+      "secondary_information": "47 years old\nIT project manager\nForest Hills, Queens",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Laura B.",
+      "secondary_information": "54 years old\nNonprofit administrator\nRiverdale, Bronx",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Andrew T.",
+      "secondary_information": "39 years old\nCivil engineer\nBattery Park City, Manhattan",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+    {
+      "name": "Melissa G.",
+      "secondary_information": "46 years old\nHR director\nPark Slope, Brooklyn",
+      "testimonials": {
+        "layout": "video",
+        "mode": "url",
+        "autoplay": false,
+        "video_url": "https://www.youtube.com/shorts/OoFRbRocIYQ",
+        "plattform": "youtube",
+        "aspect_ratio": "9:16",
+        "poster_default": ""
+      }
+    },
+
+    {
+      "name": "David K.",
+      "secondary_information": "55 years old\nAttorney\nMidtown Manhattan",
+      "testimonials": {
+        "layout": "text",
+        "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who doesn’t want to live in a city where leadership decisions quietly reshape daily life.”",
+        "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who doesn’t want to live in a city where leadership decisions quietly reshape daily life. Over time, those decisions influence safety, opportunity, and the character of the city itself.”"
+      }
+    },
+    {
+      "name": "Hannah W.",
+      "secondary_information": "33 years old\nUrban planner\nDowntown Brooklyn",
+      "testimonials": {
+        "layout": "text",
+        "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from the standpoint of long-term urban stability.”",
+        "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from the standpoint of long-term urban stability. Policies made today quietly shape how livable and resilient the city will be tomorrow.”"
+      }
+    },
+    {
+  "name": "Robert M.",
+  "secondary_information": "61 years old\nRetired civil servant\nStaten Island",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who values institutional stability.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who values institutional stability. Changes in leadership priorities tend to ripple through public services over time.”"
+  }
+},
+{
+  "name": "Lisa T.",
+  "secondary_information": "44 years old\nOperations manager\nTribeca, Manhattan",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a governance point of view.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a governance point of view. Policy direction affects how predictable and functional a city remains.”"
+  }
+},
+{
+  "name": "Benjamin S.",
+  "secondary_information": "37 years old\nManagement consultant\nSoHo, Manhattan",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for professionals working in the city.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for professionals working in the city. Economic confidence depends heavily on consistent leadership signals.”"
+  }
+},
+{
+  "name": "Karen H.",
+  "secondary_information": "50 years old\nSchool administrator\nRiverdale, Bronx",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for families.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for families who depend on stable education and public safety systems.”"
+  }
+},
+{
+  "name": "Thomas W.",
+  "secondary_information": "42 years old\nLogistics coordinator\nSunset Park, Brooklyn",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for working residents.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for working residents. Day-to-day operations in a city reflect long-term policy choices.”"
+  }
+},
+{
+  "name": "Megan L.",
+  "secondary_information": "31 years old\nPublic policy researcher\nMorningside Heights, Manhattan",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from an analytical standpoint.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from an analytical standpoint. Urban outcomes are closely tied to leadership frameworks.”"
+  }
+},
+{
+  "name": "Joseph C.",
+  "secondary_information": "57 years old\nManufacturing supervisor\nMasbeth, Queens",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for long-term employment.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for long-term employment conditions that depend on predictable economic policies.”"
+  }
+},
+{
+  "name": "Ellen R.",
+  "secondary_information": "48 years old\nCompliance officer\nFinancial District, Manhattan",
+  "testimonials": {
+    "layout": "text",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a regulatory standpoint.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a regulatory standpoint. Clear rules and consistent enforcement matter over time.”"
+  }
+},
+    {
+      "name": "Rachel M.",
+      "secondary_information": "41 years old\nHealthcare coordinator\nQueens",
+      "testimonials": {
+        "layout": "image",
+        "image": "http://localhost:10022/wp-content/uploads/Frame-260.webp",
+        "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who wants a city guided by responsibility.”",
+        "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who wants a city guided by responsibility rather than ideology. Those choices affect everyday life in ways people often underestimate.”"
+      }
+    },
+    {
+      "name": "Jonathan S.",
+      "secondary_information": "60 years old\nProperty manager\nUpper East Side, Manhattan",
+      "testimonials": {
+        "layout": "image",
+        "image": "http://localhost:10022/wp-content/uploads/vicky-hladynets-C8Ta0gwPbQg-unsplash-scaled.webp",
+        "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but from anyone who values stability.”",
+        "text": "“I think it’s a very real concern, not only from the Jewish perspective, but from anyone who values stability over experimentation. Cities depend on continuity as much as innovation.”"
+      }
+    }
+,
+    {
+  "name": "Laura P.",
+  "secondary_information": "38 years old\nCommunications specialist\nBrooklyn Heights, Brooklyn",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/pablo-hernandez-atOhrDpTTls-unsplash-e1769451684764.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who expects thoughtful leadership.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone who expects thoughtful leadership. Decisions made at the top eventually shape everyday life in subtle but lasting ways.”"
+  }
+},
+{
+  "name": "Emily S.",
+  "secondary_information": "27 years old\nGraphic designer\nBushwick, Brooklyn",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/kirill-prikhodko-9rBLHLG-LFk-unsplash-e1769451746541.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but for anyone who cares about the future of the city.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but for anyone who cares about the future of the city. Long-term vision matters more than short-term popularity.”"
+  }
+},
+{
+  "name": "Natalie F.",
+  "secondary_information": "45 years old\nHuman resources manager\nPark Slope, Brooklyn",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/medium-shot-woman-looking-back-scaled.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for people who value stability.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for people who value stability and predictability. Cities function best when policies are consistent and grounded.”"
+  }
+},
+{
+  "name": "Sophia D.",
+  "secondary_information": "34 years old\nPolicy analyst\nHarlem, Manhattan",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/Sin-titulo-580-x-738-px.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a civic responsibility standpoint.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a civic responsibility standpoint. Leadership choices influence trust in institutions over time.”"
+  }
+},
+{
+  "name": "Clara H.",
+  "secondary_information": "52 years old\nOffice administrator\nRego Park, Queens",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/Sin-titulo-580-x-738-px-1.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for residents who value continuity.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for residents who value continuity in how a city is managed.”"
+  }
+},
+{
+  "name": "Mark T.",
+  "secondary_information": "48 years old\nOperations director\nLong Island City, Queens",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/stoppressfilm-ZgO-V0Qb0TM-unsplash.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone focused on long-term planning.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for anyone focused on long-term planning rather than short-term gains.”"
+  }
+},
+{
+  "name": "Daniel M.",
+  "secondary_information": "36 years old\nProduct manager\nChelsea, Manhattan",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/jake-nackos-CUYWM4KoFig-unsplash-scaled.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a professional standpoint.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also from a professional standpoint. Economic and social environments are shaped by policy choices.”"
+  }
+},
+{
+  "name": "Carlos R.",
+  "secondary_information": "59 years old\nSmall business owner\nJackson Heights, Queens",
+  "testimonials": {
+    "layout": "image",
+    "image": "http://localhost:10022/wp-content/uploads/carlos-macias-2kKZrcz81To-unsplash-1-scaled.webp",
+    "short_text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for business owners.”",
+    "text": "“I think it’s a very real concern, not only from the Jewish perspective, but also for business owners who rely on predictable regulations and long-term economic stability.”"
+  }
+}
+
+  ]
+}

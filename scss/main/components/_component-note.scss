@@ -1,0 +1,35 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.component-note {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-lg);
+
+    .component-note__text {
+        width: 100%;
+        line-height: var(--line-height-relaxed);
+
+        @include fonts.paragraph;
+
+        .font-small {
+            @include fonts.font-body-sm;
+            color: var(--text-secondary);
+        }
+    }
+
+    .component-note__actions {
+        display: flex;
+        gap: var(--gap-universal-sm);
+    }
+
+    &.component-note--centered {
+        align-items: center;
+        text-align: center;
+    }
+
+    &.component-note--left {
+        align-items: flex-start;
+        text-align: left;
+    }
+}

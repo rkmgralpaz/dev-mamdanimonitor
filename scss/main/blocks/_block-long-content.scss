@@ -1,0 +1,65 @@
+@use '../../framework/variables/root' as *;
+
+.block-long-content {
+
+    .block-long-content__container {
+        display: flex;
+        align-items: flex-start;
+        align-content: flex-start;
+        gap: 32px var(--gap-universal-md);
+        align-self: stretch;
+        flex-wrap: wrap;
+
+        padding: var(--margin-universal-xl) var(--margin-body-standard);
+
+        @media (min-width: $min-width-md) {
+            flex-wrap: nowrap;
+        }
+
+    }
+
+    .block-long-content__header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-md);
+        flex: 0 1 100%;
+
+        @media (min-width: $min-width-md) {
+            flex: 0 1 50%;
+        }
+    }
+
+    .block-long-content__items {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-md);
+        flex: 0 1 100%;
+
+        @media (min-width: $min-width-md) {
+            margin-top: 30px;
+            flex: 0 1 50%;
+        }
+    }
+
+    .block-long-content__media {
+        .component-media--with-margins,
+        .component-media--rommy {
+            padding: var(--margin-universal-xl) var(--margin-body-standard);
+        }
+
+        &:first-child {
+            .component-media--with-margins,
+            .component-media--rommy {
+                padding-bottom: 0;
+            }
+        }
+
+        &:last-child {
+            .component-media--with-margins,
+            .component-media--rommy {
+                padding-top: 0;
+            }
+        }
+    }
+
+}

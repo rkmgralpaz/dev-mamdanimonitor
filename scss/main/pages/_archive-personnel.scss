@@ -1,0 +1,93 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.post-type-archive-personnel {
+
+    .personnel-list{
+        min-height: 75vh;
+    }
+
+    .personnel-item {
+        align-items: center; // Override para personnel
+    }
+
+    .personnel-item__meta {
+        align-items: center; // Override para personnel
+    }
+
+    .personnel-item__title {
+        text-align: center;
+
+        a {
+            transition: color 0.3s;
+
+            &:hover {
+                color: var(--text-highlight);
+            }
+
+            @media (width < 1120px) {
+                color: var(--text-highlight);
+            }
+        }
+    }
+
+    .component-label {
+        background: var(--label-surface-personnel);
+    }
+
+    .personnel-list {
+        padding-bottom: var(--gap-universal-xl);
+    }
+
+    .personnel-list__load-more-btn {
+        width: fit-content;
+        display: block;
+        padding-bottom: var(--padding-universal-xl);
+        margin: 0 auto;
+
+        .btn__text {
+            min-width: 86px;
+        }
+    }
+}
+
+.personnel__mouseover-image{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin-top: -50px;
+    margin-left: -50px;
+    width: 100px;
+    height: 100px;
+    z-index: 3;
+    background-color: rgba(gray, 0.2);
+    background-image: url("data:image/svg+xml,%3Csvg style='filter:invert(1)' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z' opacity='.25'/%3E%3Cpath d='M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z'%3E%3CanimateTransform attributeName='transform' type='rotate' dur='0.75s' values='0 12 12;360 12 12' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+    background-position: center;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    @media (width < 1024px) {
+        width: 75px;
+        height: 75px;
+    }
+    &.personnel__mouseover-image--visible{
+        transition: opacity 0.2s ease;
+        visibility: visible;
+        opacity: 1;
+    }
+    .mouseover-image__img{
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: top center;
+        background-color: coral;
+        opacity: 0;
+        &.mouseover-image__img--loaded{
+            transition: opacity 0.2s ease;
+            opacity: 1;
+        }
+    }
+}

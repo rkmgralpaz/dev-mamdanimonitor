@@ -1,0 +1,85 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.component-details-lists__title {
+    padding-bottom: var(--gap-universal-xs);
+    border-bottom: 1px solid var(--border-default);
+}
+
+.component-details-lists__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.component-details-lists__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: var(--padding-universal-sm);
+    padding-bottom: var(--padding-universal-sm);
+    border-bottom: 1px solid var(--divider);
+
+    &:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    @media (min-width: #{$min-width-lg}) {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--padding-universal-sm);
+    }
+}
+
+.component-details-lists__left {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.component-details-lists__number {
+    flex-shrink: 0;
+    width: 24px;
+}
+
+.component-details-lists__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    width: var(--size-size-icon-micro);
+    height: var(--size-size-icon-micro);
+    position: relative;
+    top: 6px;
+
+    svg path {
+        stroke: var(--text-highlight);
+    }
+}
+
+.component-details-lists__item-title {
+    flex: 1;
+}
+
+.component-details-lists__item-text {
+    @include fonts.paragraph;
+
+    a {
+        color: var(--text-highlight);
+        text-decoration: underline;
+
+        &:hover {
+            text-decoration: none;
+        }
+    }
+}
+
+// Variante: text-only (sin número ni ícono)
+.component-details-lists--text-only {
+    .component-details-lists__item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+
+        @media (min-width: #{$min-width-lg}) {
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+    }
+}

@@ -1,0 +1,68 @@
+.row[class*="layout-5--"] {
+
+    display: flex;
+    width: 100%;
+    padding: var(--margin-universal-2xl) var(--margin-body-standard);
+    flex-direction: column;
+    gap: var(--gap-universal-3xl);
+
+    @media screen and (width > 1119px) {
+        flex-direction: row;
+        gap: 0;
+        justify-content: space-between;
+    }
+
+
+    .subrow-1 {
+        max-width: 450px;
+        padding-right: var(--margin-universal-2xl);
+
+        @media screen and (width > 699px) {
+            padding-right: 0;
+        }
+
+        @media screen and (width > 1119px) {
+            max-width: 450px;
+            padding-right: var(--margin-universal-lg);
+            flex: 1 0 0;
+        }
+
+        .item-1 {}
+    }
+
+    .subrow-2 {
+        max-width: 720px;
+        margin-left: auto;
+
+        @media screen and (width > 1119px) {
+            margin-left: 0;
+
+            min-width: 720px;
+            max-width: 720px;
+            padding: 0 var(--margin-universal-2xl);
+            flex: 1 0 0;
+        }
+
+        .item-2 {}
+    }
+
+    &.layout-5--video-text {
+        .subrow-2 {}
+    }
+
+    &.layout-5--video-image {
+        .subrow-2 {
+            max-width: 880px;
+            margin-left: auto;
+
+            @media screen and (width > 1119px) {
+                margin-left: 0;
+
+                min-width: 720px;
+                max-width: 880px;
+                padding: 0 var(--margin-universal-2xl);
+                flex: 1 0 0;
+            }
+        }
+    }
+}

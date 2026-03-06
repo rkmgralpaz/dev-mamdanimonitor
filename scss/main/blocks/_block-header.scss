@@ -1,0 +1,14 @@
+@use '../../framework/variables/root' as *;
+
+.block-header {
+    display: flex;
+    padding: var(--margin-universal-xl) var(--margin-body-standard);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    // Remove padding-bottom when followed by block-embed-code with remove-pt class
+    &:has(+ .block-embed-code--remove-pt) {
+        padding-bottom: 0;
+    }
+}

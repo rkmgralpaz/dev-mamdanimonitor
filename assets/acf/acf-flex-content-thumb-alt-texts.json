@@ -1,0 +1,10 @@
+{
+  "acf-flex-content-thumb-header": "Header with label, title, description and CTA buttons",
+  "acf-flex-content-thumb-banner-vertical": "Vertical banner with optional media background, overlay, title and puffy buttons",
+  "acf-flex-content-thumb-long-content": "Versatile content module with multimedia, text, buttons, and lists",
+  "acf-flex-content-thumb-list": "List module displaying content cards in a responsive grid with optional footer notes and CTA buttons",
+  "acf-flex-content-thumb-features": "Feature cards with icons, numbers or images in a responsive grid layout with alignment options",
+  "acf-flex-content-thumb-related-blog": "Horizontal carousel of related blog posts with peek effect, navigation arrows and touch swipe",
+  "acf-flex-content-thumb-embed-code": "Paste an iframe embed code (forms, videos and others)",
+  "acf-flex-content-thumb-civic-record": "Horzontal slider with latest Civic Record posts"
+}

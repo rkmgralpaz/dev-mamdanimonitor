@@ -1,0 +1,80 @@
+.component-filter-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    position: relative;
+}
+
+// Input (visually hidden but accessible for keyboard)
+.component-filter-radio__input {
+    position: absolute;
+    opacity: 0;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    z-index: 1;
+    left: 0;
+}
+
+// Label text
+.component-filter-radio__label {
+    position: relative;
+    padding-left: 24px;
+    cursor: pointer;
+    user-select: none;
+
+    // Círculo personalizado
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 16px;
+        height: 16px;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        background-color: transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease, outline 0.2s ease;
+    }
+}
+
+// Estado checked
+.component-filter-radio__input:checked+.component-filter-radio__label {
+    &::before {
+        background-color: currentColor;
+    }
+}
+
+// Estado hover
+.component-filter-radio:hover .component-filter-radio__label::before {
+    // Puedes agregar un efecto hover aquí si querés
+}
+
+// Estado focus (para accesibilidad con teclado)
+.component-filter-radio__input:focus+.component-filter-radio__label::before {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+// Focus visible solo cuando se usa teclado (no mouse)
+.component-filter-radio__input:focus:not(:focus-visible)+.component-filter-radio__label::before {
+    outline: none;
+}
+
+.component-filter-radio__input:focus-visible+.component-filter-radio__label::before {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+// Estado disabled
+.component-filter-radio__input:disabled+.component-filter-radio__label {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.component-filter-radio__input:disabled {
+    cursor: not-allowed;
+}

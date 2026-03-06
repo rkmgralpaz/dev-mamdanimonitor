@@ -1,0 +1,345 @@
+// ══════════ Body ══════════
+
+@mixin font-body-xs {
+  font-family: var(--body-xs-font-family);
+  font-weight: var(--body-xs-font-weight);
+  font-size: var(--body-xs-font-size);
+}
+
+.font-body-xs {
+  @include font-body-xs;
+}
+
+
+
+@mixin font-body-sm {
+  font-family: var(--body-sm-font-family);
+  font-weight: var(--body-sm-font-weight);
+  font-size: var(--body-sm-font-size);
+  line-height: 140%;
+  letter-spacing: 0.3px;
+}
+
+.font-body-sm {
+  @include font-body-sm;
+}
+
+@mixin font-body-md {
+  font-family: var(--body-md-font-family);
+  font-weight: var(--body-md-font-weight);
+  font-size: var(--body-md-font-size);
+  line-height: 140%;
+}
+
+.font-body-md {
+  @include font-body-md;
+}
+
+@mixin font-body-md-loose {
+  font-family: var(--body-md-font-family);
+  font-weight: var(--body-md-font-weight);
+  font-size: var(--body-md-font-size);
+  line-height: 130%;
+  letter-spacing: -0.24px;
+}
+
+.font-body-md-loose {
+  @include font-body-md;
+}
+
+@mixin font-body-lg {
+  font-family: var(--body-lg-font-family);
+  font-weight: var(--body-lg-font-weight);
+  font-size: var(--body-lg-font-size);
+}
+
+.font-body-lg {
+  @include font-body-lg;
+}
+
+@mixin font-body-lg-loose {
+  font-family: var(--body-lg-font-family);
+  font-weight: var(--body-lg-font-weight);
+  font-size: var(--body-lg-font-size);
+  line-height: 160%;
+  letter-spacing: 0.36px;
+}
+
+.font-body-lg-loose {
+  @include font-body-lg-loose;
+}
+
+@mixin font-body-xl {
+  font-family: var(--body-xl-font-family);
+  font-weight: var(--body-xl-font-weight);
+  font-size: var(--body-xl-font-size);
+}
+
+.font-body-xl {
+  @include font-body-xl;
+}
+
+// ══════════ Label ══════════
+
+@mixin font-label-xs {
+  font-family: var(--label-xs-font-family);
+  font-weight: var(--label-xs-font-weight);
+  font-size: var(--label-xs-font-size);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.64px;
+}
+
+.font-label-xs {
+  @include font-label-xs;
+}
+
+@mixin font-label-sm {
+  font-family: var(--label-sm-font-family);
+  font-weight: var(--label-sm-font-weight);
+  font-size: var(--label-sm-label-sm-font-size);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.64px;
+}
+
+.font-label-sm {
+  @include font-label-sm;
+}
+
+@mixin font-label-md {
+  font-family: var(--label-md-font-family);
+  font-weight: var(--label-md-font-weight);
+  font-size: var(--label-md-font-size);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.64px;
+}
+
+.font-label-md {
+  @include font-label-md;
+}
+
+@mixin font-label-lg {
+  font-family: var(--label-lg-font-family);
+  font-weight: var(--label-lg-font-weight);
+  font-size: var(--label-lg-font-size);
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.64px;
+}
+
+.font-label-lg {
+  @include font-label-lg;
+}
+
+// ══════════ Heading ══════════
+
+@mixin font-heading-xs {
+  font-family: var(--heading-xs-font-family);
+  font-weight: var(--heading-xs-font-weight);
+  font-size: var(--heading-xs-font-size);
+}
+
+.font-heading-xs {
+  @include font-heading-xs;
+}
+
+@mixin font-heading-sm {
+  font-family: var(--heading-sm-font-family);
+  font-weight: var(--heading-sm-font-weight);
+  font-size: var(--heading-sm-font-size);
+}
+
+.font-heading-sm {
+  @include font-heading-sm;
+}
+
+@mixin font-heading-md {
+  font-family: var(--heading-md-font-family);
+  font-weight: var(--heading-md-font-weight);
+  font-size: var(--heading-md-font-size);
+}
+
+.font-heading-md {
+  @include font-heading-md;
+}
+
+@mixin font-heading-lg {
+  font-family: var(--heading-lg-font-family);
+  font-weight: var(--heading-lg-font-weight);
+  font-size: var(--heading-lg-font-size);
+}
+
+.font-heading-lg {
+  @include font-heading-lg;
+}
+
+@mixin font-heading-xl {
+  font-family: var(--heading-xl-font-family);
+  font-weight: var(--heading-xl-font-weight);
+  font-size: var(--heading-xl-font-size);
+  line-height: 120%;
+  letter-spacing: -0.4px;
+}
+
+.font-heading-xl {
+  @include font-heading-xl;
+}
+
+@mixin font-heading-2xl {
+  font-family: var(--heading-xl-font-family);
+  font-weight: var(--heading-2xl-font-weight);
+  font-size: var(--heading-2xl-font-size);
+  line-height: 120%;
+  letter-spacing: -0.4px;
+}
+
+.font-heading-2xl {
+  @include font-heading-2xl;
+}
+
+// ══════════ Display ══════════
+
+@mixin font-display-xs {
+  font-family: var(--display-xs-font-family);
+  font-weight: var(--display-xs-font-weight);
+  font-size: var(--display-xs-font-size);
+}
+
+.font-display-xs {
+  @include font-display-xs;
+}
+
+@mixin font-display-sm {
+  font-family: var(--display-sm-font-family);
+  font-weight: var(--display-sm-font-weight);
+  font-size: var(--display-sm-font-size);
+  line-height: 100%;
+  letter-spacing: -0.72px;
+  text-transform: uppercase;
+}
+
+.font-display-sm {
+  @include font-display-sm;
+}
+
+@mixin font-display-md {
+  font-family: var(--display-md-font-family);
+  font-weight: var(--display-md-font-weight);
+  font-size: var(--display-md-font-size);
+}
+
+.font-display-md {
+  @include font-display-md;
+}
+
+@mixin font-display-lg {
+  font-family: var(--display-lg-font-family);
+  font-weight: var(--display-lg-font-weight);
+  font-size: var(--display-lg-font-size);
+
+  line-height: 105%;
+  letter-spacing: -1.2px;
+  text-transform: uppercase;
+}
+
+.font-display-lg {
+  @include font-display-lg;
+}
+
+@mixin font-display-xl {
+  font-family: var(--display-xl-font-family);
+  font-weight: var(--display-xl-font-weight);
+  font-size: var(--display-xl-font-size);
+}
+
+.font-display-xl {
+  @include font-display-xl;
+}
+
+
+// ══════════ Others ══════════
+
+.font-uppercase {
+  text-transform: uppercase;
+}
+
+.font-italic {
+  font-style: italic;
+}
+
+.text-center {
+  text-align: center;
+}
+
+@mixin font-underline {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 3.5px;
+}
+
+.font-underline {
+  @include font-underline;
+}
+
+.max-widht-text-heading {
+  max-width: var(--max-widht-text-heading);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.max-widht-text-body {
+  max-width: var(--max-widht-text-heading);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.max-widht-text-display {
+  max-width: var(--max-widht-text-heading);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+@mixin paragraph {
+  a {
+    @include font-underline;
+  }
+
+  p {
+    margin-top: 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  ul,
+  ol {
+    margin-bottom: 0.6em;
+    padding-left: 1.2em; //0.9em;
+    text-align: left;
+
+    li {
+      margin-bottom: 0; //0.6em;
+    }
+  }
+
+  ul {
+    li {
+      list-style-type: disc;
+    }
+  }
+
+  ol {
+    li {
+      list-style: auto;
+    }
+  }
+}

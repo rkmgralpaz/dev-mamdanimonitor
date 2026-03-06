@@ -1,0 +1,49 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.component-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-md);
+    width: 100%;
+
+    .component-header__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-md);
+    }
+
+    .component-header__title-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-sm);
+    }
+
+    .component-header__blurb {
+        @include fonts.paragraph;
+    }
+
+    .component-header__actions {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &.component-header--centered {
+        align-items: center;
+        text-align: center;
+
+        .component-header__text,
+        .component-header__actions {
+            align-items: center;
+        }
+    }
+
+    &.component-header--left {
+        align-items: flex-start;
+
+        .component-header__text,
+        .component-header__actions {
+            align-items: flex-start;
+        }
+    }
+}

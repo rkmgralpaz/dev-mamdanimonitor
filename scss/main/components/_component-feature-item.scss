@@ -1,0 +1,119 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts' as fonts;
+
+.component-feature-item {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    border-left: 1px solid var(--divider);
+    padding-left: var(--padding-universal-sm);
+
+    @media (max-width: 1119px) {
+        border-left-color: var(--border-default);
+    }
+
+    .component-feature-item__container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-xs);
+        width: 100%;
+    }
+
+    .component-feature-item__graphic {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .component-feature-item__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: var(--size-size-icon-puffy);
+        height: var(--size-size-icon-puffy);
+        aspect-ratio: 1/1;
+
+        svg {
+            width: 100%;
+            height: 100%;
+
+            path {
+                stroke: var(--text-highlight);
+            }
+        }
+    }
+
+    .component-feature-item__image {
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+    }
+
+    .component-feature-item__content {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-2xs, 8px);
+        width: 100%;
+    }
+
+
+    .component-feature-item__text {
+        @include fonts.paragraph;
+    }
+
+    // Variantes por alineamiento
+    &.component-feature-item--centered {
+        align-items: center;
+        border-left: none;
+        padding-left: 0;
+
+        .component-feature-item__container {
+            align-items: center;
+        }
+
+        .component-feature-item__graphic {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .component-feature-item__content {
+            align-items: center;
+            text-align: center;
+        }
+    }
+
+    &.component-feature-item--left {
+        align-items: flex-start;
+
+        .component-feature-item__container {
+            align-items: flex-start;
+        }
+
+        .component-feature-item__graphic,
+        .component-feature-item__content {
+            align-items: flex-start;
+            text-align: left;
+        }
+    }
+
+    // Variantes por tipo
+    &.component-feature-item--image {
+        .component-feature-item__image {
+            height: 250px;
+        }
+    }
+}

@@ -1,0 +1,242 @@
+// ============================================================================
+// Component: Floating Action Bar
+// ============================================================================
+// Barra flotante con botones Take Action y Share
+// Floating bar with Take Action and Share buttons
+// ============================================================================
+
+.component-floating-action-bar {
+
+    /* define colores para testear colisión y pordentajes de colisión */
+    --target-color-1: var(--blue-600);
+    /* var(--buttons-primary-fill-default); */
+    --min-collision-percent-1: 10;
+    --target-color-2: var(--blue-900);
+    --min-collision-percent-2: 10;
+
+    position: fixed;
+    bottom: var(--margin-body-standard);
+    left: var(--margin-body-standard);
+
+    z-index: 10000;
+
+    // Estado inicial: invisible
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    visibility: hidden;
+
+    // Estado visible (se activa vía JS)
+    &.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+        visibility: visible;
+    }
+}
+
+.floating-action-bar {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 8px;
+}
+
+// Botón Take Action
+.floating-action-bar__take-action {
+    // Estilos heredados de get_button con clase btn--primary btn--puffy
+    white-space: nowrap;
+}
+
+// Wrapper del botón Share + menú social
+.floating-action-bar__share-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    &.floating-action-bar__share-wrapper--hide{
+        display: none !important;
+        button, a{
+            visibility: hidden !important;
+        }
+    }
+}
+
+// Botón Share
+.floating-action-bar__share-btn {
+    white-space: nowrap;
+    transition: border-radius 0.3s ease;
+
+    // Cuando el menú está abierto, ajustar border-radius
+    &.is-active {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+}
+
+// Menú de redes sociales
+.floating-action-bar__social-menu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0px;
+    margin-left: 8px;
+
+    // Estado inicial: contraído e invisible
+    opacity: 0;
+    /* transform: scaleX(0); */
+    transform-origin: left center;
+    pointer-events: none;
+    cursor: default;
+    width: 0;
+    overflow: hidden;
+
+
+    /* transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); */
+
+    transition: opacity 0.5s 0.1s, gap 0.5s 0.1s;
+
+    .btn {
+        transition: transform 0.3s ease-out;
+        transform: translateX(-40px);
+        /* &:nth-last-of-type(1){
+            transition-delay: 0.2s;
+        }
+        &:nth-last-of-type(2){
+            transition-delay: 0.15s;
+        }
+        &:nth-last-of-type(3){
+            transition-delay: 0.1s;
+        }
+        &:nth-last-of-type(4){
+            transition-delay: 0.05s;
+        }
+        &:nth-last-of-type(5){
+            
+        } */
+    }
+
+    // Estado visible
+    &.is-open {
+        gap: 8px;
+        opacity: 1;
+        overflow: visible;
+        width: auto;
+        transform: scaleX(1);
+        pointer-events: all;
+
+        .btn {
+            transform: translateX(0);
+        }
+    }
+}
+
+// Feedback "Link copied"
+.floating-action-bar__copied-feedback {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    bottom: 0;
+
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleX(0);
+    transform-origin: left center;
+    
+
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &.is-visible {
+        opacity: 1;
+        transform: scaleX(1);
+        visibility: visible;
+    }
+}
+
+
+.floating-action-bar__social-menu {
+    color: var(--neutral-200) !important;
+}
+
+.floating-action-bar__copied-feedback {
+    color: var(--blue-900) !important;
+}
+
+.floating-action-bar__social-menu .btn {
+    border: none !important;
+
+    &:not(.js-copy-link) {
+        svg path {
+            fill: currentColor !important;
+            stroke: none !important;
+        }
+    }
+
+    &.js-copy-link {
+        svg path {
+            fill: none !important;
+            stroke: currentColor !important;
+        }
+    }
+
+    .btn__holder {
+        border: none !important;
+        background-color: var(--blue-600);
+    }
+
+    &:hover {
+        .btn__holder {
+            background-color: var(--blue-900);
+        }
+    }
+}
+
+
+.component-floating-action-bar.colliding-1 {
+    .btn__holder {
+        background-color: var(--blue-700);
+    }
+
+    .floating-action-bar__copied-feedback {
+        color: var(--neutral-200) !important;
+    }
+}
+
+.component-floating-action-bar.colliding-2 {
+    .btn:hover .btn__holder {
+        background-color: var(--blue-700);
+    }
+
+    .floating-action-bar__copied-feedback {
+        color: var(--neutral-200) !important;
+    }
+}
+
+.component-floating-action-bar.colliding-1.colliding-2 {
+    .btn:hover .btn__holder {
+        background-color: var(--blue-400);
+    }
+
+    .floating-action-bar__social-menu .btn {
+        .btn__holder {
+            background-color: var(--blue-700);
+        }
+
+        &:hover .btn__holder {
+            background-color: var(--blue-400);
+        }
+    }
+}

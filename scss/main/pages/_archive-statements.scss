@@ -1,0 +1,122 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+// Statements specific styles
+// ------------------------------
+
+.post-type-archive-statements {
+
+
+    .component-label {
+        background: var(--label-surface-statements);
+    }
+
+    .statements-list{
+        min-height: 75vh;
+    }
+
+    .statement-item__blurb-extract,
+    .statement-item__blurb {
+        @include fonts.paragraph;
+
+        transition: color 0.3s;
+        .font-color-1 {
+            color: var(--text-highlight);
+        }
+    }
+
+    .statement-item__blurb .font-color-1 {
+        color: var(--text-primary);
+    }
+
+    .statement-item {
+        
+
+        gap: var(--gap-universal-sm); // Override gap específico
+
+        &:not(:last-child) {
+            border-bottom: 1px solid var(--divider);
+        }
+
+        a.statement-item__permalink{
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-universal-sm);
+        
+            &:hover{
+                .statement-item__blurb-extract{
+                    color: var(--text-highlight);
+                }
+            }
+        }
+
+        @media (max-width: calc(#{$min-width-lg} - 1px)) {
+            
+            padding-top: 0;
+            padding-bottom: var(--gap-universal-3xl);
+
+            &:not(:last-child) {
+                border-bottom: 0;
+            }
+
+            // Reorganizar orden en mobile
+            .statement-item__meta {
+                order: 1;
+            }
+
+            .statement-item__labels--mobile {
+                order: 2;
+            }
+
+            .statement-item__blurb-extract {
+                order: 3;
+            }
+
+            .statement-item__small-blurb {
+                order: 4;
+            }
+
+            .statement-item__footer {
+                order: 5;
+            }
+        }
+    }
+
+    .statement-item__meta {
+        align-items: flex-start; // Override para statements
+    }
+
+    .statement-item__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        align-self: stretch;
+    }
+
+    // Mostrar/ocultar labels según viewport
+    .statement-item__labels--mobile {
+        display: block;
+
+        @media (min-width: $min-width-lg) {
+            display: none;
+        }
+    }
+
+    .statement-item__labels--desktop {
+        display: none;
+
+        @media (min-width: $min-width-lg) {
+            display: block;
+        }
+    }
+
+    .statement-list__load-more-btn{
+        width: fit-content;
+        display: block;
+        padding-bottom: var(--padding-universal-xl);
+        margin: 0 auto;
+        .btn__text{
+            min-width: 86px;
+        }
+    }
+}

@@ -1,0 +1,7 @@
+ .component-labels {
+     display: inline-flex;
+     flex-wrap: wrap;
+     align-items: center;
+     gap: var(--gap-btw-labels);
+     justify-content: center;
+ }

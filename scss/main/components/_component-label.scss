@@ -1,0 +1,11 @@
+.component-label {
+    display: flex;
+    height: var(--size-size-label);
+    padding: 0 var(--padding-label);
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--corner-radius-rad-label);
+    background: var(--label-surface);
+    color: var(--label-text);
+    letter-spacing: 0.45px;
+}

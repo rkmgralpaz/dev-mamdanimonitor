@@ -1,0 +1,30 @@
+@use '../../framework/variables/root' as *;
+
+.component-buttons {
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: var(--gap-btw-bttn-default);
+    align-self: stretch;
+    flex-wrap: wrap;
+
+    &.component-buttons--group {}
+
+    &.component-buttons--dock {
+        flex-direction: column;
+    }
+
+    &.component-buttons--align-left {
+        justify-content: left;
+    }
+
+    &.component-buttons--align-center {
+        justify-content: center;
+    }
+
+    &.component-buttons--align-right {
+        justify-content: right;
+    }
+}

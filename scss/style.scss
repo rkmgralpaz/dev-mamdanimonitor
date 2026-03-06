@@ -1,0 +1,28 @@
+/*!
+Theme Name: ADL Monitor
+Author: ADL
+Author URI: https://mamdanimonitor.com/
+Description: ADL Monitor
+Version: 1.0
+*/
+@forward 'framework/variables/root';
+@forward 'framework/variables/min-width-md';
+@forward 'framework/variables/min-width-lg';
+@forward 'framework/variables/min-width-xl';
+@forward 'framework/font-face';
+@forward 'framework/reset';
+@forward 'framework/general';
+@forward 'main/fonts';
+@forward 'main/theme';
+@forward 'main/globals/animate';
+@forward 'main/globals/buttons';
+@forward 'main/globals/cursor';
+@forward 'main/components';
+@forward 'main/blocks';
+@forward 'main/pages'; 
+@forward 'main/main'; 
+@forward 'main/footer';
+@forward 'main/header';
+@forward 'main/buttons-demo';
+@forward 'main/components';
+@forward 'main/site-intro'; 

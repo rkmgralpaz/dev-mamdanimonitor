@@ -1,0 +1,279 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.post-type-archive-new-yorkers {
+    margin-top: var(--header-height);
+
+    .new-yorkers-item {
+        margin-bottom: var(--gap-universal-lg);
+        user-select: none;
+    }
+
+    .new-yorkers-item__info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--gap-btw-text);
+        align-self: stretch;
+        pointer-events: none;
+        a{
+            pointer-events: all;
+            cursor: none;
+        }
+    }
+
+    .new-yorkers-item__testimonials {
+        display: flex;
+        flex-direction: column;
+        gap: var(--gap-universal-md);
+    }
+
+    .new-yorkers-item__testimonial--video {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        flex: 1 0 0;
+    }
+
+    .new-yorkers-item__testimonial-video-thumb {
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        background-color: rgba(black, 0.14);
+        line-height: 0;
+        padding: 0;
+        border: none;
+        aspect-ratio: 109/138;
+
+        img,
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            pointer-events: none;
+        }
+    }
+
+    .new-yorkers-item__testimonial-video {
+        width: 100%;
+        aspect-ratio: 9/16;
+        position: relative;
+        overflow: hidden;
+        background-color: rgba(black, 0.14);
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+    }
+
+    .new-yorkers-item__testimonial--image {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: relative;
+
+        *:not(a):nor(.testimonial-quote-box){
+            pointer-events: none;
+        }
+
+        .testimonial-image-wrapper {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 11 / 14;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        .testimonial-quote-box {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--background);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+            padding: 20px;
+            /* cursor: pointer; */
+
+            .testimonial-quote-icon {
+                margin: 0;
+                transition: all 0.4s ease;
+                flex-shrink: 0;
+
+                svg {
+                    width: 32px;
+                    height: 21px;
+                    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+                    display: block;
+                    fill: var(--icon-highlight);
+                }
+            }
+
+            .new-yorkers-item__testimonial-text {
+                height: 0;
+                overflow: hidden;
+                transition: height 0.4s ease;
+                margin-top: 0;
+                text-align: left;
+                width: 100%;
+                user-select: none;
+
+                pointer-events: none;
+
+                *:not(a){
+                    pointer-events: none;
+                }
+                a{
+                    pointer-events: all;
+                }
+
+                // Estilos para las palabras
+                // Sobrescribimos el comportamiento global de .is-visible para que solo reaccione al hover
+                .word-reveal {
+                    opacity: 0 !important; // Forzar oculto inicial
+                    transform: translateY(10px);
+                    display: inline-block;
+                    transition: opacity 0.4s ease, transform 0.4s ease;
+                    will-change: opacity, transform;
+                    pointer-events: none;
+                }
+
+                // Anular efecto del global .is-visible
+                &.is-visible .word-reveal {
+                    opacity: 0 !important;
+                    transform: translateY(10px);
+                }
+            }
+        }
+
+        &:hover {
+            .testimonial-quote-box {
+                width: 100%;
+                height: 100%;
+                padding: 30px;
+                justify-content: space-between;
+                align-items: flex-end;
+
+                .testimonial-quote-icon {
+                    margin-bottom: 0;
+
+                    svg {
+                        width: 83px;
+                        height: 54px;
+                    }
+                }
+
+                .new-yorkers-item__testimonial-text {
+                    height: auto;
+                    // opacidad y transform manejados por palabras
+                    align-self: flex-start;
+                    margin-top: auto;
+
+
+                    // Disparar animación de palabras
+                    // Forzar visible en hover
+                    .word-reveal {
+                        opacity: 1 !important;
+                        transform: translateY(0);
+
+                        // Loop extendido para cubrir textos largos
+                        @for $i from 1 through 200 {
+                            &:nth-child(#{$i}) {
+                                transition-delay: #{0.2 + ($i * 0.03)}s;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    .new-yorkers-item__testimonial--text {
+        background-color: var(--background);
+        padding: 16px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        aspect-ratio: 65/83;
+
+        .new-yorkers-item__testimonial-text {
+
+
+            pointer-events: none;
+
+            // Word reveal animation for viewport trigger
+            .word-reveal {
+                opacity: 0;
+                transform: translateY(10px);
+                display: inline-block;
+                transition: opacity 0.4s ease, transform 0.4s ease;
+                will-change: opacity, transform;
+                pointer-events: none;
+            }
+
+            // Animate words when visible in viewport
+            &.is-visible .word-reveal {
+                opacity: 1;
+                transform: translateY(0);
+
+                // Staggered animation delays
+                @for $i from 1 through 200 {
+                    &:nth-child(#{$i}) {
+                        transition-delay: #{0.05 + ($i * 0.03)}s;
+                    }
+                }
+            }
+        }
+    }
+
+    // Grid Layout System
+    .grid {
+        display: flex;
+        flex-direction: column;
+        // border: 1px solid red;
+        width: 100%;
+        max-width: 1920px;
+        margin: 0 auto;
+
+        @import '../new-yorkers/layout-1';
+        @import '../new-yorkers/layout-2';
+        @import '../new-yorkers/layout-4';
+        @import '../new-yorkers/layout-5';
+    }
+
+    .new-yorkers-list__load-more-btn {
+        width: fit-content;
+        display: block;
+        padding-bottom: var(--padding-universal-xl);
+        margin: 40px auto;
+
+        .btn__text {
+            min-width: 86px;
+        }
+    }
+}
+
+#archive-header-new-yorkers{
+    margin-bottom: 0;
+    padding-bottom: 0;
+}

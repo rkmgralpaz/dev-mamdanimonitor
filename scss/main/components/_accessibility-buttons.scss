@@ -1,0 +1,57 @@
+// Skip to content and Open main nav buttons
+.skip-to-content-btn,
+.open-main-nav-btn {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    padding: 20px;
+    background-color: #2a2a2a;
+    color: white;
+    font-family: 'roboto', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    border: 2px solid #2a2a2a;
+    cursor: pointer;
+    transition: top 0.3s ease, background-color 0.2s ease;
+    white-space: nowrap;
+
+    &:focus,
+    &:focus-visible {   
+        top: var(--Margins-universal-xs, 1rem);
+        outline: 3px solid var(--text-bolder);
+        outline-offset: 3px;
+    }
+
+    &:active {
+        transform: translateX(-50%) scale(0.98);
+    }
+}
+
+.open-main-nav-btn {
+    left: auto;
+    right: var(--margin-body-standard);
+    transform: none;
+
+    @media screen and (min-width: 700px) {
+        right: var(--margin-body-standard);
+    }
+
+    &:focus,
+    &:focus-visible {
+        transform: none;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+// Hide on print
+@media print {
+    .skip-to-content-btn,
+    .open-main-nav-btn {
+        display: none;
+    }
+}

@@ -1,0 +1,43 @@
+.max-width {
+    max-width: var(--vp-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page--buttons-demo {
+    padding: var(--margin-body-standard, 40px);
+    margin-top: var(--header-height);
+}
+
+.demo__details {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 1em;
+    gap: 1em;
+}
+
+.demo__fonts {
+    margin-bottom: 2em;
+}
+
+.demo {
+    display: flex;
+}
+
+// main {
+//     padding-top: var(--header-height);
+// }
+
+.max-width-text-sm {
+    max-width: var(--max-width-text-sm);
+}
+
+.max-width-text-2xl {
+    max-width: var(--max-width-text-2xl);
+}
+
+.max-width-text-default {
+
+    max-width: var(--max-width-text-default);
+}

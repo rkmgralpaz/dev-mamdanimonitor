@@ -1,0 +1,72 @@
+@use '../../framework/variables/root' as *;
+@use '../fonts';
+
+.component-text {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .component-text__content {
+        @include fonts.paragraph;
+
+        .font-color-1 {
+            color: var(--text-highlight);
+        }
+
+        p {
+            margin-bottom: var(--gap-universal-md);
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            margin-bottom: var(--gap-universal-sm);
+            margin-top: var(--gap-universal-lg);
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        ul,
+        ol {
+            margin-bottom: var(--gap-universal-md);
+            padding-left: var(--gap-universal-lg);
+
+            li {
+                margin-bottom: var(--gap-universal-xs);
+            }
+        }
+
+        a {
+            color: inherit;
+            text-decoration: underline;
+            transition: opacity 0.3s ease;
+
+            &:hover {
+                opacity: 0.7;
+            }
+        }
+
+        blockquote {
+            border-left: 2px solid currentColor;
+            padding-left: var(--gap-universal-md);
+            margin: var(--gap-universal-md) 0;
+            font-style: italic;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: var(--gap-universal-md) 0;
+        }
+    }
+}

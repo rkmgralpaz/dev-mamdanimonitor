@@ -1,0 +1,214 @@
+.single-policies__back-btn-wrapper {
+    padding-top: var(--header-height);
+    margin-bottom: -40px;
+    display: none;
+}
+.single-policies.single-policies--no-hash {
+    min-height: 100vh;
+    padding: var(--margin-universal-md);
+    background-color: var(--surface-surface-body);
+
+    & .single-policies__back-btn-wrapper {
+        display: block;
+    }
+}
+
+.single-policies__header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.single-policies__top {
+    padding-top: var(--gap-universal-xl);
+}
+
+.single-policies__quote-icon {
+    margin-bottom: var(--gap-universal-md);
+
+    & svg path {
+        fill: var(--text-highlight);
+    }
+}
+
+.single-policies__labels {
+    padding-left: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    & .component-labels {
+        justify-content: flex-end;
+    }
+
+    & .component-label {
+        border: solid 1px;
+        background-color: transparent !important;
+    }
+}
+
+.single-policies__title {
+    //padding: var(--gap-universal-md) 0;
+    padding-top: 20px;
+    color: var(--text-highlight);
+
+    & .font-color-1 {
+        color: var(--text-highlight);
+    }
+}
+
+.single-policies__date {
+    color: var(--text-highlight);
+}
+
+.single-policies__context {
+    
+    @media (width >= 1024px) {
+        width: 50%;
+    }
+
+    p {
+        margin: 0;
+        margin-bottom: 1em;
+
+        &:last-child {
+            /* margin-bottom: 0; */
+        }
+    }
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        text-decoration-thickness: 1px;
+    }
+}
+
+.single-policies__cta-btn {
+    margin-top: var(--gap-universal-sm);
+
+    @media (width < 1024px) {
+        margin-top: var(--gap-universal-md);
+    }
+}
+
+.single-policies__columns {
+    padding-top: var(--gap-universal-2xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-universal-sm);
+
+    @media (width < 1024px) {
+        padding-top: var(--gap-universal-md);
+        grid-template-columns: 1fr;
+    }
+}
+
+.single-policies__column {
+    display: grid;
+    gap: var(--gap-universal-lg);
+
+    @media (width < 1024px) {
+        &:empty {
+            display: none;
+        }
+    }
+
+    &.single-policies__column--1 {
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.single-policies__media{
+    opacity: 0;
+    &.loaded{
+        transition: opacity 0.5s;
+        opacity: 1;
+    }
+    .single-policies__media-img-thumb,
+    .single-policies__media-video-thumb{
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 16/9;
+        background-color: rgba(black,0.14);
+        line-height: 0;
+    }
+    .single-policies__media-video-thumb img{
+        object-fit: cover;
+    }
+    .single-policies__media-video-thumb{
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+    }
+    &.single-policies__media--portrait{
+        .single-policies__media-img-thumb,
+        .single-policies__media-video-thumb{
+            max-width: 175px;        
+        }
+    }
+}
+.single-policies__media-caption{
+    color: var(--text-text-secondary);
+    p{
+        margin: 0;
+    }
+}
+
+.single-policies__column-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-xs);
+}
+
+.single-policies__column-title {
+    color: var(--text-highlight);
+}
+
+.single-policies__column-text {
+    color: var(--text-text-secondary);
+}
+
+.single-policies__statement,
+.single-policies__column-text {
+
+    & ul,
+    & ol,
+    & p {
+        margin: 0;
+        margin-bottom: 1em;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    & ul {
+        padding-left: 1em;
+
+        & li {
+            list-style: disc;
+        }
+    }
+
+    & ol {
+        padding-left: 1em;
+
+        & li {
+            list-style: decimal;
+        }
+    }
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        text-decoration-thickness: 1px;
+    }
+}
+
+/* esto es para la single default (sin hash) */
+body.type-civic-record-single .single-policies__media,
+body.type-policies-programs-single .single-policies__media{
+	opacity: 1;
+}

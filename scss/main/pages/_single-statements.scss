@@ -1,0 +1,214 @@
+.single-statements__back-btn-wrapper {
+    padding-top: var(--header-height);
+    margin-bottom: -40px;
+    display: none;
+}
+
+.single-statements.single-statements--no-hash {
+    min-height: 100vh;
+    padding: var(--margin-universal-md);
+    background-color: var(--surface-surface-body);
+
+    & .single-statements__back-btn-wrapper {
+        display: block;
+    }
+}
+
+.single-statements__header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 50px;
+}
+
+.single-statements__top {
+    padding-top: var(--gap-universal-xl);
+}
+
+.single-statements__quote-icon {
+    margin-bottom: var(--gap-universal-md);
+
+    & svg path {
+        fill: var(--text-highlight);
+    }
+}
+
+.single-statements__labels {
+    padding-left: 80px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    & .component-labels {
+        justify-content: flex-end;
+    }
+
+    & .component-label {
+        border: solid 1px;
+        background-color: transparent !important;
+    }
+}
+
+.single-statements__statement {
+    padding: var(--gap-universal-md) 0;
+    color: var(--text-text-secondary);
+
+    & .font-color-1 {
+        color: var(--text-highlight);
+    }
+}
+
+.single-statements__date {
+    color: var(--text-highlight);
+}
+
+.single-statements__context {
+    @media (width >= 1024px) {
+        width: 50%;
+    }
+
+    p {
+        margin: 0;
+        margin-bottom: 1em;
+
+        &:last-child {
+            /* margin-bottom: 0; */
+        }
+    }
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        text-decoration-thickness: 1px;
+    }
+}
+
+.single-statements__cta-btn {
+    margin-top: var(--gap-universal-sm);
+
+    @media (width < 1024px) {
+        margin-top: var(--gap-universal-md);
+    }
+}
+
+.single-statements__columns {
+    padding-top: var(--gap-universal-2xl);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-universal-sm);
+
+    @media (width < 1024px) {
+        padding-top: var(--gap-universal-md);
+        grid-template-columns: 1fr;
+    }
+}
+
+.single-statements__column {
+    display: grid;
+    gap: var(--gap-universal-lg);
+
+    @media (width < 1024px) {
+        &:empty {
+            display: none;
+        }
+    }
+
+    &.single-statements__column--1 {
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.single-statements__media{
+    opacity: 0;
+    &.loaded{
+        transition: opacity 0.5s;
+        opacity: 1;
+    }
+    .single-statements__media-img-thumb,
+    .single-statements__media-video-thumb{
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 16/9;
+        background-color: rgba(black,0.14);
+        line-height: 0;
+    }
+    .single-statements__media-video-thumb img{
+        object-fit: cover;
+    }
+    .single-statements__media-video-thumb{
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+    }
+    &.single-statements__media--portrait{
+        .single-statements__media-img-thumb,
+        .single-statements__media-video-thumb{
+            max-width: 175px;        
+        }
+    }
+}
+.single-statements__media-caption{
+    color: var(--text-text-secondary);
+    p{
+        margin: 0;
+    }
+}
+
+.single-statements__column-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-xs);
+}
+
+.single-statements__column-title {
+    color: var(--text-highlight);
+}
+
+.single-statements__column-text {
+    color: var(--text-text-secondary);
+}
+
+.single-statements__statement,
+.single-statements__column-text {
+
+    & ul,
+    & ol,
+    & p {
+        margin: 0;
+        margin-bottom: 1em;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    & ul {
+        padding-left: 1em;
+
+        & li {
+            list-style: disc;
+        }
+    }
+
+    & ol {
+        padding-left: 1em;
+
+        & li {
+            list-style: decimal;
+        }
+    }
+
+    a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        text-decoration-thickness: 1px;
+    }
+}
+
+/* esto es para la single default (sin hash) */
+body.type-civic-record-single .single-statements__media,
+body.type-statements-single .single-statements__media{
+	opacity: 1;
+}

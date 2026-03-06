@@ -1,0 +1,695 @@
+@use '../../framework/variables/root';
+@use '../fonts';
+
+a.btn {
+    display: inline-block;
+}
+
+.btn {
+
+    &.btn--primary {
+        .btn__holder {
+            display: inline-flex;
+            height: var(--size-size-bttn-default);
+            padding: 0 var(--padding-bttn-default);
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-btw-icon-and-text-sm);
+            border-radius: var(--corner-radius-rad-bttn);
+            background: var(--buttons-primary-fill-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__text {
+            color: var(--buttons-primary-text-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: var(--size-size-icon-default);
+                aspect-ratio: 1/1;
+
+                polygon,
+                path {
+                    stroke-width: 1.5px;
+                    stroke: var(--buttons-primary-icon-default);
+                    transition: 0.3s ease;
+                }
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &:disabled[disabled] {
+            pointer-events: none;
+
+            .btn__holder {
+                background: var(--buttons-primary-fill-disabled);
+            }
+
+            .btn__text {
+                color: var(--buttons-primary-text-disabled);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-primary-icon-disabled);
+                    }
+                }
+            }
+
+        }
+
+        &:not(.btn--unhoverable):hover,
+        &.hover {
+            .btn__holder {
+                background: var(--buttons-primary-fill-hover);
+            }
+
+            .btn__text {
+                color: var(--buttons-primary-text-hover);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-primary-icon-hover);
+                    }
+                }
+            }
+        }
+    }
+
+
+    &.btn--secondary {
+        .btn__holder {
+            display: inline-flex;
+            height: var(--size-size-bttn-default);
+            padding: 0 var(--padding-bttn-default);
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-btw-icon-and-text-sm);
+            border-radius: var(--corner-radius-rad-bttn);
+            background: var(--buttons-secondary-fill-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__text {
+            color: var(--buttons-secondary-text-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: var(--size-size-icon-default);
+                aspect-ratio: 1/1;
+
+                polygon,
+                path {
+                    stroke-width: 1.5px;
+                    stroke: var(--buttons-secondary-icon-default);
+                    transition: 0.3s ease;
+                }
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &:disabled[disabled] {
+            pointer-events: none;
+
+            .btn__holder {
+                background: var(--buttons-secondary-fill-disabled);
+            }
+
+            .btn__text {
+                color: var(--buttons-secondary-text-disabled);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-secondary-icon-disabled);
+                    }
+                }
+            }
+
+        }
+
+        &:not(.btn--unhoverable):hover,
+        &.hover {
+            .btn__holder {
+                background: var(--buttons-secondary-fill-hover);
+            }
+
+            .btn__text {
+                color: var(--buttons-secondary-text-hover);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-secondary-icon-hover);
+                    }
+                }
+            }
+        }
+    }
+
+
+    &.btn--ghost {
+        .btn__holder {
+            display: inline-flex;
+            height: var(--size-size-bttn-default);
+            padding: 0 var(--padding-bttn-default);
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-btw-icon-and-text-sm);
+            border-radius: var(--corner-radius-rad-bttn);
+            background: var(--buttons-ghost-fill-default);
+            transition: 0.3s ease;
+            border: 1.5px solid var(--buttons-ghost-border-default);
+
+        }
+
+        .btn__text {
+            color: var(--buttons-ghost-text-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: var(--size-size-icon-default);
+                aspect-ratio: 1/1;
+
+                polygon,
+                path {
+                    stroke-width: 1.5px;
+                    stroke: var(--buttons-ghost-icon-default);
+                    transition: 0.3s ease;
+                }
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &:disabled[disabled] {
+            pointer-events: none;
+
+            .btn__holder {
+                background: var(--buttons-ghost-fill-disabled);
+                border: 1.5px solid var(--buttons-ghost-border-disabled);
+            }
+
+            .btn__text {
+                color: var(--buttons-ghost-text-disabled);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-ghost-icon-disabled);
+                    }
+                }
+            }
+
+        }
+
+        &:not(.btn--unhoverable):hover,
+        &.hover,
+        &.is-hovered {
+            .btn__holder {
+                background: var(--buttons-ghost-fill-hover);
+                border: 1.5px solid var(--buttons-ghost-fill-hover);
+            }
+
+            .btn__text {
+                color: var(--buttons-ghost-text-hover);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-ghost-icon-hover);
+                    }
+                }
+            }
+        }
+    }
+
+
+    &.btn--subtle {
+        .btn__holder {
+            display: inline-flex;
+            height: var(--size-size-bttn-default);
+            padding: 0 var(--padding-bttn-default);
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-btw-icon-and-text-sm);
+            border-radius: var(--corner-radius-rad-bttn);
+            background: var(--buttons-subtle-fill-default);
+            transition: 0.3s ease;
+
+        }
+
+        .btn__text {
+            color: var(--buttons-subtle-text-default);
+            transition: 0.3s ease;
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: var(--size-size-icon-default);
+                aspect-ratio: 1/1;
+
+                polygon,
+                path {
+                    stroke-width: 1.5px;
+                    stroke: var(--buttons-subtle-icon-default);
+                    transition: 0.3s ease;
+                }
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &:disabled[disabled] {
+            pointer-events: none;
+
+            .btn__holder {
+                background: var(--buttons-subtle-fill-disabled);
+                border: 1.5px solid var(--buttons-subtle-border-disabled);
+            }
+
+            .btn__text {
+                color: var(--buttons-subtle-text-disabled);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-subtle-icon-disabled);
+                    }
+                }
+            }
+
+        }
+
+        &:not(.btn--unhoverable):hover,
+        &.hover {
+            .btn__holder {
+                background: var(--buttons-subtle-fill-hover);
+
+            }
+
+            .btn__text {
+                color: var(--buttons-subtle-text-hover);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-subtle-icon-hover);
+                    }
+                }
+            }
+        }
+    }
+
+    &.btn--plain {
+        .btn__holder {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--gap-btw-icon-and-text-sm);
+            transition: 0.3s ease;
+        }
+
+        .btn__text {
+            color: var(--buttons-plain-text-default);
+            transition: 0.3s ease;
+
+            text-decoration: underline;
+            text-decoration-thickness: 0.1em;
+            text-underline-offset: 0.3em;
+            text-decoration-color: var(--buttons-plain-border-default);
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: var(--size-size-icon-default);
+                aspect-ratio: 1/1;
+
+                polygon,
+                path {
+                    stroke-width: 1.5px;
+                    stroke: var(--buttons-plain-icon-default);
+                    transition: 0.3s ease;
+                }
+            }
+        }
+
+        &.disabled,
+        &:disabled,
+        &:disabled[disabled] {
+            pointer-events: none;
+
+            .btn__holder {
+                background: var(--buttons-plain-fill-disabled);
+
+            }
+
+            .btn__text {
+                color: var(--buttons-plain-text-disabled);
+                text-decoration-color: var(--buttons-plain-border-disabled);
+            }
+
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: var(--buttons-plain-icon-disabled);
+                    }
+                }
+            }
+
+        }
+
+
+    }
+
+    &.btn--icon-only {
+
+        .btn__holder {
+            width: var(--size-size-bttn-default);
+        }
+
+        &.btn--puffy {
+            .btn__holder {
+                width: var(--size-size-bttn-puffy);
+            }
+        }
+    }
+
+    &.btn--icon-only.btn--pill {
+
+        .btn__holder {
+            width: calc(var(--size-size-bttn-default) * 1.25);
+        }
+
+        &.btn--puffy {
+            .btn__holder {
+                width: calc(var(--size-size-bttn-puffy) * 1.25);
+            }
+        }
+    }
+
+    &.btn--puffy {
+        .btn__holder {
+            height: var(--size-size-bttn-puffy);
+            padding: 0 var(--padding-bttn-puffy);
+        }
+
+        .btn__icon {
+            svg {
+                width: var(--size-size-icon-default);
+                height: 24px;
+            }
+        }
+    }
+
+    // Modificador para íconos que usan fill en lugar de stroke
+    &.btn--icon-fill {
+        &.btn--primary {
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: none;
+                        fill: var(--buttons-primary-icon-default);
+                    }
+                }
+            }
+
+            &.disabled,
+            &:disabled,
+            &:disabled[disabled] {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-primary-icon-disabled);
+                        }
+                    }
+                }
+            }
+
+            &:not(.btn--unhoverable):hover,
+            &.hover {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-primary-icon-hover);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.btn--secondary {
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: none;
+                        fill: var(--buttons-secondary-icon-default);
+                    }
+                }
+            }
+
+            &.disabled,
+            &:disabled,
+            &:disabled[disabled] {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-secondary-icon-disabled);
+                        }
+                    }
+                }
+            }
+
+            &:not(.btn--unhoverable):hover,
+            &.hover {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-secondary-icon-hover);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.btn--ghost {
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: none;
+                        fill: var(--buttons-ghost-icon-default);
+                    }
+                }
+            }
+
+            &.disabled,
+            &:disabled,
+            &:disabled[disabled] {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-ghost-icon-disabled);
+                        }
+                    }
+                }
+            }
+
+            &:not(.btn--unhoverable):hover,
+            &.hover {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-ghost-icon-hover);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.btn--subtle {
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: none;
+                        fill: var(--buttons-subtle-icon-default);
+                    }
+                }
+            }
+
+            &.disabled,
+            &:disabled,
+            &:disabled[disabled] {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-subtle-icon-disabled);
+                        }
+                    }
+                }
+            }
+
+            &:not(.btn--unhoverable):hover,
+            &.hover {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-subtle-icon-hover);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.btn--plain {
+            .btn__icon {
+                svg {
+                    polygon,
+                    path {
+                        stroke: none;
+                        fill: var(--buttons-plain-icon-default);
+                    }
+                }
+            }
+
+            &.disabled,
+            &:disabled,
+            &:disabled[disabled] {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-plain-icon-disabled);
+                        }
+                    }
+                }
+            }
+
+            &:not(.btn--unhoverable):hover,
+            &.hover {
+                .btn__icon {
+                    svg {
+                        polygon,
+                        path {
+                            stroke: none;
+                            fill: var(--buttons-plain-icon-hover);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    svg {
+        display: block;
+    }
+
+    .btn__text {
+        font-family: var(--label-sm-font-family);
+        font-size: var(--label-sm-label-sm-font-size);
+        font-style: normal;
+        font-weight: 500;
+        line-height: 120%;
+        letter-spacing: 0.45px;
+        text-transform: uppercase;
+    }
+
+
+
+}
+
+a.btn.btn--plain {
+    text-decoration: none;
+}
+
+
+/*
+//------------------------------------//
+//--- AJUSTE DE POSICION DE ICONOS ---//
+*/
+.btn.btn--icon-before:not(.btn--icon-only) .btn__icon,
+.btn.btn--icon-offset-left .btn__icon{
+    margin-left: -4px;
+    /* 
+    compensa la posicion del icono en botones con text e icono a la izquierda
+    para que no quede mayor espacio a la izquierda
+    */
+}
+.btn:not(.btn--icon-before):not(.btn--icon-only) .btn__icon{
+    margin-right: -4px;
+    /* 
+    compensa la posicion del icono en botones con text e icono a la derecha
+    para que no quede mayor espacio a la derecha
+    */
+}
+.btn .btn__icon{
+    transform: translateX(var(--icon-offset-x, 0)) translateY(var(--icon-offset-y, 0));
+    /* 
+    compensa la posicion del icono. 
+    Necesario en iconos tipo chevron, play, arrow. 
+    Sobre todo cuando es .bt--icon-only 
+    las variables se definen en la funcion get_button().; Ejemplo:
+    echo get_button(array(
+        'html_text' => 'text here',
+        'href' => '#',
+        'class' => 'btn--icon-only',
+        'icon' => 'chevron-right,
+        'style' => '--icon-offset-x: 1px',
+    ));
+    */
+}
+/*
+//--- AJUSTE DE POSICION DE ICONOS ---//
+//------------------------------------//
+*/
