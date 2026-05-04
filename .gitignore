@@ -1,30 +1,35 @@
-# Dependencies
+# Development and temporary files
+test-*.php
+temp-*.php
+*-test.php
+*-temp.php
+*.bak
+*.old
+debug-*.php
+
+# Node modules and build artifacts
 node_modules/
-
-# MacOS
-.DS_Store
-
-# Logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Sass
-.sass-cache/
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
 
-# Editor directories
+# IDE files
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
+*.sublime-project
+*.sublime-workspace
 
-# Environment
-.env
-.env.local
-.env.*.local
-
-# Build outputs (si aplicable)
-dist/
-build/
+# Compiled CSS (if using Sass/SCSS)
+# Uncomment if you don't want compiled CSS in repo
+# style.css
+# style.css.map

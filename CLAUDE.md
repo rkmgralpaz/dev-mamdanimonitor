@@ -37,7 +37,7 @@ This is a WordPress theme using **ACF Pro** for flexible content page building, 
 
 ### Custom Post Types
 
-`blog`, `civic-record`, `new-yorkers`, `personnel`, `policies-programs`, `statements`
+`blog`, `timeline`, `new-yorkers`, `personnel`, `policies-programs`, `statements`
 
 ### Partials Organization (`/partials/`)
 
@@ -53,7 +53,7 @@ This is a WordPress theme using **ACF Pro** for flexible content page building, 
 - `search-indexing.php` — automatic real-time search index (see `SEARCH-SYSTEM.md`)
 - `webp-conversion.php` — auto-converts uploaded images to WebP
 - `acf-flex-title.php` — generates admin titles for flex layout rows
-- `save-delete-civic-records.php` / `save-personnel.php` — CRUD hooks for CPTs
+- `save-delete-timeline.php` / `save-personnel.php` — CRUD hooks for CPTs
 - `duplicate-post-validator.php` — prevents duplicate entries
 - `buttons.php` — centralized button component renderer
 - `svg-icons.php` — SVG icon loader from `/assets/general-icons/`

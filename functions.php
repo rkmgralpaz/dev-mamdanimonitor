@@ -3,7 +3,7 @@
 // Function num_version: returns the theme version.
 function num_version()
 {
-    return '1.0.095';
+    return '1.0.116';
 }
 
 // Función custom_menu_order: define el orden personalizado de menús en el admin.
@@ -22,7 +22,7 @@ function custom_menu_order($menu_ord)
         'edit.php?post_type=personnel',
         'edit.php?post_type=statements',
         'edit.php?post_type=policies-programs',
-        'edit.php?post_type=civic-record',
+        'edit.php?post_type=timeline',
         'edit.php', // Posts Default
         'upload.php', // Media
         'users.php', // Users

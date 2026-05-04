@@ -19,10 +19,10 @@ jQuery(document).ready(function($){
         return html;
     }
 
-    if(location.indexOf('?page=civic-record') !== -1){
+    if(location.indexOf('?page=timeline') !== -1){
         const postBox = document.querySelector('h1');
         if(!!postBox){
-            postBox.insertAdjacentHTML('afterend',getPermalinkPage('civic-record','style="padding-left:0px"'));
+            postBox.insertAdjacentHTML('afterend',getPermalinkPage('timeline','style="padding-left:0px"'));
         }
     }
 

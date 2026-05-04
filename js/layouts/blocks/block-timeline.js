@@ -3,10 +3,10 @@ const startModule = (block)=>{
     //
     block.classList.add('loaded');
     //
-    const scroller = block.querySelector('.block-civic-record__scroller');
-    const items = block.querySelectorAll('.block-civic-record__item');
+    const scroller = block.querySelector('.block-timeline__scroller');
+    const items = block.querySelectorAll('.block-timeline__item');
     if(!items.length || !scroller) return false;
-    const btnLeft = block.querySelector('.block-civic-record__btn-left');
+    const btnLeft = block.querySelector('.block-timeline__btn-left');
     if(!!btnLeft){
         btnLeft.addEventListener('click', e => {
             scroller.scrollBy({
@@ -15,7 +15,7 @@ const startModule = (block)=>{
             });
         });
     }
-    const btnRight = block.querySelector('.block-civic-record__btn-right');
+    const btnRight = block.querySelector('.block-timeline__btn-right');
     if(!!btnRight){
         btnRight.addEventListener('click', e => {
             scroller.scrollBy({
@@ -49,7 +49,7 @@ const startModule = (block)=>{
         // Si existe el elemento y está dentro de nuestro scroller
         if (el && scroller.contains(el)) {
             e.preventDefault();
-            const href = el.getAttribute('href').split('/civic-record/').join('/civic-record/#/');
+            const href = el.getAttribute('href').split('/timeline/').join('/timeline/#/');
             // Redirigir
             window.location.href = href;
         }

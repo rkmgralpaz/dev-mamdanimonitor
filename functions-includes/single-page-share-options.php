@@ -60,6 +60,14 @@ function get_single_page_share_buttons(){
         'data-url' => $current_url,
     ));
 
+    //Print (visible solo en /timeline/ via CSS body.post-type-archive-timeline)
+    $html .= get_button(array(
+        'tag' => 'button',
+        'class' => 'btn--unhoverable btn--ghost js-print-btn btn--icon-only',
+        'icon' => 'print',
+        'aria-label' => 'Print this page',
+    ));
+
     $html .= '</div>';
 
     return $html;

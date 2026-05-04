@@ -8,7 +8,7 @@ const startModule = (block) => {
     const footer = document.querySelector('.footer');
 
     const items = [];//acá se van a ir agregando los nuevos items con el load more
-    block.querySelectorAll('.block-civic-record__item').forEach(el => {
+    block.querySelectorAll('.block-timeline__item').forEach(el => {
         items.push(el);
     });
     let hasOverlayTheme = false;// variable para prevenir cuando entras directo a un single con hash sin que se haya cargado en la lista con el Load More btn
@@ -52,8 +52,8 @@ const startModule = (block) => {
         }
     });
 
-    const header = block.querySelector('.page-civic-record-archive__header');
-    const scroller = block.querySelector('.block-civic-record__scroller');
+    const header = block.querySelector('.page-timeline-archive__header');
+    const scroller = block.querySelector('.block-timeline__scroller');
 
     if (header && scroller) {
 
@@ -95,7 +95,7 @@ const startModule = (block) => {
     //
 
     const maxNumPages = Number(items[0].dataset.mnp);
-    const loadMoreBtn = block.querySelector('.block-civic-record__load-more-btn');
+    const loadMoreBtn = block.querySelector('.block-timeline__load-more-btn');
     if(!loadMoreBtn) return false;
     let page = 1;
     let loading = false;
@@ -108,15 +108,17 @@ const startModule = (block) => {
         loadMoreBtn.querySelector('.btn__text').textContent = 'Loading';
 
         const params = new URLSearchParams();
-        params.append('action', 'load_civic_records');
+        params.append('action', 'load_timeline');
         params.append('pn', page);
 
-        let ajaxurl = String(window.location);
+        let ajaxurl = String(window.location.origin + window.location.pathname);
+        console.log(ajaxurl);
         if(ajaxurl.indexOf('?') !== -1){
-            ajaxurl += '&action=load_civic_records&pn='+page;
+            ajaxurl += '&action=load_timeline&pn='+page;
         }else{
-            ajaxurl += '?action=load_civic_records&pn='+page;
+            ajaxurl += '?action=load_timeline&pn='+page;
         }
+        console.log(ajaxurl);
 
         fetch(ajaxurl, {
             method: 'GET',
@@ -176,18 +178,18 @@ const startModule = (block) => {
 
     //
 
-    const controls = block.querySelector('.block-civic-record__controls');
+    const controls = block.querySelector('.block-timeline__controls');
     if(!!controls){
         const controlsBtn = controls.querySelectorAll('button');
         const observerControls = new IntersectionObserver((entries,obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    controls.classList.add('block-civic-record__controls--hide');
+                    controls.classList.add('block-timeline__controls--hide');
                     controlsBtn.forEach(el => {
                         el.setAttribute('inert', '');
                     });
                 } else {
-                    controls.classList.remove('block-civic-record__controls--hide');
+                    controls.classList.remove('block-timeline__controls--hide');
                     controlsBtn.forEach(el => {
                         el.removeAttribute('inert', '');
                     });

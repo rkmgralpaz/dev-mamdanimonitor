@@ -1,8 +1,8 @@
 <?php 
 
-$post_type = 'civic-record';
+$post_type = 'timeline';
 
-$label = '<b>Civic Record post list:</b> Drag and drop items or use the form to the right to manually reorder.';
+$label = '<b>Timeline post list:</b> Drag and drop items or use the form to the right to manually reorder.';
 $args = array(
     'post_type'  => $post_type,
     'numberposts' => -1,

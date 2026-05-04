@@ -1175,6 +1175,69 @@ const initOverlay = (params = {}) => {
                     }, 1000);
                 });
 
+                //Print btn (solo activo en timeline overlay)
+                let printBtn = sideContainer.querySelector('.js-print-btn');
+                if (printBtn) {
+                    const article = sideContent.querySelector('article');
+
+                    //Helper: extraer título del post (truncado si es muy largo)
+                    const getPostTitleForPrint = (maxChars) => {
+                        const candidates = [
+                            article ? article.querySelector('.single-personnel__name') : null,
+                            article ? article.querySelector('.single-policies__title') : null,
+                            article ? article.querySelector('.single-statements__statement') : null,
+                        ];
+                        let title = '';
+                        for (let i = 0; i < candidates.length; i++) {
+                            if (candidates[i] && candidates[i].textContent.trim()) {
+                                title = candidates[i].textContent.trim().replace(/\s+/g, ' ');
+                                break;
+                            }
+                        }
+                        if (!title) {
+                            const hash = String(window.location.hash || '');
+                            const slugMatch = hash.match(/#\/?([^\/?#]+)/);
+                            title = slugMatch && slugMatch[1] ? slugMatch[1].replace(/-/g, ' ') : 'Mamdani Monitor';
+                        }
+                        if (maxChars && title.length > maxChars) {
+                            title = title.slice(0, maxChars - 1).trimEnd() + '…';
+                        }
+                        return title;
+                    };
+
+                    //Inyectar logo print-only al inicio del article (se oculta en pantalla via CSS)
+                    if (article && !article.querySelector('.print-only-logo')) {
+                        const logoUrl = (typeof themeVars !== 'undefined' && themeVars.themeUrl)
+                            ? themeVars.themeUrl + '/assets/site-logo/logo-header.svg'
+                            : '/wp-content/themes/adl-monitor/assets/site-logo/logo-header.svg';
+                        const logoWrap = document.createElement('div');
+                        logoWrap.className = 'print-only-logo';
+                        logoWrap.innerHTML = '<img src="' + logoUrl + '" alt="Mamdani Monitor" />';
+                        article.insertBefore(logoWrap, article.firstChild);
+                    }
+
+                    printBtn.addEventListener('click', e => {
+                        //Cambiar document.title temporalmente para que el PDF descargado tome ese nombre
+                        const originalTitle = document.title;
+                        const postTitleLong = getPostTitleForPrint(80);
+                        let siteName = 'Mamdani Monitor';
+                        const sep = originalTitle.match(/\s[–-]\s(.+)/);
+                        if (sep && sep[1]) {
+                            siteName = sep[1].trim();
+                        }
+                        document.title = postTitleLong + ' - ' + siteName;
+
+                        const restoreTitle = () => {
+                            document.title = originalTitle;
+                            window.removeEventListener('afterprint', restoreTitle);
+                        };
+                        window.addEventListener('afterprint', restoreTitle);
+                        //Safety net por si afterprint no dispara (Safari)
+                        setTimeout(restoreTitle, 5000);
+                        window.print();
+                    });
+                }
+
                 recurringTabKey.removeAllGroups();
                 //define el elemento anterior para volver a hacerle focus al cerrar
                 prevFocusedElement = document.activeElement;
@@ -1248,7 +1311,7 @@ const initOverlay = (params = {}) => {
             if (!!prevFocusedElement) {
                 prevFocusedElement.focus();
             }else{
-                let a = document.querySelectorAll('.statements-list a, .personnel-list a, .policies-list a, .block-civic-record__content a');
+                let a = document.querySelectorAll('.statements-list a, .personnel-list a, .policies-list a, .block-timeline__content a');
                 if(a.length){
                     a[0].focus();
                 }
@@ -2007,14 +2070,14 @@ function detectVideoPlatform(url) {
 
 const startDefaultSinglePages = () => {
     // incializa las media galleries de las single pages 
-    // de policies & programs, statements, personnel y civic records
+    // de policies & programs, statements, personnel y timeline
     // que entran by default (sin el hash)
 
     if (
         !document.body.classList.contains('type-policies-programs-single') &&
         !document.body.classList.contains('type-statements-single') &&
         !document.body.classList.contains('type-personnel-single') &&
-        !document.body.classList.contains('type-civic-record-single')
+        !document.body.classList.contains('type-timeline-single')
     ) {
         return false;
     }

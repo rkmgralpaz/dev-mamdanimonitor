@@ -7,7 +7,7 @@ if (!$is_fetch):
     $single_classes .= ' single-personnel--no-hash theme theme--3 theme--mode-light';
 endif;
 
-// si $post_id no viene definido desde civic-record, usamos el id del post
+// si $post_id no viene definido desde timeline, usamos el id del post
 if (!isset($post_id)):
     $post_id = get_the_ID();
 endif;
@@ -22,7 +22,7 @@ endif;
         <?php
         //back button para la versión sin overlay (versión para share sin overlay con hashchane)
         echo get_button([
-            'href'   => strpos($_SERVER['REQUEST_URI'], "/civic-record/") !== false ? '/civic-record/' : '/personnel/',
+            'href'   => strpos($_SERVER['REQUEST_URI'], "/timeline/") !== false ? '/timeline/' : '/personnel/',
             'class' => 'back-btn-default btn--primary btn--icon-after btn--icon-only',
             'icon'  => 'chevron-left',
             'aria-label' => 'Back',

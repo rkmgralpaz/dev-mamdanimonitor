@@ -1,0 +1,340 @@
+/*
+ * Print experience para timeline overlay
+ * - El botón "Print" sólo aparece cuando estamos en /timeline/ (body.post-type-archive-timeline)
+ * - @media print: limpia toda la chrome del sitio y deja sólo el contenido del overlay
+ * - Mantiene la fuente original del sitio (no se cambia a serif)
+ * - Logo centrado arriba (inyectado vía JS al cargar el overlay)
+ * - Sin header/footer del navegador (date, URL): se logra con @page margin 0 y padding interno
+ */
+
+/* === Visibilidad del botón en pantalla === */
+.single-page-share-options .js-print-btn {
+    display: none;
+}
+body.post-type-archive-timeline .single-page-share-options .js-print-btn {
+    display: inline-flex;
+
+    /* hover: estilo equivalente al copy-link (icono stroke) */
+    &:hover {
+        svg path {
+            fill: none !important;
+            stroke: var(--text-text-default) !important;
+        }
+    }
+}
+
+/* === Logo de impresión: oculto en pantalla === */
+.print-only-logo {
+    display: none;
+}
+
+/* === Reglas para el momento de imprimir === */
+@media print {
+
+    /* @page con márgenes reales + margin-boxes definidos.
+     * Al ocupar los slots top/bottom con CSS, Chrome usa los nuestros y suprime
+     * sus headers/footers nativos (fecha, URL, título de pestaña).
+     * Footer: post title — site name (izquierda) + paginado (derecha).
+     */
+    @page {
+        size: A4;
+        margin: 22mm 16mm 22mm 16mm;
+
+        /* Header: nombre del sitio a la derecha + línea divisoria DEBAJO del texto.
+         * vertical-align: bottom ancla el texto al fondo de la caja, justo arriba
+         * de la línea. padding-bottom: 2mm da una pequeña respiración entre texto y línea. */
+        @top-left-corner { content: ""; }
+        @top-left {
+            content: "";
+            border-bottom: 0.5pt solid #999;
+            vertical-align: bottom;
+            padding-bottom: 2mm;
+        }
+        @top-center {
+            content: "";
+            border-bottom: 0.5pt solid #999;
+            vertical-align: bottom;
+            padding-bottom: 2mm;
+        }
+        @top-right {
+            content: "Mamdani Monitor";
+            font-family: inherit;
+            font-size: 8pt;
+            color: #555 !important;
+            text-align: right;
+            vertical-align: bottom;
+            border-bottom: 0.5pt solid #999;
+            padding-bottom: 2mm;
+            white-space: nowrap;
+        }
+        @top-right-corner { content: ""; }
+
+        /* Footer: paginado a la derecha + línea divisoria ARRIBA del texto.
+         * vertical-align: top ancla el contenido pegado a la línea. */
+        @bottom-left-corner { content: ""; }
+        @bottom-left {
+            content: "";
+            border-top: 0.5pt solid #999;
+            vertical-align: top;
+            padding-top: 2mm;
+        }
+        @bottom-center {
+            content: "";
+            border-top: 0.5pt solid #999;
+            vertical-align: top;
+            padding-top: 2mm;
+        }
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            font-family: inherit;
+            font-size: 8pt;
+            color: #555 !important;
+            text-align: right;
+            vertical-align: top;
+            border-top: 0.5pt solid #999;
+            padding-top: 2mm;
+        }
+        @bottom-right-corner { content: ""; }
+    }
+
+    /* Reset general: sin colores de fondo, sin sombras */
+    *,
+    *::before,
+    *::after {
+        background: transparent !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    html, body {
+        background: #fff !important;
+        color: #000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Respiro entre la línea divisoria del header/footer y el contenido,
+     * en cada página. box-decoration-break: clone hace que el padding se
+     * repita en cada salto de página automáticamente. */
+    .page-side-content-overlay__content {
+        padding: 8mm 0 8mm 0 !important;
+        -webkit-box-decoration-break: clone !important;
+        box-decoration-break: clone !important;
+    }
+
+
+    /* Ocultar toda la chrome del sitio + taxonomía top */
+    .header,
+    .footer,
+    .site-intro,
+    .page-timeline-archive,
+    .block-timeline,
+    .page-side-content-overlay__back-btn,
+    .page-side-content-overlay__preloader,
+    .single-statements__back-btn-wrapper,
+    .single-personnel__back-btn-wrapper,
+    .single-policies__back-btn-wrapper,
+    .single-statements__labels,
+    .single-personnel__labels,
+    .single-policies__labels,
+    .single-statements__header,
+    .single-personnel__header,
+    .single-policies__header,
+    .single-page-share-options,
+    .js-print-btn,
+    .single-statements__quote-icon svg,
+    [data-cursor],
+    .floating-action-bar,
+    nav,
+    [aria-label="Skip to content"] {
+        display: none !important;
+    }
+
+    /* Logo centrado arriba, tamaño reducido */
+    .print-only-logo {
+        display: block !important;
+        text-align: center;
+        margin: 0 auto 8mm auto;
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+    .print-only-logo img,
+    .print-only-logo svg {
+        display: inline-block;
+        width:240px;
+        height: auto;
+    }
+
+    /* Overlay: sacar fixed/transform y dejarlo en flujo normal */
+    body.page-side-content-overlay--visible,
+    .page-side-content-overlay,
+    .page-side-content-overlay__container,
+    .page-side-content-overlay__content {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        inset: auto !important;
+        background: #fff !important;
+        margin: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+    }
+
+    /* Ocultar el resto del DOM principal cuando hay overlay imprimible */
+    body.post-type-archive-timeline > *:not(.page-side-content-overlay) {
+        display: none !important;
+    }
+
+    /* Layout del single: una columna, todo natural */
+    .single-statements,
+    .single-personnel,
+    .single-policies,
+    [class*="__columns"],
+    [class*="__column"],
+    [class*="__top"] {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        grid-template-columns: none !important;
+        column-count: auto !important;
+        padding: 0 !important;
+        margin: 0 0 8mm 0 !important;
+    }
+
+    /* === TIPOGRAFÍA UNIFICADA PARA LOS 3 CPT (personnel, statements, policies) === */
+
+    /* Título visual grande — unificado a 22pt para los 3 tipos */
+    .single-personnel__name,
+    .single-statements__statement,
+    .single-policies__title {
+        font-size: 22pt !important;
+        line-height: 1.15 !important;
+        font-weight: 700 !important;
+        letter-spacing: 0 !important;
+        margin: 0 0 4mm 0 !important;
+    }
+
+    /* Bajada / contexto debajo del título (sólo personnel y statements) */
+    .single-personnel__intro,
+    .single-statements__context {
+        font-size: 12pt !important;
+        line-height: 1.45 !important;
+        font-weight: 400 !important;
+        margin: 0 0 6mm 0 !important;
+    }
+
+    /* Fecha + rol/autor arriba del título */
+    .single-personnel__date,
+    .single-statements__date,
+    .single-policies__date {
+        font-size: 9pt !important;
+        line-height: 1.4 !important;
+        margin: 0 0 1.5mm 0 !important;
+    }
+
+    /* Títulos de columna (BIOGRAPHY, ANALYSIS, POLICY DESCRIPTION, IMPACT...) */
+    .single-personnel__column-title,
+    .single-statements__column-title,
+    .single-policies__column-title {
+        font-size: 9pt !important;
+        margin: 0 0 3mm 0 !important;
+    }
+
+    /* Texto de columnas (cuerpo principal) */
+    .single-personnel__column-text,
+    .single-statements__column-text,
+    .single-policies__column-text {
+        font-size: 11pt !important;
+        line-height: 1.5 !important;
+    }
+
+    .single-personnel__column-block,
+    .single-statements__column-block,
+    .single-policies__column-block {
+        margin: 0 0 6mm 0 !important;
+    }
+
+    /* Captions de media */
+    .single-personnel__media-caption,
+    .single-statements__media-caption,
+    .single-policies__media-caption {
+        font-size: 8.5pt !important;
+        line-height: 1.4 !important;
+        margin-top: 2mm !important;
+    }
+
+    /* CTAs (Take Action, etc.): no tienen sentido en papel */
+    .single-personnel__cta-btn,
+    .single-statements__cta-btn,
+    .single-policies__cta-btn {
+        display: none !important;
+    }
+
+    /* Imágenes: que no se corten al medio y entren en página */
+    img,
+    [class*="__media"] {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Quitar botones de play sobre imágenes */
+    [class*="__media-video-thumb"] {
+        pointer-events: none !important;
+    }
+    [class*="__media-video-thumb"]::before,
+    [class*="__media-video-thumb"]::after {
+        display: none !important;
+    }
+
+    /* Tipografía: mantener la familia del sitio, sólo aseguramos legibilidad */
+    body,
+    p,
+    li,
+    span,
+    div,
+    h1, h2, h3, h4, h5, h6 {
+        color: #000 !important;
+    }
+
+    /* Saltos de página inteligentes */
+    h1, h2, h3, h4, h5, h6,
+    [class*="__column-title"] {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+
+    /* Sólo elementos visuales (imágenes, captions, figures) evitan partirse.
+     * Los bloques de texto largos pueden partirse para aprovechar el espacio
+     * y no dejar media página vacía. */
+    [class*="__media"],
+    figure {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Evitar que un column-title quede solo al final de página sin su contenido */
+    [class*="__column-title"] {
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+
+    /* Links: mostrar URL en línea para que sea utilizable en papel */
+    a[href]:not([href^="#"]):not([href=""]):after {
+        content: " (" attr(href) ")";
+        font-size: 0.85em;
+        word-break: break-all;
+        color: #444 !important;
+    }
+}

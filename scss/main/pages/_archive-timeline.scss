@@ -1,0 +1,9 @@
+.page-timeline-archive__header-title{
+    padding: calc(var(--margin-universal-md) + var(--header-height)) var(--margin-body-standard);
+    padding-bottom: 0;
+    color: var(--text-text-active);
+    @media (min-width: 1120px) {
+        padding: calc(var(--margin-universal-lg) + 96px) var(--margin-body-standard);
+        padding-bottom: 0;
+    }
+}

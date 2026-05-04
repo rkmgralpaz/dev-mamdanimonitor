@@ -1,21 +1,21 @@
 <?php
 
 //---------------------------------------//
-//--- SAVE/DELETE CIVIC RECORD COPIES ---//
+//--- SAVE/DELETE TIMELINE COPIES ---//
 //
 
-function get_allowed_sources_civic_records(){
+function get_allowed_sources_timeline(){
     return ['statements','policies-programs','personnel'];
 }
 
 //--- save/update post ---//
 
-add_action('acf/save_post', 'save_civic_record');
-function save_civic_record( $post_id ) {
+add_action('acf/save_post', 'save_timeline');
+function save_timeline( $post_id ) {
 
     if ( !$post_id ) return;
 
-    $allowed_sources = get_allowed_sources_civic_records();
+    $allowed_sources = get_allowed_sources_timeline();
     if ( get_post_type($post_id) !== 'statements' 
       && get_post_type($post_id) !== 'policies-programs'
       && get_post_type($post_id) !== 'personnel') {
@@ -30,9 +30,9 @@ function save_civic_record( $post_id ) {
     $post_date     = $post->post_date;
     $post_date_gmt = $post->post_date_gmt;
 
-    // BUSCAMOS si ya existe un civic-record vinculado
+    // BUSCAMOS si ya existe un timeline vinculado
     $args = [
-        'post_type'   => 'civic-record',
+        'post_type'   => 'timeline',
         'numberposts' => 1,
         'post_status' => ['publish','future','draft','trash','auto-draft','private','pending','inherit'],
         'meta_query' => [
@@ -72,7 +72,7 @@ function save_civic_record( $post_id ) {
 
         // === CREAR
         $linked_id = wp_insert_post([
-            'post_type'     => 'civic-record',
+            'post_type'     => 'timeline',
             'post_title'    => $post_title,
             'post_name'     => $post_slug,
             'post_status'   => get_post_status($post_id),
@@ -92,10 +92,10 @@ function save_civic_record( $post_id ) {
 
 //--- trash post ---//
 
-add_action('wp_trash_post', 'trash_civic_record');
-function trash_civic_record( $post_id ) {
+add_action('wp_trash_post', 'trash_timeline');
+function trash_timeline( $post_id ) {
 
-    $allowed_sources = get_allowed_sources_civic_records();
+    $allowed_sources = get_allowed_sources_timeline();
     if (!in_array(get_post_type($post_id), $allowed_sources)) return;
 
     $post = get_post($post_id);
@@ -104,7 +104,7 @@ function trash_civic_record( $post_id ) {
     $post_password = $post->post_password;
 
     $args = [
-        'post_type'   => 'civic-record',
+        'post_type'   => 'timeline',
         'numberposts' => 1,
         'post_status' => ['publish','draft','private','pending','inherit','trash'],
         'meta_query' => [
@@ -132,10 +132,10 @@ function trash_civic_record( $post_id ) {
 
 //--- untrash post ---//
 
-add_action('untrash_post', 'untrash_civic_record');
-function untrash_civic_record($post_id){
+add_action('untrash_post', 'untrash_timeline');
+function untrash_timeline($post_id){
 
-    $allowed_sources = get_allowed_sources_civic_records();
+    $allowed_sources = get_allowed_sources_timeline();
     if (!in_array(get_post_type($post_id), $allowed_sources)) return;
 
     $post = get_post($post_id);
@@ -144,7 +144,7 @@ function untrash_civic_record($post_id){
     $previous_status = get_post_meta($post_id, '_previous_post_status', true);
 
     $args = [
-        'post_type'   => 'civic-record',
+        'post_type'   => 'timeline',
         'numberposts' => 1,
         'post_status' => ['trash','trashed','publish','draft','private','pending','inherit'],
         'meta_query' => [
@@ -175,14 +175,14 @@ function untrash_civic_record($post_id){
 
 //--- delete post ---//
 
-add_action('before_delete_post', 'delete_civic_record');
-function delete_civic_record($post_id){
+add_action('before_delete_post', 'delete_timeline');
+function delete_timeline($post_id){
 
-    $allowed_sources = get_allowed_sources_civic_records();
+    $allowed_sources = get_allowed_sources_timeline();
     if (!in_array(get_post_type($post_id), $allowed_sources)) return;
 
     $args = [
-        'post_type'   => 'civic-record',
+        'post_type'   => 'timeline',
         'numberposts' => 1,
         'post_status' => ['trash'],
         'meta_query' => [
@@ -202,7 +202,7 @@ function delete_civic_record($post_id){
 }
 
 //
-//--- SAVE/DELETE CIVIC RECORD COPIES ---//
+//--- SAVE/DELETE TIMELINE COPIES ---//
 //---------------------------------------//
 
 
@@ -211,8 +211,8 @@ add_action('admin_head', function(){
 
 <style type="text/css">
 
-/* #menu-posts-civic-record ul li:not(.wp-first-item){ */
-#menu-posts-civic-record ul{
+/* #menu-posts-timeline ul li:not(.wp-first-item){ */
+#menu-posts-timeline ul{
     display: none;
 }
 .reorder-list{
@@ -968,13 +968,13 @@ body.dragging-elem{
             
 
         const baseURL = '<?= get_home_url(); ?>';
-        if(String(window.location).indexOf('?page=civic-record') !== -1){
-            fetchListFromURL(baseURL+'/civic-record/?action=read', {
+        if(String(window.location).indexOf('?page=timeline') !== -1){
+            fetchListFromURL(baseURL+'/timeline/?action=read', {
                 saveAction: () => {
-                    //saveListFromURL(baseURL+'/civic-record/?action=save&list=');
+                    //saveListFromURL(baseURL+'/timeline/?action=save&list=');
                     //cambio de GET a POST (más seguro y soporta más cantidad de IDs)
                     saveListFromURL({
-                        url: baseURL+'/civic-record/',
+                        url: baseURL+'/timeline/',
                         action: 'save',
                     });
                 }

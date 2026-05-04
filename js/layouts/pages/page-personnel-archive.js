@@ -171,7 +171,7 @@ const startModule = (block) => {
         params.append('action', 'load_personnel');
         params.append('pn', page);
 
-        let ajaxurl = String(window.location);
+        let ajaxurl = String(window.location.origin + window.location.pathname);
         if(ajaxurl.indexOf('?') !== -1){
             ajaxurl += '&action=load_personnel&pn='+page;
         }else{

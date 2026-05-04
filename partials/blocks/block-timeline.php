@@ -12,11 +12,11 @@
 
     ?>
 
-    <div class="js-module module block block-civic-record block-civic-record--global-module">
+    <div class="js-module module block block-timeline block-timeline--global-module">
 
-        <div class="block-civic-record__scroller hide-scrollbar">
+        <div class="block-timeline__scroller hide-scrollbar">
 
-            <div class="block-civic-record__content">
+            <div class="block-timeline__content">
 
                 <?php
 
@@ -27,12 +27,12 @@
                 else:
                     $sort_by_date = true;
                     /* 
-                en caso de querer atar el srto by date al check de la pagina archivo de civic-record, definir: 
-                $sort_by_date = get_field('sort_by_date','civic-record') ?? 0;
+                en caso de querer atar el srto by date al check de la pagina archivo de timeline, definir: 
+                $sort_by_date = get_field('sort_by_date','timeline') ?? 0;
                 */
                     if ($sort_by_date):
                         $args = array(
-                            'post_type'      => 'civic-record',
+                            'post_type'      => 'timeline',
                             'post_status'    => 'publish',
                             'posts_per_page' => $block['number_of_posts'],
                             'meta_key' => 'date',
@@ -45,7 +45,7 @@
 
                     else:
                         $args = array(
-                            'post_type'      => 'civic-record',
+                            'post_type'      => 'timeline',
                             'post_status'    => 'publish',
                             'posts_per_page' => $block['number_of_posts'],
                             'paged'          => 1,
@@ -107,16 +107,16 @@
                             get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
                             $taxonomy_tags[] = ob_get_clean();
                         }
-                        $taxonomy_tags_html = '<div class="block-civic-record__post-tags">'.implode('',$taxonomy_tags).'</div>';
+                        $taxonomy_tags_html = '<div class="block-timeline__post-tags">'.implode('',$taxonomy_tags).'</div>';
 
                         $post_list_html .= "
-                    <a href='{$permalink}' class='block-civic-record__item block-civic-record__item--personnel' data-theme='theme--3' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
+                    <a href='{$permalink}' class='block-timeline__item block-timeline__item--personnel' data-theme='theme--3' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
                         <div class='item__content'>
                             <div class='item__title font-display-sm'>{$post_title}</div>
                             <div class='item__role-position font-label-md'>{$post_role_position_str}</div>
-                            <div class='block-civic-record__tags theme theme--3 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
+                            <div class='block-timeline__tags theme theme--3 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
                         </div>
                         <div class='item__line'></div>
                         <div class='item__date font-label-md'>{$post_date}</div>
@@ -140,10 +140,10 @@
                             get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
                             $taxonomy_tags[] = ob_get_clean();
                         }
-                        $taxonomy_tags_html = '<div class="block-civic-record__post-tags">'.implode('',$taxonomy_tags).'</div>';
+                        $taxonomy_tags_html = '<div class="block-timeline__post-tags">'.implode('',$taxonomy_tags).'</div>';
 
                         $post_list_html .= "
-                    <a href='{$permalink}' class='block-civic-record__item block-civic-record__item--statements' data-theme='theme--2' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
+                    <a href='{$permalink}' class='block-timeline__item block-timeline__item--statements' data-theme='theme--2' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
                         <div class='item__content'>
@@ -156,7 +156,7 @@
                             <div class='item__quote font-body-xl'>{$post_quote}</div>
                             <div class='item__author font-label-md'>{$post_author}</div>
                             <!--<div class='item__tag font-label-md'>{$post_type}</div>-->
-                            <div class='block-civic-record__tags theme theme--2 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
+                            <div class='block-timeline__tags theme theme--2 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
                         </div>
                         <div class='item__line'></div>
                         <div class='item__date font-label-md'>{$post_date}</div>
@@ -186,16 +186,16 @@
                             get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
                             $taxonomy_tags[] = ob_get_clean();
                         }
-                        $taxonomy_tags_html = '<div class="block-civic-record__post-tags">'.implode('',$taxonomy_tags).'</div>';
+                        $taxonomy_tags_html = '<div class="block-timeline__post-tags">'.implode('',$taxonomy_tags).'</div>';
 
                         $post_list_html .= "
-                    <a href='{$permalink}' class='block-civic-record__item block-civic-record__item--policies' data-theme='theme--4' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
+                    <a href='{$permalink}' class='block-timeline__item block-timeline__item--policies' data-theme='theme--4' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
                         <div class='item__content'>
                             {$item_img}
                             <div class='item__title-v2 font-body-xl'>{$post_title}</div>
-                            <div class='block-civic-record__tags theme theme--4 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
+                            <div class='block-timeline__tags theme theme--4 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
                         </div>
                         <div class='item__line'></div>
                         <div class='item__date font-label-md'>{$post_date}</div>
@@ -215,12 +215,12 @@
 
         </div>
 
-        <div class="block-civic-record__buttons block-civic-record__buttons--centered">
+        <div class="block-timeline__buttons block-timeline__buttons--centered">
             <?php
 
             echo get_button(array(
                 'html_text' => 'View All',
-                'href' => BASE_URL . 'civic-record/',
+                'href' => BASE_URL . 'timeline/',
                 'target' => '',
                 'class' => 'btn--primary btn--icon-after',
                 'icon' => 'chevron-right',
