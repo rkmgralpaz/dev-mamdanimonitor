@@ -2,7 +2,8 @@
 
 if (!defined('ABSPATH')) exit;
 
-add_filter('acf/settings/save_json', function () {
+add_filter('acf/settings/save_json', function ($path) {
+    if (!empty($GLOBALS['adl_acf_syncing'])) return '';
     return get_template_directory() . '/acf-json';
 });
 
@@ -15,7 +16,7 @@ add_filter('acf/settings/load_json', function ($paths) {
 add_action('acf/init', function () {
     if (!is_admin()) return;
     if (defined('DOING_AJAX') && DOING_AJAX) return;
-    if (!function_exists('acf_get_field_groups')) return;
+    if (!function_exists('acf_import_field_group')) return;
 
     $dir = get_template_directory() . '/acf-json';
     if (!is_dir($dir)) return;
@@ -31,7 +32,16 @@ add_action('acf/init', function () {
     $cached = get_option('adl_acf_json_sync_fp');
     if ($cached === $fingerprint) return;
 
-    $seen_keys = [];
+    global $wpdb;
+
+    $db_groups = $wpdb->get_results("SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type='acf-field-group' AND post_status IN ('publish','acf-disabled')", OBJECT_K);
+    $db_keys = [];
+    foreach ($db_groups as $row) {
+        $db_keys[$row->post_name] = $row->ID;
+    }
+
+    $json_keys = [];
+    $GLOBALS['adl_acf_syncing'] = true;
 
     foreach ($files as $file) {
         $raw = file_get_contents($file);
@@ -39,37 +49,26 @@ add_action('acf/init', function () {
         $json = json_decode($raw, true);
         if (!is_array($json) || empty($json['key'])) continue;
 
-        $seen_keys[$json['key']] = true;
+        $key = $json['key'];
+        $json_keys[$key] = true;
 
-        $existing = acf_get_field_group($json['key']);
-        $needs_import = false;
-
-        if (!$existing) {
-            $needs_import = true;
+        if (isset($db_keys[$key])) {
+            $json['ID'] = (int) $db_keys[$key];
         } else {
-            $existing_export = function_exists('acf_prepare_field_group_for_export')
-                ? acf_prepare_field_group_for_export($existing)
-                : $existing;
-
-            $a = $json;
-            $b = $existing_export;
-            unset($a['modified'], $b['modified']);
-
-            if (md5(json_encode($a)) !== md5(json_encode($b))) {
-                $needs_import = true;
-            }
+            unset($json['ID']);
         }
 
-        if ($needs_import) {
-            acf_import_field_group($json);
+        acf_import_field_group($json);
+    }
+
+    foreach ($db_keys as $key => $id) {
+        if (isset($json_keys[$key])) continue;
+        if (function_exists('acf_delete_field_group')) {
+            acf_delete_field_group($id);
         }
     }
 
-    foreach (acf_get_field_groups() as $fg) {
-        if (empty($fg['key']) || isset($seen_keys[$fg['key']])) continue;
-        if (!empty($fg['local'])) continue;
-        acf_delete_field_group($fg['ID']);
-    }
+    $GLOBALS['adl_acf_syncing'] = false;
 
     update_option('adl_acf_json_sync_fp', $fingerprint, false);
 });
