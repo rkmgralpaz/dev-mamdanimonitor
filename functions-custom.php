@@ -5,6 +5,7 @@ if (!defined('ABSPATH')) {
 
 
 require_once get_template_directory() . '/functions-includes/admin-columns.php';
+require_once get_template_directory() . '/functions-includes/acf-json-sync.php';
 
 // Helper functions
 require_once get_template_directory() . '/functions-includes/site-intro.php';

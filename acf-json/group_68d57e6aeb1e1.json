@@ -1,0 +1,56 @@
+{
+    "key": "group_68d57e6aeb1e1",
+    "title": "COMPONENT COLOR MODE",
+    "menu_order": "34",
+    "active": true,
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "fields": [
+        {
+            "key": "field_68d57e6aeba86",
+            "label": "Color Mode",
+            "name": "color_mode",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "theme--mode-neutral": "Neutral",
+                "theme--mode-light": "Light",
+                "theme--mode-bright": "Bright",
+                "theme--mode-dark": "Dark"
+            },
+            "default_value": "theme--mode-neutral",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 1,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        }
+    ]
+}

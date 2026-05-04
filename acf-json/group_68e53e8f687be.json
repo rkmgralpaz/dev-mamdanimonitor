@@ -1,0 +1,218 @@
+{
+    "key": "group_68e53e8f687be",
+    "title": "COMPONENT DETAILS LISTS",
+    "menu_order": "18",
+    "active": true,
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "post"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "fields": [
+        {
+            "key": "field_6946bfff009af",
+            "label": "Type",
+            "name": "type",
+            "aria-label": "",
+            "type": "select",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "choices": {
+                "text-only": "Text only",
+                "numbered": "Numbered",
+                "icon-list-same": "Icon list (same icon)",
+                "icon-list-custom": "Icon list (custom icons)"
+            },
+            "default_value": "text-only",
+            "return_format": "value",
+            "multiple": 0,
+            "allow_null": 0,
+            "allow_in_bindings": 0,
+            "ui": 0,
+            "ajax": 0,
+            "placeholder": "",
+            "create_options": 0,
+            "save_options": 0
+        },
+        {
+            "key": "field_6946c1cb3424f",
+            "label": "Icon",
+            "name": "icon",
+            "aria-label": "",
+            "type": "svg_picker_loyal",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_6946bfff009af",
+                        "operator": "==",
+                        "value": "icon-list-same"
+                    }
+                ]
+            ],
+            "wrapper": {
+                "width": "25",
+                "class": "",
+                "id": ""
+            },
+            "directory": "/assets/icon-picker/",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_6946c21472def",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "message_divisor",
+                "id": ""
+            },
+            "message": "",
+            "new_lines": "wpautop",
+            "esc_html": 0
+        },
+        {
+            "key": "field_6946c0b2009b0",
+            "label": "Title",
+            "name": "clone_title",
+            "aria-label": "",
+            "type": "clone",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "clone": [
+                "group_68d580330f19d"
+            ],
+            "display": "seamless",
+            "layout": "block",
+            "prefix_label": 0,
+            "prefix_name": 0
+        },
+        {
+            "key": "field_68e53e9d37a8a",
+            "label": "Lists",
+            "name": "items",
+            "aria-label": "",
+            "type": "flexible_content",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "acf-flex-content-single",
+                "id": ""
+            },
+            "layouts": {
+                "layout_68e53ea01037a": {
+                    "key": "layout_68e53ea01037a",
+                    "name": "item",
+                    "label": "Item",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_6946c11be4b57",
+                            "label": "Icon",
+                            "name": "icon",
+                            "aria-label": "",
+                            "type": "svg_picker_loyal",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": [
+                                [
+                                    {
+                                        "field": "field_6946bfff009af",
+                                        "operator": "==",
+                                        "value": "icon-list-custom"
+                                    }
+                                ]
+                            ],
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "directory": "/assets/icon-picker/",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_68e53e8f37a89",
+                            "label": "Title",
+                            "name": "title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "allow_in_bindings": 0,
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": ""
+                        },
+                        {
+                            "key": "field_68e53f0237a8c",
+                            "label": "Text",
+                            "name": "blurb",
+                            "aria-label": "",
+                            "type": "wysiwyg",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "wysiwyg-small-height",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "allow_in_bindings": 0,
+                            "tabs": "visual",
+                            "toolbar": "bold_italic_link",
+                            "media_upload": 0,
+                            "delay": 0
+                        }
+                    ]
+                }
+            },
+            "min": "",
+            "max": "",
+            "button_label": "Add List Item"
+        }
+    ]
+}

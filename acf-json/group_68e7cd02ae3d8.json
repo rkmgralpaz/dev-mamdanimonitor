@@ -1,0 +1,43 @@
+{
+    "key": "group_68e7cd02ae3d8",
+    "title": "People Settings",
+    "menu_order": "12",
+    "active": true,
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "people-settings"
+            }
+        ]
+    ],
+    "position": "normal",
+    "style": "seamless",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "description": "",
+    "show_in_rest": 0,
+    "display_title": "",
+    "fields": [
+        {
+            "key": "field_68e7cd359169d",
+            "label": "",
+            "name": "",
+            "aria-label": "",
+            "type": "message",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "message": "There are no additional settings yet.",
+            "new_lines": "",
+            "esc_html": 0
+        }
+    ]
+}
