@@ -1,0 +1,168 @@
+@use '../../framework/variables/root' as *;
+
+.block-multi-photo-extended {
+    --img-radius: 8px;
+
+    position: relative;
+    width: 100%;
+    max-width: 1520px;
+    aspect-ratio: 1520 / 790;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 40px;
+    background: var(--surface-secondary, #f2f1f0);
+    overflow: clip;
+
+    .block-multi-photo-extended__text-content {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 720px;
+        text-align: center;
+
+        .component-header,
+        .component-header__text,
+        .component-header__title-wrap,
+        .component-header__title,
+        .component-header__blurb {
+            max-width: 100%;
+        }
+    }
+
+    .block-multi-photo-extended__images {
+        position: absolute;
+        top: 50%;
+        left: 40px;
+        right: 40px;
+        transform: translateY(-50%);
+        aspect-ratio: 1432 / 898;
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .images__image {
+        position: absolute;
+        width: 11.52%;
+        border-radius: var(--img-radius);
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(0.92);
+
+        &.images__image--visible {
+            transition:
+                opacity 0.6s cubic-bezier(0, 0, 0.2, 1),
+                transform 0.6s cubic-bezier(0, 0, 0.2, 1);
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .image__img {
+        width: 100%;
+        height: 100%;
+        background: 50% / cover no-repeat;
+        opacity: 0;
+
+        &.image__img--loaded {
+            transition: opacity 0.5s;
+            opacity: 1;
+        }
+    }
+
+    .images__image--1 { aspect-ratio: 165 / 229; left: 25.28%; top: calc(74.46% - 32px); }
+    .images__image--2 { aspect-ratio: 165 / 229; left: 63.20%; top: calc(-0.04% + 34px); }
+    .images__image--3 { aspect-ratio: 165 / 225; left: 88.48%; top: 25.46%; }
+    .images__image--4 { aspect-ratio: 165 / 225; left: 12.64%; top: 10.31%; }
+    .images__image--5 { aspect-ratio: 165 / 227; left: 0;      top: 45.95%; }
+    .images__image--6 { aspect-ratio: 165 / 227; left: 75.84%; top: 67.78%; }
+
+    .images-for-preload {
+        display: none;
+    }
+
+    @media (width < #{$min-width-lg}) {
+        position: static;
+        aspect-ratio: auto;
+        max-width: 100%;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+        column-gap: 12px;
+        row-gap: 32px;
+        padding: 40px 24px;
+
+        .block-multi-photo-extended__images {
+            display: contents;
+        }
+
+        .block-multi-photo-extended__text-content {
+            width: 100%;
+            max-width: 100%;
+            padding: 0;
+            order: 2;
+        }
+
+        .images__image {
+            position: static !important;
+            top: auto !important;
+            left: auto !important;
+            right: auto !important;
+            margin: 0;
+            aspect-ratio: 3 / 4 !important;
+        }
+
+        .images__image--2,
+        .images__image--3,
+        .images__image--4 {
+            width: calc(33.33% - 8px) !important;
+            order: 1;
+        }
+
+        .images__image--1,
+        .images__image--5,
+        .images__image--6 {
+            width: calc(33.33% - 8px) !important;
+            order: 3;
+        }
+
+        .images__image--2,
+        .images__image--4,
+        .images__image--5 {
+            margin-top: 28px !important;
+        }
+    }
+
+    @media (max-width: 699px) {
+        column-gap: 8px;
+        row-gap: 24px;
+        padding: 32px 16px;
+
+        .images__image--1,
+        .images__image--2,
+        .images__image--3,
+        .images__image--4,
+        .images__image--5,
+        .images__image--6 {
+            width: calc(33.33% - 6px) !important;
+        }
+
+        .images__image--2,
+        .images__image--4,
+        .images__image--5 {
+            margin-top: 20px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .images__image {
+            transition: opacity 0.3s !important;
+            transform: scale(1) !important;
+        }
+    }
+}
