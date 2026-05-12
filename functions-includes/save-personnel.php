@@ -1,6 +1,7 @@
 <?php
 
 add_action('acf/save_post', 'sync_last_name_with_title', 20);
+add_action('save_post_personnel', 'sync_last_name_with_title', 20);
 
 function sync_last_name_with_title($post_id) {
     // Evitar autoguardados y revisiones

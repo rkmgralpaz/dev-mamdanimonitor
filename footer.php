@@ -4,6 +4,8 @@
 
 	<?php include get_template_directory() . '/partials/components/floating-action-bar.php'; ?>
 
+	<?php include get_template_directory() . '/partials/components/component-search-modal.php'; ?>
+
 	<!-- Overlay GLOBAL -->
 	<div class="page-side-content-overlay" aria-hidden="true">
 		<div class="page-side-content-overlay__container theme theme--02 theme--mode-light">

@@ -20,3 +20,6 @@ require_once get_template_directory() . '/functions-includes/video-file-auto-pos
 require_once get_template_directory() . '/functions-includes/duplicate-post-validator.php';
 require_once get_template_directory() . '/functions-includes/get-manual-order-context.php';
 require_once get_template_directory() . '/functions-includes/parse_subs.php';
+require_once get_template_directory() . '/functions-includes/print-archive-statements.php';
+require_once get_template_directory() . '/functions-includes/print-archive-personnel.php';
+require_once get_template_directory() . '/functions-includes/print-archive-policies.php';

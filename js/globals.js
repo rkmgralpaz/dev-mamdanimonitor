@@ -4,6 +4,27 @@ const doc = document;
 const win = window;
 const body = document.body;
 
+window.adlShareNative = function(btn) {
+    var url = String(window.location).split('#/').join('');
+    var data = { title: document.title, url: url };
+    if (navigator.share) {
+        try {
+            navigator.share(data).catch(function(err) {
+                if (err && err.name === 'AbortError') return;
+            });
+        } catch(e) {}
+        return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url);
+    }
+    if (btn) {
+        btn.classList.add('copied');
+        clearTimeout(btn._adlT);
+        btn._adlT = setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+    }
+};
+
 const initGlobalBehaviors = function () {
 
     document.body.classList.add('no-focus-style');
@@ -87,9 +108,10 @@ const initGlobalBehaviors = function () {
     initFloatingActionBarCollisions();
     initArchiveContentOffset();
     initArchiveFiltersToggle();
+    initArchiveIntroFade();
     initMobileButtonSwap();
     initArchiveSearchClear();
-    startScrambleTextFX();
+    initArchivePrint();
     initTextTypewriter();
     startCustomCursor();
     startDefaultSinglePages();
@@ -310,6 +332,45 @@ function initArchiveFiltersToggle() {
             sessionStorage.setItem('archive_filters_opened', 'true');
         }
     });
+}
+
+function initArchiveIntroFade() {
+    const intro = document.querySelector('.archive-intro');
+    if (!intro) return;
+
+    const scroller = intro.querySelector('.archive-intro__scroll');
+    if (!scroller) return;
+
+    const desktopMq = window.matchMedia('(min-width: 1120px)');
+
+    const updateState = () => {
+        if (!desktopMq.matches) {
+            intro.classList.remove('is-scrollable', 'is-at-bottom');
+            return;
+        }
+        const isScrollable = scroller.scrollHeight > scroller.clientHeight + 1;
+        intro.classList.toggle('is-scrollable', isScrollable);
+
+        if (!isScrollable) {
+            intro.classList.remove('is-at-bottom');
+            return;
+        }
+        const distanceFromBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
+        intro.classList.toggle('is-at-bottom', distanceFromBottom <= 4);
+    };
+
+    updateState();
+
+    scroller.addEventListener('scroll', updateState, { passive: true });
+    window.addEventListener('resize', updateState);
+    desktopMq.addEventListener('change', updateState);
+
+    const learnMore = scroller.querySelector('.content-with-learn-more');
+    if (learnMore) {
+        const observer = new MutationObserver(updateState);
+        observer.observe(learnMore, { attributes: true, attributeFilter: ['class'] });
+        learnMore.addEventListener('transitionend', updateState);
+    }
 }
 
 
@@ -588,7 +649,7 @@ function initFloatingActionBar() {
         shareBtn.setAttribute('aria-expanded', 'true');
         socialMenu.classList.add('is-open');
         socialMenu.setAttribute('aria-hidden', 'false');
-        //startInactivityTimer();
+        startInactivityTimer();
     }
 
     // Cierra el menú de redes sociales
@@ -598,7 +659,7 @@ function initFloatingActionBar() {
         shareBtn.setAttribute('aria-expanded', 'false');
         socialMenu.classList.remove('is-open');
         socialMenu.setAttribute('aria-hidden', 'true');
-        //clearInactivityTimer();
+        clearInactivityTimer();
     }
 
     function isValidSlug(str) {
@@ -781,6 +842,20 @@ function initFloatingActionBar() {
 
     document.addEventListener('click', handleClickOutside);
     document.addEventListener('keydown', handleEscapeKey);
+
+    socialMenu.addEventListener('touchstart', () => {
+        clearInactivityTimer();
+    }, { passive: true });
+
+    socialMenu.addEventListener('touchend', () => {
+        startInactivityTimer();
+    }, { passive: true });
+
+    window.addEventListener('scroll', () => {
+        if (isMenuOpen) {
+            startInactivityTimer();
+        }
+    }, { passive: true });
 
     showComponent();
 }
@@ -1166,14 +1241,16 @@ const initOverlay = (params = {}) => {
                 ;
                 let copyTimeout;
                 let copyLinkBtn = sideContainer.querySelector('.js-copy-link');
-                copyLinkBtn.addEventListener('click', e => {
-                    navigator.clipboard.writeText(String(window.location).split('#/').join(''));
-                    copyLinkBtn.classList.add('copied');
-                    clearTimeout(copyTimeout);
-                    copyTimeout = setTimeout(() => {
-                        copyLinkBtn.classList.remove('copied');
-                    }, 1000);
-                });
+                if (copyLinkBtn) {
+                    copyLinkBtn.addEventListener('click', e => {
+                        navigator.clipboard.writeText(window.location.href);
+                        copyLinkBtn.classList.add('copied');
+                        clearTimeout(copyTimeout);
+                        copyTimeout = setTimeout(() => {
+                            copyLinkBtn.classList.remove('copied');
+                        }, 1000);
+                    });
+                }
 
                 //Print btn (solo activo en timeline overlay)
                 let printBtn = sideContainer.querySelector('.js-print-btn');
@@ -1269,6 +1346,9 @@ const initOverlay = (params = {}) => {
 
         if (safe_hash) {
             // OPEN
+            const scrollY = window.scrollY || window.pageYOffset || 0;
+            document.body.style.setProperty('--scroll-lock-top', `-${scrollY}px`);
+            document.body.dataset.scrollLockY = scrollY;
             document.body.classList.add('page-side-content-overlay--visible');
             document.body.dataset.overlaySlug = safe_hash;
 
@@ -1290,7 +1370,14 @@ const initOverlay = (params = {}) => {
             releaseFocusFromModal();
 
             // CLOSE
+            const savedY = parseInt(document.body.dataset.scrollLockY || 0, 10);
+            const prevBehavior = document.documentElement.style.scrollBehavior;
+            document.documentElement.style.scrollBehavior = 'auto';
             document.body.classList.remove('page-side-content-overlay--visible');
+            document.body.style.removeProperty('--scroll-lock-top');
+            delete document.body.dataset.scrollLockY;
+            window.scrollTo(0, savedY);
+            document.documentElement.style.scrollBehavior = prevBehavior;
             delete document.body.dataset.overlaySlug;
 
             // Remove rotation from back button
@@ -1614,7 +1701,6 @@ const startCustomCursor = () => {
         document.body.appendChild(cursorEl);
     }
 
-    // Función helper para generar cursores usando imágenes externas
     const createCursor = (iconUrl) => {
         return `
             <div style="display: flex; flex-direction: column; align-items: center;">
@@ -1623,15 +1709,27 @@ const startCustomCursor = () => {
         `;
     };
 
+    const createTextCursor = (text) => {
+        const arrow = `<svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3.33 8H12.67M9 4.5L12.67 8L9 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+        return `
+            <div class="custom-cursor__text">
+                <span>${text}</span>
+                ${arrow}
+            </div>
+        `;
+    };
+
     const themeUrl = (typeof themeVars !== 'undefined' && themeVars.themeUrl)
         ? themeVars.themeUrl
-        : '/wp-content/themes/adl-monitor'; // Fallback para desarrollo local si falla la variable
+        : '/wp-content/themes/adl-monitor';
 
     const CURSORS = {
         'open-media': createCursor(`${themeUrl}/assets/cursors/expand.svg`),
         'play-video': createCursor(`${themeUrl}/assets/cursors/play.svg`),
         'view-more': createCursor(`${themeUrl}/assets/cursors/view-more.svg`),
-        'view-more-dark': createCursor(`${themeUrl}/assets/cursors/view-more-dark.svg`)
+        'view-more-dark': createCursor(`${themeUrl}/assets/cursors/view-more-dark.svg`),
+        'read-our-analysis': createTextCursor('Read our analysis'),
+        'learn-more': createTextCursor('Learn more')
     };
 
     let isCursorActive = false;
@@ -2155,14 +2253,23 @@ const startDefaultSinglePages = () => {
     });
     let copyTimeout;
     let copyLinkBtn = article.querySelector('.js-copy-link');
-    copyLinkBtn.addEventListener('click', e => {
-        navigator.clipboard.writeText(String(window.location).split('#/').join(''));
-        copyLinkBtn.classList.add('copied');
-        clearTimeout(copyTimeout);
-        copyTimeout = setTimeout(() => {
-            copyLinkBtn.classList.remove('copied');
-        }, 1000);
-    });
+    if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', e => {
+            navigator.clipboard.writeText(window.location.href);
+            copyLinkBtn.classList.add('copied');
+            clearTimeout(copyTimeout);
+            copyTimeout = setTimeout(() => {
+                copyLinkBtn.classList.remove('copied');
+            }, 1000);
+        });
+    }
+
+    let printBtn = article.querySelector('.js-print-btn');
+    if (printBtn) {
+        printBtn.addEventListener('click', e => {
+            window.print();
+        });
+    }
 }
 
 const initOverlayNY = (params = {}) => {
@@ -2923,5 +3030,95 @@ function releaseFocusFromModal() {
   disabled_focus_elements = [];
 }
 
+
+function initArchivePrint() {
+    const buttons = document.querySelectorAll('.js-archive-print');
+    if (!buttons.length) return;
+
+    const ajaxUrl = (typeof window.ajaxurl !== 'undefined' && window.ajaxurl)
+        ? window.ajaxurl
+        : '/wp-admin/admin-ajax.php';
+
+    let isPrinting = false;
+    let printContainer = null;
+
+    function cleanup() {
+        if (printContainer && printContainer.parentNode) {
+            printContainer.parentNode.removeChild(printContainer);
+        }
+        printContainer = null;
+        document.body.classList.remove('is-archive-printing');
+        isPrinting = false;
+    }
+
+    window.addEventListener('afterprint', () => {
+        if (isPrinting) cleanup();
+    });
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (isPrinting) return;
+
+            const postType = btn.getAttribute('data-post-type') || '';
+            const archiveTitle = btn.getAttribute('data-archive-title') || '';
+            if (!postType) return;
+
+            const params = new URLSearchParams(window.location.search);
+            const search = params.get('search') || '';
+            const filter = params.get('filter') || '';
+
+            const actionMap = {
+                'statements': 'archive_print_statements',
+                'personnel': 'archive_print_personnel',
+                'policies-programs': 'archive_print_policies'
+            };
+            const action = actionMap[postType];
+            if (!action) return;
+
+            btn.classList.add('is-loading');
+            btn.disabled = true;
+
+            try {
+                const body = new URLSearchParams();
+                body.append('action', action);
+                body.append('search', search);
+                body.append('filter', filter);
+                body.append('archive_title', archiveTitle);
+
+                const response = await fetch(ajaxUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: body.toString()
+                });
+
+                if (!response.ok) throw new Error('Print fetch failed');
+                const html = await response.text();
+
+                printContainer = document.createElement('div');
+                printContainer.className = 'archive-print-output';
+                printContainer.setAttribute('data-post-type', postType);
+                printContainer.innerHTML = html;
+                document.body.appendChild(printContainer);
+
+                document.body.classList.add('is-archive-printing');
+                isPrinting = true;
+
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        window.print();
+                        setTimeout(() => { if (isPrinting) cleanup(); }, 1000);
+                    }, 50);
+                });
+            } catch (err) {
+                console.error('Archive print error:', err);
+                cleanup();
+            } finally {
+                btn.classList.remove('is-loading');
+                btn.disabled = false;
+            }
+        });
+    });
+}
 
 export { startGlobalTooltip, initOverlay, initOverlayNY, initGlobalBehaviors, safeURL, initArchiveFilters, initArchiveSearch, initLearnMoreToggles };

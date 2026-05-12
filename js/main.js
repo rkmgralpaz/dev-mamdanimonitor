@@ -1,4 +1,4 @@
-import { safeURL, initGlobalBehaviors, initArchiveFilters, initArchiveSearch, initLearnMoreToggles } from "./globals.js?v=015";
+import { safeURL, initGlobalBehaviors, initArchiveFilters, initArchiveSearch, initLearnMoreToggles } from "./globals.js?v=016";
 
 const doc = document;
 const win = window;
@@ -43,6 +43,7 @@ doc.addEventListener('DOMContentLoaded', () => {
                 { selector: '.block-features-in-a-row', src: './layouts/blocks/block-features-in-a-row.js?ver=' + siteVersion },
                 { selector: '.component-feature-atom', src: './layouts/components/component-feature-atom.js?ver=' + siteVersion },
                 { selector: '.component-buttons', src: './layouts/components/component-buttons.js?ver=' + siteVersion },
+                { selector: '.search-modal', src: './layouts/components/search-modal.js?ver=' + siteVersion },
                 { selector: '.block-banner', src: './layouts/blocks/block-banner.js?ver=' + siteVersion },
                 { selector: '.block-banner-w-img', src: './layouts/blocks/block-banner-w-img.js?ver=' + siteVersion },
                 { selector: '.block-banner-on-picture', src: './layouts/blocks/block-banner-on-picture.js?ver=' + siteVersion },
@@ -101,6 +102,7 @@ doc.addEventListener('DOMContentLoaded', () => {
 
                 { selector: '.block-accordion', src: './layouts/blocks/block-accordion.js?ver=' + siteVersion },
                 { selector: '.block-banner-vertical', src: './layouts/blocks/banner-vertical.js?ver=' + siteVersion },
+                { selector: '.block-multi-photo-extended', src: './layouts/blocks/block-multi-photo-extended.js?ver=' + siteVersion },
                 { selector: '.block-related-blog', src: './layouts/blocks/block-related-blog.js?ver=' + siteVersion },
                 { selector: '.header', src: './layouts/header.js?ver' + siteVersion },
             ]

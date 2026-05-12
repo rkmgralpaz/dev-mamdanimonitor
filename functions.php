@@ -3,7 +3,7 @@
 // Function num_version: returns the theme version.
 function num_version()
 {
-    return '1.0.116';
+    return '1.0.124';
 }
 
 // Función custom_menu_order: define el orden personalizado de menús en el admin.
@@ -246,6 +246,9 @@ require_once get_template_directory() . '/functions-includes/editor-toolbar-conf
 
 // Sistema de indexación de búsqueda automática / Automatic search indexing system
 require_once get_template_directory() . '/functions-includes/search-indexing.php';
+
+// Search general (motor unificado, paralelo al FULLTEXT)
+require_once get_template_directory() . '/functions-includes/search-general.php';
 
 // Incluye funciones particulares de este proyecto / Includes project-specific helpers
 if (file_exists(get_template_directory() . '/functions-custom.php')) {
