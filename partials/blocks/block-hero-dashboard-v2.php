@@ -1,314 +1,238 @@
-<?php $boxes = get_field('dashboard_v2_boxes'); 
+<?php
+$boxes = get_field('dashboard_v2_boxes');
 
-function crop_by_words($string, $word_limit, $append = '...') {
-    // Split the string into an array of words using spaces as delimiters.
-    $words = explode(' ', $string);
-    
-    // Check if the total number of words exceeds the limit.
-    if (count($words) > $word_limit) {
-        // Slice the array to keep only the desired number of words.
-        $cropped_words = array_slice($words, 0, $word_limit);
-        
-        // Join the cropped words back into a string, adding an optional suffix.
-        return implode(' ', $cropped_words) . $append;
-    } else {
-        // If the string is already within the limit, return the original string.
-        return $string;
-    }
-}
+$show_personnel = isset($boxes['personnel']['show'])         ? (bool) $boxes['personnel']['show']         : true;
+$show_policies  = isset($boxes['policies_programs']['show']) ? (bool) $boxes['policies_programs']['show'] : true;
+$show_news      = isset($boxes['news']['show'])              ? (bool) $boxes['news']['show']              : true;
+$news_variant   = $boxes['news']['variant'] ?? 'slider';
 
+$policies_link   = $boxes['policies_programs']['link'] ?? '';
+$policies_number = (int) ($boxes['policies_programs']['number_of_items'] ?? 4);
+$policies_posts  = $boxes['policies_programs']['posts'] ?? [];
+
+$news_link       = $boxes['news']['link'] ?? '';
+$news_number     = (int) ($boxes['news']['number_of_posts'] ?? 5);
+$news_query_args = [
+    'post_type'      => 'blog',
+    'posts_per_page' => $news_number,
+    'paged'          => 1,
+    'meta_query'     => [
+        'relation' => 'OR',
+        ['key' => 'date', 'compare' => 'EXISTS'],
+        ['key' => 'date', 'compare' => 'NOT EXISTS'],
+    ],
+    'orderby'  => ['meta_value_num' => 'DESC', 'date' => 'DESC', 'title' => 'ASC'],
+    'meta_key' => 'date',
+];
+$news_posts = get_posts($news_query_args);
+
+$personnel_link = $boxes['personnel']['link'] ?? '';
+$personnel_args = [
+    'post_type'      => 'personnel',
+    'posts_per_page' => $boxes['personnel']['number_of_posts'] ?? 10,
+    'paged'          => 1,
+    'meta_query'     => [
+        'relation' => 'OR',
+        ['key' => 'date', 'compare' => 'EXISTS'],
+        ['key' => 'date', 'compare' => 'NOT EXISTS'],
+    ],
+    'orderby'  => ['meta_value_num' => 'DESC', 'date' => 'DESC', 'title' => 'ASC'],
+    'meta_key' => 'date',
+];
+$personnel_posts = get_posts($personnel_args);
+
+$active_blocks = (int)$show_policies + (int)$show_news + (int)$show_personnel;
+if ($active_blocks < 2) $active_blocks = 2;
 ?>
 
-<div class="js-module module block-hero-dashboard-v2 dashboard-v2">
-    <div class="dashboard-v2__column">
-        <div class="dashboard-v2__prevent-fade-in-displacement"></div>
-        <h1 class="dashboard-v2__column-title font-heading-lg" data-animate="fade-up" data-animate-delay="100">
+<div class="js-module module block-hero-dashboard-v2 dashboard-v3">
+    <div class="dashboard-v3__intro">
+        <h1 class="dashboard-v3__title font-display-lg" data-animate="fade-up" data-animate-delay="100">
             <?= get_field('dashboard_title'); ?>
         </h1>
-        <div class="dashboard-v2__column-text font-body-lg" data-animate="fade-up" data-animate-delay="200">
+        <div class="dashboard-v3__subtitle font-body-lg" data-animate="fade-up" data-animate-delay="200">
             <?= get_field('dashboard_intro'); ?>
         </div>
     </div>
-    <div class="dashboard-v2__boxes dashboard-v2__boxes--equal-height">
 
-        <div class="dashboard-v2__boxes-col">
-            
-            <div class="dashboard-v2__box-sq dashboard-v2__box--1" data-animate="fade-up" data-animate-delay="100">
-                <div class="dashboard-v2__box-holder dashboard-v2__box--personnel theme theme--1 theme--mode-light">
-                    <div class="dashboard-v2__box-content-top">
-                        <h2 class="dashboard-v2__box-label font-label-md">Personnel</h2>
-                        <?php
-                        echo get_button(array(
-                            'href' => $boxes['personnel']['link'] ?? '',
-                            'target' => '',
-                            'class' => 'dashboard-v2__box-cta-btn dashboard-v2-box-link btn--unhoverable btn--secondary btn--icon-after btn--icon-only',
-                            'icon' => 'chevron-right',
-                            'aria-label' => 'Go to Personnel',
-                        ));
-                        ?>
-                    </div>
-                      
-                    <div class="dashboard-v2__box-content-middle">
-                        
-                        <?php
-                        $args = array(
-                            'post_type'      => 'personnel',
-                            'posts_per_page' => $boxes['personnel']['number_of_posts'],
-                            'paged'          => 1,
-                            'meta_query'     => array(
-                                'relation' => 'OR',
-                                array(
-                                    'key'     => 'date',
-                                    'compare' => 'EXISTS',
-                                ),
-                                array(
-                                    'key'     => 'date',
-                                    'compare' => 'NOT EXISTS',
-                                ),
-                            ),
-                            'orderby'        => array(
-                                'meta_value_num' => 'DESC',  // 1° por ACF date
-                                'date'           => 'DESC',  // 2° por fecha WP
-                                'title'          => 'ASC',   // 3° por título alfabético
-                            ),
-                            'meta_key'       => 'date',
-                        );
-                        $personnel_query = get_posts($args);
-                        
-                        if (!empty($personnel_query)) : 
-                        
-                        ?>
-                            <div class="personnel-ticker-list-holder">
-                                <ul class="personnel-ticker-list">
-                                    <?php 
-                                    foreach($personnel_query as $item):
-                                        $terms = get_the_terms($item->ID, 'filter-risk-per');
-                                        $risk_slug = '';
-                                        if ($terms && !is_wp_error($terms)):
-                                            $term = array_shift($terms);
-                                            $risk_slug = $term->slug;
-                                        endif;
-                                    ?>
-                                        <li class="personnel-ticker-item js-ticker-item" data-risk="<?= esc_attr($risk_slug); ?>">
-                                            <span class="personnel-ticker-item__title font-display-xs"><?= $item->post_title; ?></span>
-                                            <?php if ($risk_slug) : ?>
-                                                <span class="personnel-ticker-item__dot risk-dot--<?= esc_attr($risk_slug); ?>"></span>
-                                            <?php endif; ?>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
-                            </div>
-                        <?php 
-                        endif; 
-                        ?>
+    <div class="dashboard-v3__boxes" data-blocks="<?= $active_blocks; ?>">
 
-                    </div> 
-                    <div class="dashboard-v2__box-content-bottom">
-                        <div class="personnel-ticker-legend">
-                            <div class="legend-item">
-                                <span class="legend-dot risk-dot--concerning"></span>
-                                <span class="legend-label font-label-md">CONCERNING</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-dot risk-dot--no-relevant-record"></span>
-                                <span class="legend-label font-label-md">NO RELEVANT RECORD</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="legend-dot risk-dot--positive"></span>
-                                <span class="legend-label font-label-md">POSITIVE</span>
-                            </div>
-                        </div>
-                    </div> 
-                </div>        
+        <?php if ($show_policies && !empty($policies_posts)) : ?>
+        <div class="dashboard-v3__box dashboard-v3__box--policies" data-animate="fade-up" data-animate-delay="0">
+            <div class="dashboard-v3__box-header">
+                <h2 class="dashboard-v3__box-title font-heading-md">Policies &amp; Programs</h2>
+                <?php if ($policies_link) : ?>
+                    <?= get_button([
+                        'href'       => $policies_link,
+                        'class'      => 'dashboard-v3__box-viewall btn--subtle btn--icon-after',
+                        'icon'       => 'arrow-right',
+                        'aria-label' => 'View all Policies & Programs',
+                        'text'       => 'VIEW all',
+                    ]); ?>
+                <?php endif; ?>
             </div>
-            
-            <div class="dashboard-v2__box-sq dashboard-v2__box--2" data-animate="fade-up" data-animate-delay="100">
-                <div class="dashboard-v2__box-holder dashboard-v2__box--policies theme theme--1 theme--mode-bright">
-                    <div class="dashboard-v2__box-content-top">
-                        <h2 class="dashboard-v2__box-label font-label-md">Policies & Programs <span>What we Expect</span></h2>
-                        <?php
-                        shuffle($boxes['policies_programs']['posts']);
-                        echo get_button(array(
-                            'href' => get_permalink($boxes['policies_programs']['posts'][0]) ?? '',
-                            'target' => '',
-                            'class' => 'dashboard-v2__box-cta-btn dashboard-v2-box-link btn--unhoverable btn--secondary btn--icon-after btn--icon-only',
-                            'icon' => 'chevron-right',
-                            'aria-label' => 'Go to Policies & Programs',
-                        ));
-                        ?>
-                    </div>
-                    <div class="dashboard-v2__box-content-bottom">
-                        <div class="dashboard-v2__box-date font-label-md"><?= get_field('date', $boxes['policies_programs']['posts'][0]); ?></div>
-                        <div class="dashboard-v2__box-text font-heading-md">
-                            <?= crop_by_words(get_field('blurb', $boxes['policies_programs']['posts'][0]), 21, '...') ?>
-                        </div>
-                        <!-- <div class="dashboard-v2__box-tag font-label-md theme theme--4 theme--mode-light">Positive</div> -->
-                        <?php
-                            $terms = get_the_terms($boxes['policies_programs']['posts'][0], 'filter-risk-pol');
-                            if (!empty($terms) && !is_wp_error($terms)):
-                                if($terms[0]->slug == 'negative'):
-                                    echo "<div class='dashboard-v2__box-tag font-label-md theme theme--3 theme--mode-dark'>{$terms[0]->name}</div>";
-                                else:
-                                    echo "<div class='dashboard-v2__box-tag font-label-md theme theme--4 theme--mode-light'>{$terms[0]->name}</div>";
-                                endif;
-                            endif;
-                        ?>
-                    </div>    
-                </div>
-            </div>
-
-            <a href="<?= $boxes['news']['link'] ?>" aria-label="Lstest from ADL" class="dashboard-v2__marquee-wrapper" data-animate="fade-up" data-animate-delay="100">
-                <div class="dashboard-v2__marquee">
-                    <div class="dashboard-v2__marquee-dot"></div>
-                    <div class="dashboard-v2__marquee-container font-label-md">
-                        <div class="dashboard-v2__marquee-track dashboard-v2__marquee-track--paused">
-                            <?php
-                            $marquee_html = '';
-                            if($boxes['news']['mode'] == 'manual'):
-                                foreach ($boxes['news']['marquee'] as $i => $item):
-                                    $marquee_html .= '<span class="dashboard-v2__marquee-item">' . $item['announcement'] . '</span>';
-                                endforeach;
-                            else:
-                                $args = array(
-                                    'post_type'      => 'blog',
-                                    'posts_per_page' => $boxes['news']['number_of_posts'],
-                                    'paged'          => 1,
-                                    'meta_query'     => array(
-                                        'relation' => 'OR',
-                                        array(
-                                            'key'     => 'date',
-                                            'compare' => 'EXISTS',
-                                        ),
-                                        array(
-                                            'key'     => 'date',
-                                            'compare' => 'NOT EXISTS',
-                                        ),
-                                    ),
-                                    'orderby'        => array(
-                                        'meta_value_num' => 'DESC',  // 1° por ACF date
-                                        'date'           => 'DESC',  // 2° por fecha WP
-                                        'title'          => 'ASC',   // 3° por título alfabético
-                                    ),
-                                    'meta_key'       => 'date',
-                                );
-                                $post_news = get_posts($args);
-                                foreach ($post_news as $i => $item):
-                                    $marquee_post_title = $item->post_title;
-                                    $marquee_post_date = get_field('date', $item->ID);
-                                    $marquee_html .= "<span class='dashboard-v2__marquee-item'>{$marquee_post_date} - {$marquee_post_title}</span>";
-                                endforeach;
-                            endif;
-                            ?>
-                            <div class="dashboard-v2__marquee-content">
-                                <?= $marquee_html; ?>
-                            </div>
-                            <div class="dashboard-v2__marquee-content" aria-hidden="true">
-                                <?= $marquee_html; ?>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </a>
+            <hr class="dashboard-v3__divider">
+            <ul class="dashboard-v3__policies-list">
+                <?php
+                $count = 0;
+                foreach ($policies_posts as $policy) :
+                    if ($count >= $policies_number) break;
+                    $count++;
+                    $policy_url   = trailingslashit(get_post_type_archive_link('policies-programs')) . '#/' . get_post_field('post_name', $policy) . '/';
+                    $policy_title = get_the_title($policy);
+                ?>
+                    <?php if ($count > 1) : ?><li class="dashboard-v3__policies-divider" aria-hidden="true"></li><?php endif; ?>
+                    <li class="dashboard-v3__policy-item">
+                        <a href="<?= esc_url($policy_url); ?>" class="dashboard-v3__policy-link" data-cursor="read-our-analysis">
+                            <span class="dashboard-v3__policy-arrow" aria-hidden="true"></span>
+                            <span class="dashboard-v3__policy-text font-heading-md"><?= esc_html($policy_title); ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
         </div>
+        <?php endif; ?>
 
-        <div class="dashboard-v2__boxes-col">
-            <div class="dashboard-v2__box-rect dashboard-v2__box--3" data-animate="fade-up"  data-animate-delay="100">
-                <div class="dashboard-v2__box-holder dashboard-v2__box--new-yorkers theme theme--1 theme--mode-light">
-                        
-                    <?php
-                    if($boxes['new_yorkers']['mode'] == 'both'):
-                        $ny_options = ['single','multiple'];
-                        shuffle($ny_options);
-                        $ny_mode = $ny_options[0];
-                    else:
-                        $ny_mode = $boxes['new_yorkers']['mode'];
-                    endif;
+        <?php if ($show_news && !empty($news_posts)) : ?>
+        <div class="dashboard-v3__box dashboard-v3__box--news dashboard-v3__box--news-<?= esc_attr($news_variant); ?> theme theme--1 theme--mode-bright"
+             data-news-variant="<?= esc_attr($news_variant); ?>"
+             data-animate="fade-up" data-animate-delay="300">
+            <div class="dashboard-v3__box-header">
+                <h2 class="dashboard-v3__box-title font-heading-md">Latest News</h2>
+                <?php if ($news_link) : ?>
+                    <?= get_button([
+                        'href'       => $news_link,
+                        'class'      => 'dashboard-v3__box-viewall btn--subtle btn--icon-after',
+                        'icon'       => 'arrow-right',
+                        'aria-label' => 'View all news',
+                        'text'       => 'VIEW all',
+                    ]); ?>
+                <?php endif; ?>
+            </div>
+            <hr class="dashboard-v3__divider">
 
-                    if($ny_mode == 'single'):
-                    ?>
-
-                    <div class="dashboard-v2__box-content-video">
-                        <?php
-                            if($boxes['new_yorkers']['single']['media']['type'] == 'image' && !empty($boxes['new_yorkers']['single']['media']['image'])):
-                                echo "<img src='{$boxes['new_yorkers']['single']['media']['image']['url']}' width='100%' height='100%' alt=''>";
-                            elseif($boxes['new_yorkers']['single']['media']['type'] == 'video' && !empty($boxes['new_yorkers']['single']['media']['video'])):
-                                echo "<video src='{$boxes['new_yorkers']['single']['media']['video']['url']}' width='100%' height='100%' autoplay muted loop playsinline  webkit-playsinline preload='metadata'></video>";
-                            endif;
-                        ?>
+            <?php if ($news_variant === 'slider') : ?>
+                <div class="dashboard-v3__slider-controls js-news-controls">
+                    <div class="dashboard-v3__slider-pagination js-news-pagination">
+                        <?php foreach ($news_posts as $i => $post) : ?>
+                            <button class="dashboard-v3__slider-num js-news-num font-label-md <?= $i === 0 ? 'is-active' : ''; ?>"
+                                    data-index="<?= $i; ?>"
+                                    aria-label="Noticia <?= $i + 1; ?>">
+                                <?= $i + 1; ?>
+                            </button>
+                        <?php endforeach; ?>
+                        <span class="dashboard-v3__slider-progress js-news-progress" aria-hidden="true"></span>
                     </div>
-                    <div class="dashboard-v2__box-content-top">
-                        <h2 class="dashboard-v2__box-label font-label-md">NEW YORKERS <span>IN THEIR OWN WORDS</span></h2>
-                        <?php
-                        echo get_button(array(
-                            'href' => $boxes['new_yorkers']['link'] ?? '',
-                            'target' => '',
-                            'class' => 'dashboard-v2__box-cta-btn dashboard-v2-box-link btn--unhoverable btn--primary btn--icon-after btn--icon-only',
-                            'icon' => 'chevron-right',
-                            'aria-label' => 'Go to New Yorkers in their own words',
-                        ));
-                        ?>
-                    </div>
-                    <div class="dashboard-v2__box-content-bottom">
-                        <div class="font-heading-md">
-                        <?= $boxes['new_yorkers']['single']['quote'] ?>
-                        </div>
-                        <div class="font-label-md">
-                            <?= $boxes['new_yorkers']['single']['name_info'] ?>
-                        </div>
-                    </div>  
-                    
-                    <?php
-                    else:
-                    ?>
-
-                    <div class="dashboard-v2__box-media-multiple">
-                        <?php
-                            $ny_media_html = '';
-                            for($i=3;$i>0;$i--):
-                                $ny_media_html .= "<div class='dashboard-v2__box-media-multiple-{$i}'>";
-                                if($boxes['new_yorkers']['multiple']["media_{$i}"]['type'] == 'video' && !empty($boxes['new_yorkers']['multiple']["media_{$i}"]['video'])):
-                                    $ny_media_html .= "<video src='{$boxes['new_yorkers']['multiple']["media_{$i}"]['video']['url']}' autoplay muted loop playsinline  webkit-playsinline preload='metadata'></video>";
-                                elseif(!empty($boxes['new_yorkers']['multiple']["media_{$i}"]['image'])):
-                                    $ny_media_html .= "<img src='{$boxes['new_yorkers']['multiple']["media_{$i}"]['image']['sizes']['large']}' width='{$boxes['new_yorkers']['multiple']["media_{$i}"]['image']['sizes']['large-width']}' height='{$boxes['new_yorkers']['multiple']["media_{$i}"]['image']['sizes']['large-height']}' loading='lazy' alt=''/>";
-                                endif;
-                                $ny_media_html .= '</div>';
-                            endfor;
-                            echo $ny_media_html;
-                        ?>
-                    </div>
-                    <div class="dashboard-v2__box-content-top multiple">
-                        <h2 class="dashboard-v2__box-label font-label-md">NEW YORKERS <span>IN THEIR OWN WORDS</span></h2>
-                        <?php
-                        echo get_button(array(
-                            'href' => $boxes['new_yorkers']['link'] ?? '',
-                            'target' => '',
-                            'class' => 'dashboard-v2__box-cta-btn dashboard-v2-box-link btn--unhoverable btn--primary btn--icon-after btn--icon-only',
-                            'icon' => 'chevron-right',
-                            'aria-label' => 'Go to New Yorkers in their own words',
-                        ));
-                        ?>
-                    </div>
-                    <div class="dashboard-v2__box-content-bottom multiple">
-                        <div class="font-body-md">
-                        <?= $boxes['new_yorkers']['multiple']['blurb'] ?>
-                        </div>
-                    </div>  
-                    <?php
-                    endif;
-                    ?>
-                    
+                    <button class="dashboard-v3__slider-pause js-news-pause" aria-label="Pausar slider">
+                        <svg class="dashboard-v3__slider-pause-ico dashboard-v3__slider-pause-ico--pause" width="9" height="12" viewBox="0 0 9 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="0" y="0" width="3" height="12" fill="currentColor"/>
+                            <rect x="6" y="0" width="3" height="12" fill="currentColor"/>
+                        </svg>
+                        <svg class="dashboard-v3__slider-pause-ico dashboard-v3__slider-pause-ico--play" width="11" height="12" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <polygon points="0,0 11,6 0,12" fill="currentColor"/>
+                        </svg>
+                    </button>
                 </div>
+
+                <div class="dashboard-v3__slider-track js-news-track">
+                    <?php foreach ($news_posts as $i => $post) :
+                        $post_date   = get_field('date', $post->ID);
+                        $post_author = get_field('author', $post->ID);
+                        $entry_type   = get_field('entry_type', $post->ID);
+                        $is_external  = ($entry_type === 'external');
+                        $external_url = get_field('external_url', $post->ID);
+                        $post_url    = ($is_external && $external_url) ? $external_url : get_permalink($post);
+                        $post_target = $is_external ? '_blank' : '';
+                    ?>
+                        <div class="dashboard-v3__slide <?= $i === 0 ? 'is-active' : ''; ?>" data-index="<?= $i; ?>">
+                            <div class="dashboard-v3__slide-content">
+                                <div class="dashboard-v3__slide-meta font-label-sm">
+                                    <?php if ($post_date) : ?>
+                                        <span class="dashboard-v3__slide-date"><?= esc_html($post_date); ?></span>
+                                    <?php endif; ?>
+                                    <?php if ($post_author) : ?>
+                                        <span class="dashboard-v3__slide-author"><?= esc_html($post_author); ?></span>
+                                    <?php endif; ?>
+                                </div>
+                                <h3 class="dashboard-v3__slide-title font-heading-md"><?= esc_html($post->post_title); ?></h3>
+                            </div>
+                            <?= get_button([
+                                'href'   => $post_url,
+                                'target' => $post_target,
+                                'class'  => 'dashboard-v3__slide-cta btn--primary btn--icon-after',
+                                'icon'   => 'arrow-up-right',
+                                'text'   => 'read more',
+                            ]); ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
+            <?php else : ?>
+                <div class="dashboard-v3__stacked-list">
+                    <?php
+                    $stacked_count = 0;
+                    foreach ($news_posts as $post) :
+                        if ($stacked_count >= 3) break;
+                        $stacked_count++;
+                        $post_date    = get_field('date', $post->ID);
+                        $post_author  = get_field('author', $post->ID);
+                        $entry_type   = get_field('entry_type', $post->ID);
+                        $is_external  = ($entry_type === 'external');
+                        $external_url = get_field('external_url', $post->ID);
+                        $post_url     = ($is_external && $external_url) ? $external_url : get_permalink($post);
+                        $post_target  = $is_external ? ' target="_blank" rel="noopener noreferrer"' : '';
+                        $meta_parts   = array_filter([$post_date, $post_author]);
+                    ?>
+                        <a href="<?= esc_url($post_url); ?>"<?= $post_target; ?> class="dashboard-v3__stacked-item">
+                            <?php if (!empty($meta_parts)) : ?>
+                                <div class="dashboard-v3__stacked-meta font-label-sm">
+                                    <?= esc_html(implode(' — ', $meta_parts)); ?>
+                                </div>
+                            <?php endif; ?>
+                            <div class="dashboard-v3__stacked-title font-heading-md"><?= esc_html($post->post_title); ?></div>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php endif; ?>
+
+        <?php if ($show_personnel && !empty($personnel_posts)) : ?>
+        <div class="dashboard-v3__box dashboard-v3__box--personnel" data-animate="fade-up" data-animate-delay="600">
+            <div class="dashboard-v3__box-header">
+                <h2 class="dashboard-v3__box-title font-heading-md">Personnel</h2>
+                <?php if ($personnel_link) : ?>
+                    <?= get_button([
+                        'href'       => $personnel_link,
+                        'class'      => 'dashboard-v3__box-viewall btn--subtle btn--icon-after',
+                        'icon'       => 'arrow-right',
+                        'aria-label' => 'View all Personnel',
+                        'text'       => 'VIEW all',
+                    ]); ?>
+                <?php endif; ?>
+            </div>
+            <hr class="dashboard-v3__divider">
+            <div class="personnel-ticker-list-holder">
+                <ul class="personnel-ticker-list">
+                    <?php foreach ($personnel_posts as $item) : ?>
+                        <li class="personnel-ticker-item js-ticker-item">
+                            <a href="<?= esc_url(trailingslashit(get_post_type_archive_link('personnel')) . '#/' . $item->post_name . '/'); ?>" class="personnel-ticker-item__link" data-cursor="learn-more">
+                                <span class="personnel-ticker-item__title font-display-xs"><?= esc_html($item->post_title); ?></span>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
         </div>
+        <?php endif; ?>
 
     </div>
 </div>
 
 <?php
-
-
-// Limpiar todas las variables que hero-dashboard pueda haber creado
-unset($boxes, $box, $n, $item, $i, $area, $areas_html, $post, $latest_posts, $text);
-unset($block, $block_id, $block_name, $block_path, $block_data, $block_index);
-
+unset($boxes, $show_policies, $show_news, $show_personnel, $news_variant);
+unset($policies_link, $policies_number, $policies_posts, $policies_post, $count, $policy, $policy_url, $policy_title);
+unset($news_link, $news_number, $news_query_args, $news_posts);
+unset($personnel_link, $personnel_args, $personnel_posts);
+unset($active_blocks, $post, $post_date, $post_author, $post_url, $meta_parts, $stacked_count, $i);
 ?>
