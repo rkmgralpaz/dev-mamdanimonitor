@@ -12,7 +12,7 @@
 $title = $args['title'] ?? 'Archive';
 $post_type = $args['post_type'] ?? 'post';
 
-$landing_page = 'landing_' . $post_type;
+$landing_page = 'landing_' . str_replace('-', '_', $post_type);
 $page_title = get_field('page_title', $landing_page);
 $title = $page_title ?: $title;
 ?>
@@ -24,26 +24,8 @@ $title = $page_title ?: $title;
             <?php echo esc_html($title); ?>
         </h1>
 
-        <!-- Intro content para mobile -->
-        <div class="archive-intro-mobile">
-            <?php
-            $landing_page = 'landing_' . $post_type;
-            $intro_title = get_field('title', $landing_page);
-            $intro_heading_tag = get_field('heading_tag', $landing_page) ?: 'h2';
-            $intro = get_field('intro', $landing_page);
-
-            if ($intro) {
-                echo process_learn_more_content(
-                    $intro,
-                    $intro_title,
-                    $intro_heading_tag,
-                    'font-body-lg theme__text--highlight'
-                );
-            }
-            ?>
-        </div>
-
         <div class="archive-filters">
+            <?php if ($post_type === 'policies-programs'): ?>
             <!-- Toggle button para mobile -->
             <button type="button" class="archive-filters__toggle" aria-expanded="false">
                 <span class="archive-filters__toggle-text font-label-md theme__text--highlight">Filter by</span>
@@ -52,7 +34,9 @@ $title = $page_title ?: $title;
                     <span class="archive-filters__toggle-icon--minus"><?php echo get_svg_icon('minus'); ?></span>
                 </span>
             </button>
+            <?php endif; ?>
 
+            <?php if ($post_type === 'policies-programs'): ?>
             <!-- Contenedor colapsable -->
             <div class="archive-filters__collapsible">
                 <div class="archive-filters__collapsible-inner">
@@ -139,11 +123,40 @@ $title = $page_title ?: $title;
                     </div>
                 </div>
             </div>
+            <?php endif; ?>
 
             <!-- Búsqueda: Usa el índice FULLTEXT creado en search-indexing.php -->
             <!-- Al buscar, se limpia el filtro automáticamente (via JavaScript) -->
-            <?php get_template_part('partials/components/component-archive-search'); ?>
+            <div class="archive-filters__search-actions">
+                <?php get_template_part('partials/components/component-archive-search'); ?>
+                <button type="button" class="archive-filters__download js-archive-print font-label-sm" data-post-type="<?php echo esc_attr($post_type); ?>" data-archive-title="<?php echo esc_attr($title); ?>">
+                    <span class="archive-filters__download-text">Download / Print</span>
+                    <span class="archive-filters__download-icon"><?php echo get_svg_icon('download'); ?></span>
+                </button>
+            </div>
         </div>
+
+        <?php
+        $intro_title = get_field('title', $landing_page);
+        $intro_heading_tag = get_field('heading_tag', $landing_page) ?: 'h2';
+        $intro = get_field('intro', $landing_page);
+
+        if ($intro):
+        ?>
+            <div class="archive-intro">
+                <div class="archive-intro__scroll">
+                    <?php
+                    echo process_learn_more_content(
+                        $intro,
+                        $intro_title,
+                        $intro_heading_tag,
+                        'font-body-lg theme__text--highlight'
+                    );
+                    ?>
+                </div>
+                <div class="archive-intro__fade" aria-hidden="true"></div>
+            </div>
+        <?php endif; ?>
     </div>
 
 </aside>

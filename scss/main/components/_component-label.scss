@@ -9,3 +9,8 @@
     color: var(--label-text);
     letter-spacing: 0.45px;
 }
+
+.component-label--outlined {
+    background: transparent;
+    border: 1.5px solid currentColor;
+}

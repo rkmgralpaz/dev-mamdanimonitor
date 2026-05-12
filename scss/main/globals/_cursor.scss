@@ -29,3 +29,29 @@
     display: block;
     flex-shrink: 0;
 }
+
+.custom-cursor .custom-cursor__text {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    background: var(--blue-600);
+    color: var(--neutral-200);
+    padding: 0 16px;
+    height: 40px;
+    border-radius: 9999px;
+    font-family: var(--font-family-label), monospace;
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.42px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.custom-cursor .custom-cursor__text svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: block;
+}

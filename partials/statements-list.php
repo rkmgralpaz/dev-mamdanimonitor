@@ -255,33 +255,28 @@ if ($statements_query->have_posts()) :
 
                 <div class="statement-item__meta">
                     <?php if ($date): ?>
-                        <div class="statement-item__date font-label-md theme__text--highlight"><?php echo esc_html($date); ?></div>
+                        <div class="statement-item__date font-body-lg theme__text--highlight"><?php echo esc_html($date); ?></div>
                     <?php endif; ?>
 
-                    <?php if ($author): ?>
-                        <div class="statement-item__author font-label-md theme__text--highlight"><?php echo esc_html($author); ?></div>
-                    <?php endif; ?>
+                    <div class="statement-item__title font-body-lg theme__text--highlight"><?php the_title(); ?></div>
                 </div>
 
-                <?php if ($blurb_extract): ?>
-                    <div class="statement-item__blurb-extract  font-heading-xl theme__text--secondary"><?php echo wp_kses($blurb_extract, $allowed_tags); ?></div>
-                <?php endif; ?>
+                <?php if ($blurb_extract || $small_blurb): ?>
+                    <div class="statement-item__content">
+                        <?php if ($blurb_extract): ?>
+                            <div class="statement-item__blurb-extract font-heading-lg theme__text--secondary"><?php echo wp_kses($blurb_extract, $allowed_tags); ?></div>
+                        <?php endif; ?>
 
-                <?php if ($small_blurb): ?>
-                    <div class="statement-item__small-blurb font-body-md theme__text--secondary max-width-text-sm"><?php echo wp_kses($small_blurb, $allowed_tags); ?></div>
-                <?php endif; ?>
-
-                <?php if (!empty($terms_array)): ?>
-                    <div class="statement-item__labels statement-item__labels--mobile">
-                        <?php get_template_part('partials/components/component-labels', null, ['terms' => $terms_array, 'term_slugs' => $term_slugs_array, 'link' => $base_url.'statements/?filter=']); ?>
+                        <?php if ($small_blurb): ?>
+                            <div class="statement-item__small-blurb font-body-md theme__text--secondary max-width-text-sm"><?php echo wp_kses($small_blurb, $allowed_tags); ?></div>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
 
             </a>
 
-            <div class="statement-item__footer">
-
-                <?php if ($cta): ?>
+            <?php if ($cta): ?>
+                <div class="statement-item__footer">
                     <div class="statement-item__cta">
                         <?php
                         echo get_button(array(
@@ -293,15 +288,8 @@ if ($statements_query->have_posts()) :
                         ));
                         ?>
                     </div>
-                <?php endif; ?>
-
-                <?php if (!empty($terms_array)): ?>
-                    <div class="statement-item__labels statement-item__labels--desktop">
-                        <?php get_template_part('partials/components/component-labels', null, ['terms' => $terms_array, 'term_slugs' => $term_slugs_array, 'link' => $base_url.'statements/?filter=']); ?>
-                    </div>
-                <?php endif; ?>
-
-            </div>
+                </div>
+            <?php endif; ?>
         </div>
     <?php
     endwhile;

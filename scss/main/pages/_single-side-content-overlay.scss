@@ -1,10 +1,7 @@
 @use '../fonts';
 .page-side-content-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background-color: rgba(black, 0);
     overflow: hidden;
     z-index: 2000;
@@ -14,6 +11,9 @@
 
 body.page-side-content-overlay--visible {
     overflow: hidden;
+    position: fixed;
+    width: 100%;
+    top: var(--scroll-lock-top, 0);
 
     & .page-side-content-overlay {
         pointer-events: inherit;
@@ -31,10 +31,12 @@ body.page-side-content-overlay--visible {
     position: fixed;
     top: 0;
     right: 0;
+    bottom: 0;
     width: 76%;
-    height: 100%;
     background-color: var(--surface-surface-body);
     overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     transform: translateX(calc(100% + 10px));
     transition: transform 0.4s ease;
 

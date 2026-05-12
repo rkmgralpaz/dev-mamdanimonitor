@@ -295,24 +295,27 @@ if ($policies_query->have_posts()) :
         }
 ?>
         <div class="policies-item" data-animate="fade-up" data-mnp="<?= $policies_query->max_num_pages; ?>">
-            <h2 class="policies-item__title font-heading-xl theme__text--secondary">
-                <a href="<?php the_permalink(); ?>">
-                    <?php the_title(); ?>
-                </a>
-            </h2>
-
             <div class="policies-item__meta">
                 <?php if ($appointed_date): ?>
-                    <div class="policies-item__date font-label-md theme__text--highlight">
+                    <div class="policies-item__date font-body-lg theme__text--highlight">
                         <?php echo esc_html(date('M j, Y', strtotime($appointed_date))); ?>
                     </div>
                 <?php endif; ?>
-                <?php if (!empty($terms_array)): ?>
-                    <div class="policies-item__labels">
-                        <?php get_template_part('partials/components/component-labels', null, ['terms' => $terms_array, 'term_slugs' => $term_slugs_array, 'link' => $base_url.'policies-programs/?filter=']); ?>
-                    </div>
-                <?php endif; ?>
+                <h2 class="policies-item__title font-heading-lg theme__text--secondary">
+                    <a href="<?php the_permalink(); ?>">
+                        <?php the_title(); ?>
+                    </a>
+                </h2>
             </div>
+
+            <?php if (!empty($terms_array)): ?>
+                <div class="policies-item__labels">
+                    <?php get_template_part('partials/components/component-labels', null, [
+                        'terms' => $terms_array,
+                        'term_slugs' => $term_slugs_array,
+                    ]); ?>
+                </div>
+            <?php endif; ?>
 
             <?php if ($cta): ?>
                 <div class="policies-item__cta">

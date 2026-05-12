@@ -27,21 +27,6 @@ else:
             <!-- content -->
             <div class="archive-layout__content">
 
-                <div class="archive-intro-desktop">
-                    <?php
-                    $title = get_field('title', 'landing_policies_programs');
-                    $heading_tag = get_field('heading_tag', 'landing_policies_programs') ?: 'h2';
-                    $intro = get_field('intro', 'landing_policies_programs');
-
-                    echo process_learn_more_content(
-                        $intro,
-                        $title,
-                        $heading_tag,
-                        'font-body-lg theme__text--highlight'
-                    );
-                    ?>
-                </div>
-
                 <div class="policies-list">
                     <?php get_template_part('partials/policies-programs-list'); ?>
                 </div>

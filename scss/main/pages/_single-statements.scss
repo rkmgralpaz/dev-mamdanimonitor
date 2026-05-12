@@ -1,6 +1,11 @@
+.single-statements {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-xl);
+}
+
 .single-statements__back-btn-wrapper {
     padding-top: var(--header-height);
-    margin-bottom: -40px;
     display: none;
 }
 
@@ -14,65 +19,117 @@
     }
 }
 
-.single-statements__header {
+.single-statements__actions {
     display: flex;
+    align-items: center;
     justify-content: flex-end;
-    align-items: flex-start;
-    gap: 50px;
+    gap: var(--gap-btw-bttn-default);
+    width: 100%;
+}
+
+.single-statements__action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-btw-icon-and-text-sm);
+    height: var(--size-size-bttn-default);
+    padding: 0 var(--padding-bttn-default);
+    border: 1.5px solid var(--buttons-ghost-border-default);
+    border-radius: var(--corner-radius-rad-bttn);
+    background: transparent;
+    color: var(--buttons-ghost-text-default);
+    cursor: pointer;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.45px;
+    overflow: hidden;
+    position: relative;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+        background: var(--buttons-ghost-fill-hover);
+        color: var(--buttons-ghost-text-hover);
+        border-color: var(--buttons-ghost-fill-hover);
+
+        .single-statements__action-btn-icon svg path {
+            stroke: var(--buttons-ghost-icon-hover);
+        }
+    }
+}
+
+.single-statements__action-btn-text {
+    white-space: nowrap;
+}
+
+.single-statements__action-btn-icon {
+    line-height: 0;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+
+    svg {
+        width: 16px;
+        height: 16px;
+
+        path {
+            stroke: var(--buttons-ghost-icon-default);
+            stroke-width: 1.5px;
+            transition: stroke 0.3s ease;
+        }
+    }
+}
+
+.single-statements__action-btn--copy.copied .single-statements__action-btn-text::after {
+    content: ' (copied)';
 }
 
 .single-statements__top {
-    padding-top: var(--gap-universal-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-md);
 }
 
 .single-statements__quote-icon {
-    margin-bottom: var(--gap-universal-md);
+    line-height: 0;
 
     & svg path {
         fill: var(--text-highlight);
     }
 }
 
-.single-statements__labels {
-    padding-left: 80px;
+.single-statements__statement-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    gap: var(--gap-universal-sm);
+}
 
-    & .component-labels {
-        justify-content: flex-end;
-    }
-
-    & .component-label {
-        border: solid 1px;
-        background-color: transparent !important;
-    }
+.single-statements__meta {
+    display: flex;
+    flex-direction: column;
+    color: var(--text-highlight);
+    line-height: 1.4;
 }
 
 .single-statements__statement {
-    padding: var(--gap-universal-md) 0;
     color: var(--text-text-secondary);
+    line-height: 1.2;
+    letter-spacing: -0.4px;
 
     & .font-color-1 {
         color: var(--text-highlight);
     }
 }
 
-.single-statements__date {
-    color: var(--text-highlight);
-}
-
 .single-statements__context {
-    @media (width >= 1024px) {
-        width: 50%;
-    }
+    color: var(--text-text-secondary);
+    max-width: 520px;
 
     p {
         margin: 0;
         margin-bottom: 1em;
 
         &:last-child {
-            /* margin-bottom: 0; */
+            margin-bottom: 0;
         }
     }
 
@@ -84,76 +141,55 @@
 }
 
 .single-statements__cta-btn {
-    margin-top: var(--gap-universal-sm);
-
-    @media (width < 1024px) {
-        margin-top: var(--gap-universal-md);
-    }
+    align-self: flex-start;
 }
 
-.single-statements__columns {
-    padding-top: var(--gap-universal-2xl);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+.single-statements__media-wrapper {
+    display: flex;
+    flex-direction: column;
     gap: var(--gap-universal-sm);
-
-    @media (width < 1024px) {
-        padding-top: var(--gap-universal-md);
-        grid-template-columns: 1fr;
-    }
+    width: 100%;
 }
 
-.single-statements__column {
-    display: grid;
-    gap: var(--gap-universal-lg);
-
-    @media (width < 1024px) {
-        &:empty {
-            display: none;
-        }
-    }
-
-    &.single-statements__column--1 {
-        padding-bottom: 20px;
-        display: flex;
-        flex-direction: column;
-    }
-}
-
-.single-statements__media{
+.single-statements__media {
     opacity: 0;
-    &.loaded{
+
+    &.loaded {
         transition: opacity 0.5s;
         opacity: 1;
     }
+
     .single-statements__media-img-thumb,
-    .single-statements__media-video-thumb{
+    .single-statements__media-video-thumb {
         width: 100%;
-        max-width: 360px;
-        aspect-ratio: 16/9;
-        background-color: rgba(black,0.14);
+        background-color: rgba(black, 0.14);
         line-height: 0;
     }
-    .single-statements__media-video-thumb img{
+
+    .single-statements__media-video-thumb img {
         object-fit: cover;
     }
-    .single-statements__media-video-thumb{
+
+    .single-statements__media-video-thumb {
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
     }
-    &.single-statements__media--portrait{
-        .single-statements__media-img-thumb,
-        .single-statements__media-video-thumb{
-            max-width: 175px;        
-        }
-    }
 }
-.single-statements__media-caption{
+
+.single-statements__media-caption {
     color: var(--text-text-secondary);
-    p{
+
+    p {
         margin: 0;
     }
+}
+
+.single-statements__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-lg);
+    padding-bottom: var(--margin-universal-md);
 }
 
 .single-statements__column-block {
@@ -168,6 +204,7 @@
 
 .single-statements__column-text {
     color: var(--text-text-secondary);
+    line-height: 1.6;
 }
 
 .single-statements__statement,
@@ -207,8 +244,25 @@
     }
 }
 
-/* esto es para la single default (sin hash) */
 body.type-timeline-single .single-statements__media,
-body.type-statements-single .single-statements__media{
-	opacity: 1;
+body.type-statements-single .single-statements__media {
+    opacity: 1;
+}
+
+.single-statements__action-btn--share-native {
+    display: none;
+}
+
+@media (max-width: 699px) {
+    .single-statements__action-btn--print {
+        display: none;
+    }
+
+    .single-statements__action-btn--copy {
+        display: none;
+    }
+
+    .single-statements__action-btn--share-native {
+        display: inline-flex;
+    }
 }

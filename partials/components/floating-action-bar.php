@@ -86,8 +86,7 @@ $share_urls = array(
                 'html_text' => esc_html($button_2['title']),
                 'href' => esc_url($button_2['url']),
                 'target' => $button_2['target'] ?: '_self',
-                'class' => 'btn--primary btn--puffy floating-action-bar__take-action btn--scramble',
-                'data-text' => esc_html($button_2['title']),
+                'class' => 'btn--primary btn--puffy floating-action-bar__take-action',
             ));
             ?>
         <?php endif; ?>
@@ -99,8 +98,7 @@ $share_urls = array(
                 'html_text' => esc_html($button_1['title']),
                 'href' => esc_url($button_1['url']),
                 'target' => $button_1['target'] ?: '_self',
-                'class' => 'btn--primary btn--puffy floating-action-bar__donate btn--scramble',
-                'data-text' => esc_html($button_1['title']),
+                'class' => 'btn--primary btn--puffy floating-action-bar__donate',
             ));
             ?>
         <?php endif; ?>
@@ -116,11 +114,10 @@ $share_urls = array(
             <?php
             echo get_button(array(
                 'html_text' => 'SHARE',
-                'class' => 'btn--primary btn--puffy btn--scramble floating-action-bar__share-btn js-share-toggle',
+                'class' => 'btn--primary btn--puffy floating-action-bar__share-btn js-share-toggle',
                 'tag' => 'button',
                 'aria-expanded' => 'false',
                 'aria-label' => 'Share this page',
-                'data-text' => 'SHARE',
             ));
             ?>
 

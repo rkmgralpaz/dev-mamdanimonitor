@@ -320,26 +320,23 @@ if ($personnel_query->have_posts()) :
                 </a>
             </h2>
 
-            <div class="personnel-item__meta">
-                <?php if ($appointed_date): ?>
-                    <div class="personnel-item__date font-label-md theme__text--highlight">
-                        APPOINTED ON / <?php echo esc_html(date('M j, Y', strtotime($appointed_date))); ?>
-                    </div>
-                <?php endif; ?>
-                <?php if ($role || $department): ?>
-                    <div class="personnel-item__role font-label-md theme__text--highlight">
-                        <?php
-                        $role_parts = array_filter([$role, $department]);
-                        echo esc_html(implode(', ', $role_parts));
-                        ?>
-                    </div>
-                <?php endif; ?>
-                <?php if (!empty($terms_array)): ?>
-                    <div class="personnel-item__labels">
-                        <?php get_template_part('partials/components/component-labels', null, ['terms' => $terms_array, 'term_slugs' => $term_slugs_array, 'link' => $base_url.'personnel/?filter=']); ?>
-                    </div>
-                <?php endif; ?>
-            </div>
+            <?php if ($appointed_date || $role || $department): ?>
+                <div class="personnel-item__meta font-body-lg theme__text--highlight">
+                    <?php if ($appointed_date): ?>
+                        <p class="personnel-item__date">
+                            Appointed on <?php echo esc_html(date('M j, Y', strtotime($appointed_date))); ?>
+                        </p>
+                    <?php endif; ?>
+                    <?php if ($role || $department): ?>
+                        <p class="personnel-item__role">
+                            <?php
+                            $role_parts = array_filter([$role, $department]);
+                            echo esc_html(implode(' / ', $role_parts));
+                            ?>
+                        </p>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
 
             <?php if ($cta): ?>
                 <div class="personnel-item__cta">

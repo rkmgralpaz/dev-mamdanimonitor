@@ -20,7 +20,7 @@ const startModule = (block) => {
         // Buscamos si el click fue en un <a> o dentro de uno
         const el = e.target.closest('a');
 
-        if(el.classList.contains('component-label')){
+        if(!el || el.classList.contains('component-label')){
             return false;
         }
 

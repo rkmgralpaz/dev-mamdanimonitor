@@ -56,7 +56,7 @@ if (have_rows('website_options_secondary_menu', 'option')) {
         <ul class="main-nav__menu">
             <?php foreach ($nav_items as $item): ?>
                 <li class="main-nav__item">
-                    <a href="<?php echo esc_url($item['url']); ?>" class="btn--scramble font-label-sm main-nav__link" data-text="<?= esc_html($item['label']); ?>">
+                    <a href="<?php echo esc_url($item['url']); ?>" class="font-label-sm main-nav__link">
                         <?php echo esc_html($item['label']); ?>
                     </a>
                 </li>
@@ -78,6 +78,15 @@ if (have_rows('website_options_secondary_menu', 'option')) {
                         'icon' => $donate_btn_icon,
                     ));
                 endif;
+
+                echo get_button([
+                    'tag' => 'button',
+                    'class' => 'main-nav__search-btn btn--ghost btn--icon-only js-search-modal-open',
+                    'icon' => 'search-sm',
+                    'aria-label' => 'Open search',
+                    'aria-haspopup' => 'dialog',
+                    'aria-controls' => 'search-modal',
+                ]);
                 ?>
 
                 <button class="main-nav__hamburger btn--pill"
@@ -91,8 +100,7 @@ if (have_rows('website_options_secondary_menu', 'option')) {
                         <?php foreach ($mobile_menu_items as $item): ?>
                             <li class="main-nav__mobile-item">
                                 <a href="<?php echo esc_url($item['url']); ?>"
-                                    data-text="<?= esc_html($item['label']); ?>"
-                                    class="main-nav__mobile-link font-label-sm btn--scramble"
+                                    class="main-nav__mobile-link font-label-sm"
                                     <?php echo isset($item['external']) && $item['external'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
                                     <?php echo esc_html($item['label']); ?>
                                 </a>

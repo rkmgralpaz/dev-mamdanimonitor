@@ -6,17 +6,13 @@
 
 .post-type-archive-statements {
 
-
-    .component-label {
-        background: var(--label-surface-statements);
-    }
-
     .statements-list{
         min-height: 75vh;
     }
 
     .statement-item__blurb-extract,
-    .statement-item__blurb {
+    .statement-item__blurb,
+    .statement-item__small-blurb {
         @include fonts.paragraph;
 
         transition: color 0.3s;
@@ -30,19 +26,19 @@
     }
 
     .statement-item {
-        
 
-        gap: var(--gap-universal-sm); // Override gap específico
-
-        &:not(:last-child) {
-            border-bottom: 1px solid var(--divider);
-        }
+        gap: var(--gap-universal-sm);
+        align-items: flex-start;
+        text-align: left;
 
         a.statement-item__permalink{
             display: flex;
             flex-direction: column;
-            gap: var(--gap-universal-sm);
-        
+            align-items: flex-start;
+            gap: var(--gap-universal-3xs);
+            text-align: left;
+            width: 100%;
+
             &:hover{
                 .statement-item__blurb-extract{
                     color: var(--text-highlight);
@@ -50,64 +46,35 @@
             }
         }
 
+        .statement-item__date,
+        .statement-item__title {
+            text-align: left;
+            align-self: stretch;
+        }
+
+        .statement-item__blurb-extract,
+        .statement-item__small-blurb {
+            text-align: left;
+            align-self: stretch;
+            margin-top: var(--gap-universal-2xs);
+        }
+
+        .statement-item__small-blurb {
+            margin-top: 0;
+        }
+
         @media (max-width: calc(#{$min-width-lg} - 1px)) {
-            
+
             padding-top: 0;
             padding-bottom: var(--gap-universal-3xl);
-
-            &:not(:last-child) {
-                border-bottom: 0;
-            }
-
-            // Reorganizar orden en mobile
-            .statement-item__meta {
-                order: 1;
-            }
-
-            .statement-item__labels--mobile {
-                order: 2;
-            }
-
-            .statement-item__blurb-extract {
-                order: 3;
-            }
-
-            .statement-item__small-blurb {
-                order: 4;
-            }
-
-            .statement-item__footer {
-                order: 5;
-            }
         }
-    }
-
-    .statement-item__meta {
-        align-items: flex-start; // Override para statements
     }
 
     .statement-item__footer {
         display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
+        justify-content: flex-start;
+        align-items: flex-start;
         align-self: stretch;
-    }
-
-    // Mostrar/ocultar labels según viewport
-    .statement-item__labels--mobile {
-        display: block;
-
-        @media (min-width: $min-width-lg) {
-            display: none;
-        }
-    }
-
-    .statement-item__labels--desktop {
-        display: none;
-
-        @media (min-width: $min-width-lg) {
-            display: block;
-        }
     }
 
     .statement-list__load-more-btn{

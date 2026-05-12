@@ -31,25 +31,32 @@ endif;
     </div>
 
     <header class="single-personnel__header">
-        <div class="single-personnel__labels">
-            <?php
-            //$terms = wp_get_post_terms($post_id, 'filter-type');
-            $terms = wp_get_post_terms($post_id, 'filter-risk-per');
-            if (!empty($terms) && !is_wp_error($terms)) {
-                $term_names = array_map(function ($term) {
-                    return $term->name;
-                }, $terms);
-                get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
-            }
-            ?>
+        <div class="single-personnel__actions">
+            <button type="button" class="single-personnel__action-btn single-personnel__action-btn--share-copy font-label-sm js-share-copy">
+                <span class="single-personnel__action-text">Share</span>
+                <span class="single-personnel__action-icon"><?php echo get_svg_icon('share-social'); ?></span>
+            </button>
+            <button type="button" class="single-personnel__action-btn single-personnel__action-btn--share-native font-label-sm js-share-native" onclick="adlShareNative(this)" aria-label="Share this page">
+                <span class="single-personnel__action-text">Share</span>
+                <span class="single-personnel__action-icon"><?php echo get_svg_icon('share-social'); ?></span>
+            </button>
+            <button type="button" class="single-personnel__action-btn single-personnel__action-btn--print js-print-btn font-label-sm">
+                <span class="single-personnel__action-text">Download / Print</span>
+                <span class="single-personnel__action-icon"><?php echo get_svg_icon('download'); ?></span>
+            </button>
         </div>
     </header>
 
     <div class="single-personnel__top">
 
-        <div class="single-personnel__date font-label-md">
+        <div class="single-personnel__meta font-body-lg">
             <?php
-            $date = 'Appointed on ' . get_field('date', $post_id);
+            $date_value = get_field('date', $post_id);
+            if (!empty($date_value)):
+            ?>
+                <p class="single-personnel__meta-line">Appointed on <?= esc_html($date_value); ?></p>
+            <?php
+            endif;
             $role = get_field('role', $post_id);
             $department = get_field('department', $post_id);
             if (empty($role) && !empty($department)):
@@ -58,9 +65,10 @@ endif;
                 $role .= ', ' . $department;
             endif;
             if (!empty($role)):
-                $date .= '<br>' . $role;
+            ?>
+                <p class="single-personnel__meta-line"><?= esc_html($role); ?></p>
+            <?php
             endif;
-            echo $date;
             ?>
         </div>
 
@@ -68,14 +76,14 @@ endif;
         $name = get_the_title($post_id);
         if (!empty($name)):
         ?>
-            <div class="single-personnel__name font-display-xl"><?= $name; ?></div>
+            <h1 class="single-personnel__name font-display-xl"><?= $name; ?></h1>
         <?php endif; ?>
 
         <?php
         $intro = get_field('blurb', $post_id);
         if (!empty($intro)):
         ?>
-            <div class="single-personnel__intro font-heading-xl"><?= $intro; ?></div>
+            <div class="single-personnel__intro font-heading-lg"><?= $intro; ?></div>
         <?php endif; ?>
 
         <?php
@@ -86,7 +94,7 @@ endif;
                 'html_text' => esc_html($take_action_cta['title']),
                 'href' => esc_url($take_action_cta['url']),
                 'target' => esc_attr($take_action_cta['target']),
-                'class' => 'single-personnel__cta-btn btn--ghost btn--icon-after',
+                'class' => 'single-personnel__cta-btn btn--primary btn--icon-after',
                 'icon' => 'arrow-right',
             ));
         endif;
@@ -94,8 +102,8 @@ endif;
         ?>
     </div>
 
-    <div class="single-personnel__columns">
-        <div class="single-personnel__column single-personnel__column--1">
+    <div class="single-personnel__body">
+        <div class="single-personnel__media-wrap">
 
         <?php
 
@@ -170,28 +178,24 @@ endif;
 
             ?>
         </div>
-        <div class="single-personnel__column single-personnel__column--2">
+        <div class="single-personnel__content">
 
             <?php
-            $share_buttons = get_single_page_share_buttons();
             $text_html = [];
 
             for ($i = 1; $i <= 4; $i++):
                 $column_content = get_field('text_' . $i, $post_id);
                 if (!empty($column_content['title']) || !empty($column_content['text'])):
                     array_push($text_html,"
-                    <div class='single-personnel__column-block'>
-                        <div class='single-personnel__column-title font-label-md'>{$column_content['title']}</div>
-                        <div class='single-personnel__column-text font-body-lg-loose'>{$column_content['text']}</div>
-                        <!--share-->
+                    <div class='single-personnel__content-block'>
+                        <div class='single-personnel__content-title font-label-md'>{$column_content['title']}</div>
+                        <div class='single-personnel__content-text font-body-xl'>{$column_content['text']}</div>
                     </div>
                     ");
                 endif;
             endfor;
-            
+
             if(!empty($text_html)):
-                $last_index = array_key_last($text_html);
-                $text_html[$last_index] = str_replace('<!--share-->',$share_buttons,$text_html[$last_index]);
                 echo implode('',$text_html);
             endif;
             ?>
@@ -200,3 +204,47 @@ endif;
     </div>
 
 </article>
+
+<script>
+if(typeof window.adlShareNative !== 'function'){
+    window.adlShareNative = function(btn){
+        var url = String(window.location).split('#/').join('');
+        var data = { title: document.title, url: url };
+        if(navigator.share){
+            try{
+                navigator.share(data).catch(function(err){
+                    if(err && err.name === 'AbortError') return;
+                });
+            } catch(e){}
+            return;
+        }
+        if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url);
+        }
+        if(btn){
+            btn.classList.add('is-copied');
+            clearTimeout(btn._adlT);
+            btn._adlT = setTimeout(function(){ btn.classList.remove('is-copied'); }, 1500);
+        }
+    };
+}
+(function(){
+    var article = document.getElementById('post-<?= $post_id ?>');
+    if(!article) return;
+    var shareBtn = article.querySelector('.js-share-copy');
+    if(!shareBtn || shareBtn.dataset.bound) return;
+    shareBtn.dataset.bound = '1';
+    var feedbackTimeout;
+    shareBtn.addEventListener('click', function(){
+        var url = String(window.location).split('#/').join('');
+        if(navigator.clipboard && navigator.clipboard.writeText){
+            navigator.clipboard.writeText(url);
+        }
+        shareBtn.classList.add('is-copied');
+        clearTimeout(feedbackTimeout);
+        feedbackTimeout = setTimeout(function(){
+            shareBtn.classList.remove('is-copied');
+        }, 1500);
+    });
+})();
+</script>

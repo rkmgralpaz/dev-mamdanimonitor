@@ -1,16 +1,10 @@
-// Archive Shared (statements and personnel)
-// ------------------------------
-
 @use '../../framework/variables/root' as *;
 @use '../fonts';
 
-// Layout shared between statements and personnel
-// ------------------------------
-
 .archive-layout {
     display: grid;
-    grid-template-columns: 528px 1fr;
-    gap: var(--gap-universal-lg);
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
     align-items: start;
 
     @media (max-width: calc(#{$min-width-lg} - 1px)) {
@@ -28,6 +22,21 @@
         }
     }
 
+    .archive-layout__sidebar-inner {
+        display: flex;
+        flex-direction: column;
+
+        @media (min-width: $min-width-lg) {
+            height: 100vh;
+        }
+    }
+
+    @media (max-width: calc(#{$min-width-lg} - 1px)) {
+        .archive-title { order: 1; }
+        .archive-intro { order: 2; }
+        .archive-filters { order: 3; }
+    }
+
     .archive-title {
         padding: calc(var(--margin-universal-md) + var(--header-height)) 0 0 0;
         margin-left: var(--margin-body-standard);
@@ -35,14 +44,21 @@
         color: var(--text-highlight);
 
         @media (min-width: $min-width-lg) {
-            border-bottom: 1px solid var(--divider);
             padding: calc(var(--margin-universal-lg) + 96px) var(--margin-body-standard) 30px 0;
             margin-right: 0;
-
-            /* --- */
-            /* previene flash en la linea hasta que js hace el resize */
             position: relative;
 
+            &::before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: var(--margin-body-standard);
+                height: 1px;
+                background: var(--divider);
+            }
+
+            /* previene flash en la linea hasta que js hace el resize */
             &:after {
                 content: '';
                 position: absolute;
@@ -53,27 +69,54 @@
                 border-right: solid 1px var(--background);
                 border-bottom: solid 1px var(--background);
             }
-
-            /* previene flash en la linea hasta que js hace el resize */
-            /* --- */
         }
     }
 
-    // Intro content mobile/desktop positioning
-    .archive-intro-mobile {
-        display: none; // Oculto en desktop
+    .archive-intro {
+        position: relative;
 
-        @media (max-width: calc(#{$min-width-lg} - 1px)) {
-            display: block; // Visible en mobile
+        @media (min-width: $min-width-lg) {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
         }
     }
 
-    .archive-intro-desktop {
-        display: block; // Visible en desktop
+    .archive-intro__scroll {
+        @media (min-width: $min-width-lg) {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 0 var(--margin-body-standard) 200px var(--margin-body-standard);
+            scrollbar-width: none;
 
-        @media (max-width: calc(#{$min-width-lg} - 1px)) {
-            display: none; // Oculto en mobile
+            &::-webkit-scrollbar {
+                display: none;
+            }
         }
+    }
+
+    .archive-intro__fade {
+        display: none;
+
+        @media (min-width: $min-width-lg) {
+            display: block;
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 220px;
+            pointer-events: none;
+            background: linear-gradient(to bottom, transparent 0%, var(--background) 45%, var(--background) 100%);
+            opacity: 1;
+            transition: opacity 0.25s ease;
+            z-index: 2;
+        }
+    }
+
+    .archive-intro.is-at-bottom .archive-intro__fade {
+        opacity: 0;
     }
 
     .archive-layout-inner {
@@ -86,16 +129,24 @@
         min-width: 0;
         padding: 0 var(--margin-body-standard) 0 var(--margin-body-standard);
 
-        border-left: 1px solid var(--divider);
+        @media (min-width: $min-width-lg) {
+            position: relative;
+            margin-top: calc(var(--margin-universal-lg) + 174px);
+            padding-top: var(--padding-universal-xl);
+            border-left: 1px solid var(--divider);
 
-        @media (max-width: calc(#{$min-width-lg} - 1px)) {
-            border-left: none;
+            &::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: var(--margin-body-standard);
+                right: var(--margin-body-standard);
+                height: 1px;
+                background: var(--divider);
+            }
         }
     }
 }
-
-// No Results Message (común para statements y personnel)
-// ------------------------------
 
 .archive-list__no-results {
     padding: var(--padding-universal-xl) 0;
@@ -118,19 +169,42 @@
     }
 }
 
-// Common item styles
-// ------------------------------
-
-// Estilos base compartidos entre statement-item y personnel-item
 .statement-item,
 .personnel-item {
-    padding: var(--padding-universal-xl) 0 var(--gap-universal-xl) 0;
+    padding: 0 0 var(--gap-universal-xl) 0;
     display: flex;
     flex-direction: column;
+}
+
+.statement-item {
+    gap: var(--gap-universal-sm);
+}
+
+.personnel-item {
     gap: var(--gap-universal-xs);
 }
 
-.statement-item__meta,
+.statement-item__permalink {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-sm);
+}
+
+.statement-item__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    align-self: stretch;
+}
+
+.statement-item__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-sm);
+    align-self: stretch;
+}
+
 .personnel-item__meta {
     display: flex;
     flex-direction: column;
@@ -161,21 +235,13 @@
         display: flex;
         flex-direction: column;
         gap: var(--gap-universal-2xs);
-        padding-top: var(--padding-universal-xl);
-        border-bottom: 1px solid var(--divider);
         padding-bottom: var(--padding-universal-lg);
 
-        // Desktop styles
-        @media (min-width: $min-width-lg) {
-            border-top: 1px solid var(--divider);
-        }
-
-        // Mobile styles
         @media (max-width: calc(#{$min-width-lg} - 1px)) {
             margin: 0 var(--margin-body-standard) 0 var(--margin-body-standard);
             padding-top: var(--gap-universal-md);
+            border-bottom: 1px solid var(--divider);
 
-            // Desactivar animación en mobile
             opacity: 1 !important;
             transform: none !important;
         }

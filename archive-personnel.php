@@ -31,21 +31,6 @@ else:
             <!-- content -->
             <div class="archive-layout__content">
 
-                <div class="archive-intro-desktop">
-                    <?php
-                    $title = get_field('title', 'landing_personnel');
-                    $heading_tag = get_field('heading_tag', 'landing_personnel') ?: 'h2';
-                    $intro = get_field('intro', 'landing_personnel');
-
-                    echo process_learn_more_content(
-                        $intro,
-                        $title,
-                        $heading_tag,
-                        'font-body-lg theme__text--highlight'
-                    );
-                    ?>
-                </div>
-
                 <div class="personnel-list">
                     <?php get_template_part('partials/personnel-list'); ?>
                 </div>

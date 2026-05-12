@@ -1,11 +1,5 @@
-// Archive Filters (statements and personnel)
-// ------------------------------
-
 @use '../../framework/variables/root' as *;
 @use '../fonts';
-
-// Archive Filters Container
-// ------------------------------
 
 .archive-filters {
     display: flex;
@@ -14,8 +8,8 @@
     align-items: flex-start;
 
     @media screen and (min-width: #{$min-width-lg}) {
-        gap: var(--gap-universal-xl);
-        padding: var(--padding-universal-xl) var(--margin-body-standard) 140px var(--margin-body-standard);
+        gap: var(--gap-universal-md);
+        padding: var(--padding-universal-xl) var(--margin-body-standard) var(--gap-universal-md) var(--margin-body-standard);
     }
 }
 
@@ -24,12 +18,118 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--gap-universal-xs);
+    width: 100%;
 }
 
-// Archive Search
-// ------------------------------
+@media (min-width: $min-width-lg) {
+    .archive-filters__label {
+        display: none;
+    }
+
+    .archive-filters__group .component-filter-radios {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--gap-universal-md);
+    }
+}
+
+.archive-filters__search-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-universal-xs);
+    width: 100%;
+
+    > * {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    @media (max-width: $max-width-sm) {
+        .archive-filters__download {
+            display: none;
+        }
+    }
+}
 
 .archive-filters__search {
+    width: 100%;
+}
+
+.archive-filters__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-btw-icon-and-text-sm);
+    height: var(--size-size-bttn-default);
+    padding: 0 var(--padding-bttn-default);
+    border: 0;
+    border-radius: var(--corner-radius-rad-bttn);
+    background: #bfccff;
+    color: var(--buttons-ghost-text-default);
+    cursor: pointer;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.45px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+
+    &:hover {
+        background: #a8b8ff;
+    }
+}
+
+.content-with-learn-more__toggle {
+    .btn--ghost:not(:disabled):not(.disabled) {
+        .btn__holder {
+            background: #bfccff;
+            border-color: transparent;
+        }
+
+        &:not(.btn--unhoverable):hover,
+        &.hover,
+        &.is-hovered {
+            .btn__holder {
+                background: #a8b8ff;
+                border-color: transparent;
+            }
+
+            .btn__text {
+                color: var(--buttons-ghost-text-default);
+            }
+
+            .btn__icon svg {
+                polygon,
+                path {
+                    stroke: var(--buttons-ghost-icon-default);
+                }
+            }
+        }
+    }
+}
+
+.archive-filters__download-text {
+    white-space: nowrap;
+}
+
+.archive-filters__download-icon {
+    line-height: 0;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+
+    svg {
+        width: 16px;
+        height: 16px;
+
+        path {
+            stroke: var(--buttons-ghost-icon-default);
+            stroke-width: 1.5px;
+            transition: stroke 0.3s ease;
+        }
+    }
+}
+
+.archive-search-form {
     width: 100%;
 }
 
@@ -37,6 +137,7 @@
     position: relative;
     display: flex;
     align-items: center;
+    width: 100%;
     border-radius: var(--corner-radius-rad-search);
     border: 1.5px solid var(--search-border-default);
     background: transparent;
@@ -45,7 +146,6 @@
     height: var(--size-size-bttn-default);
     transition: background 0.3s ease, border-color 0.3s ease;
 
-    // Estado focus del wrapper
     &:focus-within {
         background: var(--search-fill-pressed);
         border-color: var(--search-border-pressed);
@@ -72,7 +172,6 @@
     }
 }
 
-// Cambiar color del texto cuando el wrapper tiene foco (input o botón)
 .archive-search-wrapper:focus-within .archive-filters__search-input {
     color: var(--search-text-pressed);
 
@@ -94,7 +193,6 @@
     }
 }
 
-// Botón clear (×) dentro del search
 .archive-search-clear {
     cursor: pointer;
     border: none;
@@ -121,7 +219,6 @@
     }
 }
 
-// Cambiar color del stroke del SVG cuando está en focus
 .archive-search-wrapper:focus-within .archive-search-icon svg path {
     stroke: var(--search-icon-pressed);
 }
@@ -130,7 +227,6 @@
     stroke: var(--search-icon-pressed);
 }
 
-// Ocultar cruz cuando está escribiendo
 .archive-search-wrapper.is-typing .archive-search-clear {
     display: none;
 }
@@ -144,22 +240,17 @@
     padding: 0;
 }
 
-// Ocultar submit cuando existe botón clear Y NO está escribiendo
 .archive-search-wrapper:has(.archive-search-clear):not(.is-typing) .archive-search-icon--right {
     display: none;
 }
 
-// Mostrar arrow-right cuando el input tiene foco o está escribiendo
 .archive-search-wrapper:focus-within .archive-search-icon--right,
 .archive-search-wrapper.is-typing .archive-search-icon--right {
     opacity: 1;
 }
 
-// Mobile Toggle (< $min-width-lg)
-// ------------------------------
-
 .archive-filters__toggle {
-    display: none; // Oculto en desktop
+    display: none;
     width: 100%;
     background: transparent;
     border: none;
@@ -199,7 +290,6 @@
     opacity: 0;
 }
 
-// Estado expandido
 .archive-filters.is-expanded {
     .archive-filters__toggle-icon--plus {
         opacity: 0;
@@ -210,20 +300,17 @@
     }
 }
 
-// Contenedor colapsable
 .archive-filters__collapsible {
     width: 100%;
     border-bottom: 1.5px solid var(--border-default);
     padding-bottom: 0;
     transition: padding-bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
-    // Ocultar borde en desktop
     @media (min-width: $min-width-lg) {
         border-bottom: none;
     }
 }
 
-// Padding debajo del collapsible solo cuando está expandido
 .archive-filters.is-expanded .archive-filters__collapsible {
     padding-bottom: var(--gap-universal-xs);
 }
@@ -240,7 +327,7 @@
     }
 
     .archive-filters__label {
-        display: none; // Ocultar label redundante en mobile
+        display: none;
     }
 
     .archive-filters__collapsible {
@@ -262,16 +349,10 @@
 
     .archive-filters.is-expanded .archive-filters__collapsible-inner {
         opacity: 1;
-        transition: opacity 0.3s ease-in 0.15s; // Delay para que aparezca después de expandir
+        transition: opacity 0.3s ease-in 0.15s;
     }
 
-    // Agregar gap entre collapsible y search solo cuando está expandido
-    .archive-filters.is-expanded .archive-filters__search {
-        margin-top: var(--margin-body-standard);
-    }
-
-    // Cuando está colapsado, el search debe estar pegado al toggle
-    .archive-filters:not(.is-expanded) .archive-filters__search {
-        margin-top: var(--margin-body-standard);
+    .archive-filters__search-actions {
+        margin-top: var(--gap-universal-sm);
     }
 }

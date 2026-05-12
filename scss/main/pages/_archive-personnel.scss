@@ -3,21 +3,18 @@
 
 .post-type-archive-personnel {
 
-    .personnel-list{
+    .personnel-list {
         min-height: 75vh;
+        padding-bottom: var(--gap-universal-xl);
     }
 
     .personnel-item {
-        align-items: center; // Override para personnel
-    }
-
-    .personnel-item__meta {
-        align-items: center; // Override para personnel
+        align-items: center;
+        text-align: center;
+        padding-bottom: var(--gap-universal-3xl);
     }
 
     .personnel-item__title {
-        text-align: center;
-
         a {
             transition: color 0.3s;
 
@@ -31,12 +28,15 @@
         }
     }
 
-    .component-label {
-        background: var(--label-surface-personnel);
-    }
+    .personnel-item__meta {
+        max-width: 600px;
+        margin-inline: auto;
+        gap: 0;
+        align-items: center;
 
-    .personnel-list {
-        padding-bottom: var(--gap-universal-xl);
+        p {
+            margin: 0;
+        }
     }
 
     .personnel-list__load-more-btn {

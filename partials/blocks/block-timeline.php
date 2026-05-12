@@ -78,11 +78,9 @@
                         $fade_delay = 'data-animate-delay="100"';
                     endif;
 
-                    // === capturar template part ===
                     ob_start();
                     get_template_part('partials/components/component-labels', null, ['terms' => [$post_type]]);
                     $tag = ob_get_clean();
-                    // ==============================
 
                     if ($post_type == 'personnel'):
                         $role = get_field('role', $id);
@@ -96,30 +94,17 @@
                         endif;
                         $post_role_position_str = implode(' / ', $post_role_position);
 
-                        $taxonomy_tags = [];
-                        //$terms = wp_get_post_terms($post_id, 'filter-type');
-                        $terms = wp_get_post_terms($id, 'filter-risk-per');
-                        if (!empty($terms) && !is_wp_error($terms)) {
-                            $term_names = array_map(function ($term) {
-                                return $term->name;
-                            }, $terms);
-                            ob_start();
-                            get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
-                            $taxonomy_tags[] = ob_get_clean();
-                        }
-                        $taxonomy_tags_html = '<div class="block-timeline__post-tags">'.implode('',$taxonomy_tags).'</div>';
-
                         $post_list_html .= "
                     <a href='{$permalink}' class='block-timeline__item block-timeline__item--personnel' data-theme='theme--3' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
+                        <div class='item__date font-label-md'>{$post_date}</div>
+                        <div class='item__line'></div>
                         <div class='item__content'>
                             <div class='item__title font-display-sm'>{$post_title}</div>
                             <div class='item__role-position font-label-md'>{$post_role_position_str}</div>
-                            <div class='block-timeline__tags theme theme--3 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
+                            <div class='block-timeline__tags theme theme--3 theme--mode-light'>{$tag}</div>
                         </div>
-                        <div class='item__line'></div>
-                        <div class='item__date font-label-md'>{$post_date}</div>
                     </a>
                     ";
                     elseif ($post_type == 'statements'):
@@ -129,23 +114,12 @@
                             $post_quote = "{$post_quote}";
                         endif;
 
-                        $taxonomy_tags = [];
-                        //$terms = wp_get_post_terms($post_id, 'filter-type-st');
-                        $terms = wp_get_post_terms($id, 'filter-risk-st');
-                        if (!empty($terms) && !is_wp_error($terms)) {
-                            $term_names = array_map(function ($term) {
-                                return $term->name;
-                            }, $terms);
-                            ob_start();
-                            get_template_part('partials/components/component-labels', null, ['terms' => $term_names]);
-                            $taxonomy_tags[] = ob_get_clean();
-                        }
-                        $taxonomy_tags_html = '<div class="block-timeline__post-tags">'.implode('',$taxonomy_tags).'</div>';
-
                         $post_list_html .= "
                     <a href='{$permalink}' class='block-timeline__item block-timeline__item--statements' data-theme='theme--2' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
+                        <div class='item__date font-label-md'>{$post_date}</div>
+                        <div class='item__line'></div>
                         <div class='item__content'>
                             <div class='item__icon'>
                                 <svg xmlns='http://www.w3.org/2000/svg' version='1.1' width='85' height='66' viewBox='0 0 85 66'>
@@ -155,11 +129,8 @@
                             </div>
                             <div class='item__quote font-body-xl'>{$post_quote}</div>
                             <div class='item__author font-label-md'>{$post_author}</div>
-                            <!--<div class='item__tag font-label-md'>{$post_type}</div>-->
-                            <div class='block-timeline__tags theme theme--2 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
+                            <div class='block-timeline__tags theme theme--2 theme--mode-light'>{$tag}</div>
                         </div>
-                        <div class='item__line'></div>
-                        <div class='item__date font-label-md'>{$post_date}</div>
                     </a>
                     ";
                     elseif ($post_type == 'policies-programs'):
@@ -176,7 +147,6 @@
                         endif;
 
                         $taxonomy_tags = [];
-                        //$terms = wp_get_post_terms($post_id, 'filter-type-pol');
                         $terms = wp_get_post_terms($id, 'filter-risk-pol');
                         if (!empty($terms) && !is_wp_error($terms)) {
                             $term_names = array_map(function ($term) {
@@ -192,13 +162,13 @@
                     <a href='{$permalink}' class='block-timeline__item block-timeline__item--policies' data-theme='theme--4' {$fade_mode} {$fade_delay} data-mnp='{$max_num_pages}'>
                         <div class='item__date-mobile font-label-md'>{$post_date}</div>
                         <div class='item__line-mobile'></div>
+                        <div class='item__date font-label-md'>{$post_date}</div>
+                        <div class='item__line'></div>
                         <div class='item__content'>
                             {$item_img}
                             <div class='item__title-v2 font-body-xl'>{$post_title}</div>
                             <div class='block-timeline__tags theme theme--4 theme--mode-light'>{$tag}{$taxonomy_tags_html}</div>
                         </div>
-                        <div class='item__line'></div>
-                        <div class='item__date font-label-md'>{$post_date}</div>
                     </a>
                     ";
                     else:

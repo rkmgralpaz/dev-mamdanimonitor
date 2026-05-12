@@ -45,7 +45,7 @@ const startModule = (block) => {
         // Buscamos si el click fue en un <a> o dentro de uno
         const el = e.target.closest('a');
 
-        if(el.classList.contains('component-label')){
+        if(!el || el.classList.contains('component-label')){
             return false;
         }
 
@@ -76,7 +76,7 @@ const startModule = (block) => {
         // Buscamos si el click fue en un <a> o dentro de uno
         const el = e.target.closest('a');
 
-        if(el.classList.contains('component-label')){
+        if(!el || el.classList.contains('component-label')){
             return false;
         }
 
@@ -89,8 +89,8 @@ const startModule = (block) => {
         if (el && personnelList.contains(el)) {
             mouseoverImage.classList.remove('personnel__mouseover-image--visible');
             mouseoverImageImg.classList.remove('mouseover-image__img--loaded');
-            el.removeAttr('style');
-            mouseoverImageImg.removeAttr('style');
+            el.removeAttribute('style');
+            mouseoverImageImg.removeAttribute('style');
         }
     });
 
@@ -98,7 +98,7 @@ const startModule = (block) => {
         // Buscamos si el click fue en un <a> o dentro de uno
         const el = e.target.closest('a');
 
-        if(el.classList.contains('component-label')){
+        if(!el || el.classList.contains('component-label')){
             return false;
         }
 
