@@ -1,0 +1,120 @@
+@use '../../framework/variables/root' as *;
+
+.search-modal {
+
+    position: fixed;
+    inset: 0;
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--neutral-300);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+
+    &.search-modal--open {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 200ms ease, visibility 0s linear 0s;
+    }
+
+    &__top {
+        position: absolute;
+        top: var(--spacing-9);
+        right: var(--spacing-9);
+    }
+
+    &__close {
+        color: var(--blue-600);
+        border-color: var(--blue-600);
+    }
+
+    &__form {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 0 var(--padding-universal-md);
+    }
+
+    &__input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: var(--gap-btw-icon-and-text-sm);
+        background: transparent;
+        border: 1.5px solid var(--blue-600);
+        border-radius: var(--corner-radius-rad-search);
+        height: var(--size-size-bttn-puffy);
+        width: min(100%, 440px);
+        padding: 0 24px;
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--blue-600);
+        flex-shrink: 0;
+
+        svg {
+            width: var(--size-size-icon-default);
+            height: var(--size-size-icon-default);
+        }
+    }
+
+    &__input {
+        flex: 1;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 0 calc(var(--size-size-icon-default) + var(--spacing-3)) 0 0;
+        color: var(--blue-600);
+        text-transform: uppercase;
+
+        &::placeholder {
+            color: var(--blue-600);
+            opacity: 1;
+        }
+
+        &:focus::placeholder {
+            opacity: 0;
+        }
+    }
+
+    &__clear {
+        position: absolute;
+        right: 24px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: none;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        color: var(--blue-600);
+        line-height: 0;
+
+        svg {
+            display: block;
+            width: var(--size-size-icon-default);
+            height: var(--size-size-icon-default);
+        }
+    }
+
+    &__input-wrap.has-value &__clear {
+        display: inline-flex;
+    }
+
+    &__submit {
+        flex-shrink: 0;
+    }
+}
+
+body.search-modal-open {
+    overflow: hidden;
+}

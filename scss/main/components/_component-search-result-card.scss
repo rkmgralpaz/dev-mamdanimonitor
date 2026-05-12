@@ -1,0 +1,23 @@
+@use '../../framework/variables/root' as *;
+
+.search-result-card {
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-universal-2xs);
+    text-decoration: none;
+    color: inherit;
+
+    &__label {
+        color: var(--text-highlight);
+    }
+
+    &__title {
+        color: var(--text-text-default);
+        margin: 0;
+    }
+
+    &__secondary {
+        color: var(--text-secondary);
+    }
+}
